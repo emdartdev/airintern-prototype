@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\AdminController;
 use App\Http\Controllers\CatalogController;
 use App\Http\Controllers\PrototypeController;
 use App\Http\Controllers\ShopController;
@@ -86,12 +87,21 @@ $pages = function () {
     });
     Route::post('/logout', [StudentController::class, 'logout'])->name('logout');
 
-    // Pages planned for later phases. Move each one up when it is built.
-    foreach ([
-        'admin.overview' => '/admin',
-    ] as $name => $uri) {
-        Route::get($uri, fn () => view('pages.planned', ['heading' => __('pages.'.route_base()), 'note' => null]))->name($name);
-    }
+    Route::controller(AdminController::class)->prefix('admin')->name('admin.')->middleware(RequireRole::class.':admin')->group(function () {
+        Route::get('/', 'overview')->name('overview');
+        Route::get('/settings', 'settings')->name('settings');
+        Route::post('/settings', 'saveSettings')->name('settings.save');
+        Route::post('/reset', 'reset')->name('reset');
+        Route::post('/courses/{course}/curriculum', 'curriculum')->name('curriculum');
+        Route::post('/reviews/{review}/decision', 'decide')->name('decide');
+        Route::get('/{section}', 'index')->name('section');
+        Route::post('/{section}', 'store')->name('store');
+        Route::get('/{section}/new', 'create')->name('create');
+        Route::get('/{section}/{id}', 'edit')->name('edit');
+        Route::put('/{section}/{id}', 'update')->name('update');
+        Route::delete('/{section}/{id}', 'destroy')->name('delete');
+        Route::post('/{section}/{id}/{action}', 'action')->name('action');
+    });
 };
 
 foreach (array_keys(config('academy.locales')) as $locale) {

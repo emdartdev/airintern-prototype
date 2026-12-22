@@ -221,6 +221,21 @@ Alpine.data('contactButtons', () => ({
     },
 }));
 
+/** Admin: modules and lessons of a course. The whole tree is sent as JSON on save. */
+Alpine.data('curriculum', (start) => {
+    let key = 0;
+    const text = () => ({ en: '', bn: '', ar: '', zh: '' });
+    const plain = new Intl.NumberFormat(document.documentElement.lang === 'bn' ? 'bn-BD' : 'en-US');
+    return {
+        lang: 'en', busy: false, text, count: (n) => plain.format(n),
+        modules: start.map((m) => ({ ...m, key: ++key, lessons: m.lessons.map((l) => ({ ...l, key: ++key })) })),
+        focusLast(root) { this.$nextTick(() => [...root.querySelectorAll('input.field')].at(-1)?.focus()); },
+        addLesson(m) { m.lessons.push({ title: text(), free: false, key: ++key }); this.focusLast(this.$root.querySelector(`[data-module="${m.key}"] ul`)); },
+        addModule() { this.modules.push({ title: text(), assignment: null, lessons: [], key: ++key }); this.focusLast(this.$root.querySelector('ol')); },
+        move(list, i, by, button) { const [item] = list.splice(i, 1); list.splice(i + by, 0, item); this.$nextTick(() => button.focus()); },
+    };
+});
+
 /** Split-flap effect: each code turns once when the page opens. */
 function turnFlaps() {
     const letters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
@@ -243,6 +258,20 @@ if (!still) turnFlaps();
 /* Native dialogs: data-dialog="id" opens, data-close closes, a click outside closes. */
 document.addEventListener('click', (event) => {
     const opener = event.target.closest('[data-dialog]');
+    const ask = event.target.closest('[data-confirm]');
+    const tell = event.target.closest('[data-tell]');
+    if (ask || tell) {
+        const box = document.getElementById('confirm');
+        const say = ask ? JSON.parse(ask.dataset.confirm) : { title: tell.dataset.tell, body: '' };
+        const form = box.querySelector('form');
+        box.querySelector('#confirm-title').textContent = say.title;
+        box.querySelector('#confirm-body').textContent = say.body;
+        box.querySelector('#confirm-ok').textContent = say.ok ?? '';
+        box.querySelector('#confirm-ok').hidden = !ask;
+        form.action = say.action ?? '';
+        form.elements._method.value = say.method ?? 'POST';
+        return box.showModal();
+    }
     if (opener) document.getElementById(opener.dataset.dialog)?.showModal();
     if (event.target.closest('[data-close]') || event.target.matches('dialog')) event.target.closest('dialog')?.close();
 });

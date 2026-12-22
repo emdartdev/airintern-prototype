@@ -10,4 +10,5 @@ return [
     'student.affiliate' => 'التسويق بالعمولة', 'student.profile' => 'الملف الشخصي', 'admin.overview' => 'لوحة الإدارة',
     'master-classes.show' => 'دورة مكثفة', 'events.show' => 'لقاء', 'ebooks.show' => 'كتاب إلكتروني', 'team.show' => 'الفريق', 'stories.show' => 'قصة نجاح', 'blog.category' => 'المدونة', 'blog.show' => 'مقال', 'forgot' => 'نسيت كلمة المرور', 'maintenance' => 'صيانة', 'order.result' => 'الطلب',
     'student.library' => 'كتبي ومواردي', 'student.simulators' => 'محاكياتي', 'student.assistant' => 'مساعد التعلم الذكي', 'student.orders' => 'الطلبات', 'student.subscriptions' => 'الاشتراكات', 'student.assignments' => 'الواجبات', 'student.assignment' => 'الواجب', 'student.player' => 'الدرس', 'student.requirements' => 'التقدم نحو الشهادة', 'student.certificate' => 'الشهادة',
+    'admin.section' => 'قائمة الإدارة', 'admin.create' => 'عنصر جديد', 'admin.edit' => 'تعديل', 'admin.settings' => 'الإعدادات',
 ];

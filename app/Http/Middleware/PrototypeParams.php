@@ -17,6 +17,13 @@ class PrototypeParams
             }
         }
 
+        if ($settings = session('admin.settings')) {
+            config([
+                'academy.contact' => [...config('academy.contact'), ...$settings['contact']],
+                'academy.simulators' => $settings['simulators'],
+            ]);
+        }
+
         return $next($request);
     }
 }

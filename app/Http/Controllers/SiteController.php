@@ -39,7 +39,7 @@ class SiteController extends Controller
 
     public function team()
     {
-        return view('pages.team', ['team' => $this->content->team()]);
+        return view('pages.team', ['team' => $this->content->team()->where('status', '!=', 'draft')]);
     }
 
     public function member()

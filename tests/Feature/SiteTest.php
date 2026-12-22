@@ -2,6 +2,8 @@
 
 namespace Tests\Feature;
 
+use App\Prototype\AdminSections;
+use App\Prototype\AdminStore;
 use App\Prototype\State;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\Route;
@@ -19,7 +21,7 @@ class SiteTest extends TestCase
     #[DataProvider('locales')]
     public function test_pages_open(string $locale): void
     {
-        $sample = ['course' => 'visa-processing', 'service' => 'web-development', 'class' => 'group-booking', 'event' => 'visa-mistakes', 'ebook' => 'travel-english', 'person' => 'instructor-1', 'story' => 'visa-files', 'category' => 'gds', 'article' => 'what-is-a-pnr', 'status' => 'failed', 'code' => 'AIA-7K2M-94QX', 'lesson' => 2, 'assignment' => 'visa-processing-1'];
+        $sample = ['course' => 'visa-processing', 'service' => 'web-development', 'class' => 'group-booking', 'event' => 'visa-mistakes', 'ebook' => 'travel-english', 'person' => 'instructor-1', 'story' => 'visa-files', 'category' => 'gds', 'article' => 'what-is-a-pnr', 'status' => 'failed', 'code' => 'AIA-7K2M-94QX', 'lesson' => 2, 'assignment' => 'visa-processing-1', 'section' => 'notices', 'id' => '1'];
         $this->withSession(['cart' => ['course:sabre-master-class', 'sim:sabre:standard'], 'prototype' => ['role' => str_contains($locale, 'x') ? 'guest' : 'completed']]);
         $count = 0;
 
@@ -128,5 +130,110 @@ class SiteTest extends TestCase
     public function test_unknown_page_is_translated(): void
     {
         $this->get('/bn/nope')->assertNotFound()->assertSee('পেজটি খুঁজে পাওয়া যায়নি');
+    }
+
+    /** Every admin section lists, opens its forms and survives an empty list. */
+    #[DataProvider('locales')]
+    public function test_admin_sections_open(string $locale): void
+    {
+        $this->withSession(['prototype' => ['role' => 'admin']]);
+        $p = $locale === 'en' ? '' : "/$locale";
+        foreach (array_keys(AdminSections::ICONS) as $name) {
+            $section = AdminSections::get($name);
+            $urls = ["$p/admin/$name", "$p/admin/$name?state=empty", "$p/admin/$name?q=zzzz"];
+            if ($section['create']) {
+                $urls[] = "$p/admin/$name/new";
+            }
+            if ($section['edit'] && ($section['fields'] || in_array($name, ['notices', 'reviews', 'orders', 'messages']))) {
+                $urls[] = "$p/admin/$name/".app(AdminStore::class)->rows($name)->keys()->first();
+            }
+            foreach ($urls as $url) {
+                $html = $this->get($url)->assertOk()->getContent();
+                $this->assertDoesNotMatchRegularExpression('/[>"]\s*(ui|admin|catalog|info|forms)\.[a-z_.-]+\s*[<"]/', $html, $url);
+            }
+        }
+    }
+
+    public function test_only_admin_opens_admin(): void
+    {
+        $this->get('/admin/notices')->assertRedirect('/login');
+        $this->withSession(['prototype.role' => 'student'])->get('/admin/notices')->assertRedirect('/student');
+    }
+
+    private function admin(): static
+    {
+        return $this->withSession(['prototype' => ['role' => 'admin']]);
+    }
+
+    public function test_admin_notice_reaches_the_public_site(): void
+    {
+        $data = ['type' => 'bar', 'style' => 'urgent', 'text' => ['en' => 'Office closed on Friday', 'bn' => 'শুক্রবার অফিস বন্ধ'], 'starts_at' => '2026-01-01T00:00', 'ends_at' => '2099-01-01T00:00', 'enabled' => 1, 'closable' => 1];
+        $this->admin()->post('/admin/notices', [...$data, 'text' => ['en' => '']])->assertSessionHasErrors('text.en');
+        $this->post('/admin/notices', [...$data, 'ends_at' => '2025-01-01T00:00'])->assertSessionHasErrors('ends_at');
+        $this->post('/admin/notices', $data)->assertSessionHasNoErrors()->assertRedirect('/admin/notices');
+        $this->get('/')->assertSee('Office closed on Friday')->assertDontSee('Year-end offer');
+        $this->get('/bn')->assertSee('শুক্রবার অফিস বন্ধ');
+        $this->get('/zh')->assertSee('Office closed on Friday');
+        $this->put('/admin/notices/3', [...$data, 'text' => ['en' => 'Open again']]);
+        $this->get('/')->assertSee('Open again');
+        $this->post('/admin/notices/3/off');
+        $this->get('/')->assertDontSee('Open again')->assertSee('Year-end offer');
+        $this->delete('/admin/notices/1');
+        $this->get('/')->assertDontSee('Year-end offer');
+    }
+
+    /** Saving each form unchanged is valid and keeps the public pages working. */
+    public function test_admin_saves_every_form_and_deletes_everything(): void
+    {
+        $this->admin();
+        $public = ['/', '/courses', '/courses/visa-processing', '/master-classes', '/webinars-seminars', '/simulators', '/ebooks', '/resources', '/team', '/success-stories', '/blog', '/all-access', '/faq'];
+        foreach (array_keys(AdminSections::ICONS) as $name) {
+            $section = AdminSections::get($name);
+            foreach (['store', 'update'] as $step) {
+                if (! $section['fields'] || ! ($step === 'store' ? $section['create'] : $section['edit'])) {
+                    continue;
+                }
+                $row = app(AdminStore::class)->rows($name)->first();
+                $data = [];
+                foreach ($section['fields'] as $key => $f) {
+                    $options = value($f[1] ?? null);
+                    $data[$key] = match ($f[0]) {
+                        't4', 't4long', 'lines' => ['en' => 'Test text'], 'agenda' => ['en' => "10:00 One\n11:00 Two"], 'body' => "## Head\nOne\n\nTwo",
+                        'select' => array_key_first($options), 'number' => 5, 'toggle' => 1, 'day', 'date' => today()->addDay()->toDateString(), 'time' => '10:00', 'email' => 'a@b.co',
+                        'datetime' => $key === 'starts_at' ? '2026-01-01T00:00' : '2099-01-01T00:00', default => 'TEST',
+                    };
+                }
+                $this->{$step === 'store' ? 'post' : 'put'}("/admin/$name".($step === 'store' ? '' : '/'.$row['id']), $data)->assertSessionHasNoErrors()->assertRedirect("/admin/$name");
+                if ($see = session('see')) {
+                    $this->get($see)->assertOk();
+                }
+            }
+        }
+        foreach ($public as $url) {
+            $this->get($url)->assertOk();
+        }
+        foreach (array_keys(AdminSections::ICONS) as $name) {
+            $section = AdminSections::get($name);
+            foreach (app(AdminStore::class)->rows($name) as $row) {
+                if ($section['delete'] && ! ($section['linked'] && ! isset($row['added']))) {
+                    $this->delete("/admin/$name/".$row['id'])->assertRedirect();
+                }
+            }
+        }
+        foreach ([...$public, '/admin', '/student?as=student', '/student/library', '/student?as=completed'] as $url) {
+            $this->get($url)->assertOk();
+        }
+    }
+
+    public function test_admin_decisions_reach_student_and_verify_page(): void
+    {
+        $this->admin()->post('/admin/certificates/AIA-7K2M-94QX/revoke')->assertRedirect();
+        $this->get('/verify/AIA-7K2M-94QX')->assertSee(__('info.verify.revoked'));
+        $this->post('/admin/reviews/sabre-master-class-3/decision', ['decision' => 'changes'])->assertSessionHasErrors('feedback');
+        $this->post('/admin/reviews/sabre-master-class-3/decision', ['decision' => 'changes', 'feedback' => 'Fix the tax line'])->assertRedirect('/admin/reviews');
+        $this->get('/student/assignments/sabre-master-class-3?as=student')->assertSee('Fix the tax line');
+        $modules = [['title' => ['en' => 'Only module'], 'assignment' => null, 'lessons' => [['title' => ['en' => 'Only lesson'], 'free' => true]]]];
+        $this->admin()->post('/admin/courses/visa-processing/curriculum', ['modules' => json_encode($modules)])->assertSessionHasNoErrors();
+        $this->get('/courses/visa-processing')->assertSee('Only module')->assertSee('Only lesson');
     }
 }

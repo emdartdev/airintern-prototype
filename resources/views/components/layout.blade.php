@@ -1,5 +1,5 @@
 {{-- Public page shell. buybar: leave room for the mobile purchase bar. --}}
-@props(['title' => null, 'description' => null, 'buybar' => false])
+@props(['title' => null, 'description' => null, 'buybar' => false, 'bare' => false])
 @php
     $locale = app()->getLocale();
     $locales = config('academy.locales');
@@ -23,14 +23,18 @@
     <link rel="preload" as="font" type="font/woff2" crossorigin href="{{ Vite::asset('node_modules/@fontsource-variable/overpass/files/overpass-latin-wght-normal.woff2') }}">
     @vite(array_filter([$locale === 'en' ? null : "resources/css/fonts-$locale.css", 'resources/css/app.css', 'resources/js/app.js']))
 </head>
-<body @class(['has-buybar' => $buybar])>
+<body @class(['has-buybar' => $buybar, 'is-admin' => $bare])>
     <a href="#main" class="btn btn-primary fixed start-4 top-2 z-50 -translate-y-24 focus:translate-y-0">{{ __('ui.skip') }}</a>
-    <x-site.notice-bar />
-    <x-site.header />
-    <main id="main" tabindex="-1" class="outline-none">{{ $slot }}</main>
-    <x-site.footer />
-    <x-site.contact-buttons />
-    <x-site.notice-popup />
+    @if($bare)
+        {{ $slot }}
+    @else
+        <x-site.notice-bar />
+        <x-site.header />
+        <main id="main" tabindex="-1" class="outline-none">{{ $slot }}</main>
+        <x-site.footer />
+        <x-site.contact-buttons />
+        <x-site.notice-popup />
+    @endif
     <x-prototype.bar />
 </body>
 </html>

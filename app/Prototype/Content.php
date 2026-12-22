@@ -17,7 +17,18 @@ class Content
 
     private function file(string $name): array
     {
-        return $this->files[$name] ??= require resource_path("prototype/$name.php");
+        $rows = $this->files[$name] ??= require resource_path("prototype/$name.php");
+        if ($name === 'notices') {
+            $rows = collect($rows)->keyBy('id')->all();
+        }
+
+        return in_array($name, AdminStore::PUBLIC, true) ? AdminStore::overlay($name, $rows) : $rows;
+    }
+
+    /** Drafts stay out of public lists. */
+    private function published(Collection $items): Collection
+    {
+        return $items->reject(fn ($item) => ($item['status'] ?? null) === 'draft');
     }
 
     /** Picks the current language from every t4() text inside a value. English is the fallback. */
@@ -37,9 +48,9 @@ class Content
     {
         $prices = $this->file('prices')[$file] ?? [];
 
-        return collect($this->file($file))->map(fn (array $item, string $slug) => [
+        return $this->published(collect($this->file($file))->map(fn (array $item, string $slug) => [
             'price' => $prices[$slug] ?? null, ...self::localize($item), 'slug' => $slug,
-        ]);
+        ]));
     }
 
     /** @return Collection<string, array> */
@@ -47,14 +58,14 @@ class Content
     {
         $prices = $this->file('prices')['courses'];
 
-        return collect($this->file('courses'))->map(fn (array $course, string $slug) => [
+        return collect($this->file('courses'))->reject(fn ($c) => isset($c['added']))->map(fn (array $course, string $slug) => [
             ...$course,
             'slug' => $slug,
-            'price' => $prices[$slug],
+            'price' => $course['price'] ?? $prices[$slug] ?? 0,
             'taught' => $course['taught'] ?? 'bn',
             'lessons' => $this->lessonCount($slug) ?? $course['lessons'],
-            'title' => __("courses.$slug.title"),
-            'summary' => __("courses.$slug.summary"),
+            'title' => isset($course['title']) ? self::localize($course['title']) : __("courses.$slug.title"),
+            'summary' => isset($course['summary']) ? self::localize($course['summary']) : __("courses.$slug.summary"),
             'url' => lroute($course['category'] === 'track' ? 'tracks.show' : 'courses.show', $slug),
         ]);
     }
@@ -66,13 +77,28 @@ class Content
 
     private function lessonCount(string $slug): ?int
     {
+        if ($saved = session("admin.modules.$slug")) {
+            return array_sum(array_map(fn ($m) => count($m['lessons']), $saved));
+        }
         $modules = $this->file('course-details')[$slug]['modules'] ?? null;
 
         return $modules ? array_sum(array_map(fn ($m) => count($m[1]), $modules)) : null;
     }
 
-    /** Full page content for one course. */
+    /** Full page content for one course, with the curriculum the admin may have edited. */
     public function courseDetail(string $slug): ?array
+    {
+        $detail = $this->detail($slug);
+        if ($detail && $saved = session("admin.modules.$slug")) {
+            $detail['modules'] = array_map(fn ($m) => [
+                'title' => $m['title'], 'assignment' => $m['assignment'], 'lessons' => array_map(fn ($l) => [$l['title'], $l['free']], $m['lessons']),
+            ], self::localize($saved));
+        }
+
+        return $detail;
+    }
+
+    private function detail(string $slug): ?array
     {
         if (trans()->has("course-$slug.outcome")) {
             $detail = trans("course-$slug");
@@ -150,12 +176,13 @@ class Content
 
     public function team(): Collection
     {
-        return $this->items('team');
+        // Drafts stay in: a class still needs its instructor. The team page leaves them out.
+        return collect($this->file('team'))->map(fn ($p, $slug) => [...self::localize($p), 'slug' => $slug]);
     }
 
     public function stories(): Collection
     {
-        return $this->items('stories')->map(fn ($s) => [...$s, ...trans('home.stories.items.'.$s['item']), 'course' => $this->course($s['course'])]);
+        return $this->items('stories')->map(fn ($s) => [...trans('home.stories.items.'.$s['item']), ...$s, 'course' => $this->course($s['course'])]);
     }
 
     public function articles(): Collection
@@ -180,7 +207,15 @@ class Content
 
     public function prices(string $group): array
     {
-        return $this->file('prices')[$group];
+        $prices = $this->file('prices')[$group];
+        $edits = fn (string $section) => array_map(fn ($row) => $row['price'], session("admin.$section.changed", []));
+
+        return match ($group) {
+            'ebook-bundle' => array_replace($prices, $edits('bundles')),
+            'simulators' => array_replace_recursive($prices, collect($edits('simulators'))->mapToGroups(fn ($p, $id) => [explode('-', $id)[0] => [explode('-', $id)[1], $p]])->map(fn ($g) => $g->mapWithKeys(fn ($x) => [$x[0] => $x[1]]))->toArray()),
+            'all-access' => collect($prices)->map(fn ($p, $plan) => $this->file('campaigns')['all-access']["price_$plan"] ?? $p)->all(),
+            default => $prices,
+        };
     }
 
     public function certificate(string $code): ?array
@@ -239,14 +274,17 @@ class Content
             return null;
         }
 
-        $campaign = $this->file('campaigns')['all-access'];
+        $campaign = $this->file('campaigns')['all-access'] ?? null;
+        if (! $campaign || ! ($campaign['enabled'] ?? true)) {
+            return null;
+        }
         $ends = CarbonImmutable::parse($campaign['ends_at'], 'Asia/Dhaka');
 
         return [
             ...$campaign,
             'ends' => $ends,
             'active' => now()->between(CarbonImmutable::parse($campaign['starts_at'], 'Asia/Dhaka'), $ends),
-            'prices' => $this->file('prices')['all-access'],
+            'prices' => $this->prices('all-access'),
         ];
     }
 
@@ -259,9 +297,11 @@ class Content
 
         $closed = explode('.', (string) request()->cookie('aia_closed_notices'));
 
-        return collect($this->file('notices'))->first(fn (array $n) => $n['type'] === $type
+        $notice = collect($this->file('notices'))->first(fn (array $n) => $n['type'] === $type
             && $n['enabled']
-            && now()->between($n['starts_at'], $n['ends_at'])
+            && now()->between(CarbonImmutable::parse($n['starts_at'], 'Asia/Dhaka'), CarbonImmutable::parse($n['ends_at'], 'Asia/Dhaka'))
             && ! ($n['closable'] && in_array((string) $n['id'], $closed, true)));
+
+        return $notice ? self::localize($notice) : null;
     }
 }

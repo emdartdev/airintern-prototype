@@ -1,0 +1,251 @@
+area | Admin | অ্যাডমিন | الإدارة | 管理后台
+menu | Admin menu | অ্যাডমিন মেনু | قائمة الإدارة | 管理菜单
+site | View site | সাইট দেখুন | عرض الموقع | 查看网站
+sample | Sample data for the prototype | প্রোটোটাইপের নমুনা ডেটা | بيانات تجريبية للنموذج الأولي | 原型示例数据
+g.site | On the site | সাইটে | على الموقع | 网站
+g.teach | Teaching | শেখানো | التعليم | 教学
+g.shop | Shop | বিক্রি | المتجر | 销售
+g.people | People | মানুষ | الأشخاص | 人员
+g.content | Content | কনটেন্ট | المحتوى | 内容
+s.overview | Overview | সারসংক্ষেপ | نظرة عامة | 概览
+s.notices | Notices | নোটিশ | الإشعارات | 通知
+s.campaigns | Campaigns | ক্যাম্পেইন | الحملات | 活动
+s.courses | Courses | কোর্স | الدورات | 课程
+s.reviews | Assignment review | অ্যাসাইনমেন্ট যাচাই | مراجعة الواجبات | 作业审阅
+s.certificates | Certificates | সার্টিফিকেট | الشهادات | 证书
+s.master-classes | Master Classes | মাস্টার ক্লাস | الدورات المكثفة | 大师课
+s.events | Webinars & Seminars | ওয়েবিনার ও সেমিনার | الندوات واللقاءات | 讲座
+s.simulators | Simulator plans | সিমুলেটর প্ল্যান | خطط المحاكيات | 模拟器套餐
+s.ebooks | Ebooks | ইবুক | الكتب الإلكترونية | 电子书
+s.bundles | Ebook bundles | ইবুক বান্ডেল | باقات الكتب | 电子书套餐
+s.resources | Resources | রিসোর্স | الموارد | 资料
+s.orders | Orders | অর্ডার | الطلبات | 订单
+s.coupons | Coupons | কুপন | القسائم | 优惠券
+s.students | Students | শিক্ষার্থী | الطلاب | 学员
+s.affiliates | Affiliates | অ্যাফিলিয়েট | المسوّقون | 推广员
+s.messages | Messages | বার্তা | الرسائل | 消息
+s.blog | Blog | ব্লগ | المدونة | 博客
+s.stories | Success Stories | সফলতার গল্প | قصص النجاح | 学员故事
+s.team | Team | টিম | الفريق | 团队
+s.services | Services | সার্ভিস | الخدمات | 服务
+s.faq | FAQ | সাধারণ প্রশ্ন | الأسئلة الشائعة | 常见问题
+s.settings | Settings | সেটিংস | الإعدادات | 设置
+new.notices | New notice | নতুন নোটিশ | إشعار جديد | 新建通知
+new.campaigns | New campaign | নতুন ক্যাম্পেইন | حملة جديدة | 新建活动
+new.courses | New course | নতুন কোর্স | دورة جديدة | 新建课程
+new.certificates | Issue certificate | সার্টিফিকেট ইস্যু করুন | إصدار شهادة | 签发证书
+new.master-classes | New master class | নতুন মাস্টার ক্লাস | دورة مكثفة جديدة | 新建大师课
+new.events | New event | নতুন ইভেন্ট | لقاء جديد | 新建讲座
+new.ebooks | New ebook | নতুন ইবুক | كتاب جديد | 新建电子书
+new.resources | New resource | নতুন রিসোর্স | مورد جديد | 新建资料
+new.coupons | New coupon | নতুন কুপন | قسيمة جديدة | 新建优惠券
+new.students | Add student | শিক্ষার্থী যোগ করুন | إضافة طالب | 添加学员
+new.blog | New article | নতুন লেখা | مقال جديد | 新建文章
+new.stories | New story | নতুন গল্প | قصة جديدة | 新建故事
+new.team | Add person | সদস্য যোগ করুন | إضافة شخص | 添加成员
+new.services | New service | নতুন সার্ভিস | خدمة جديدة | 新建服务
+new.faq | New question | নতুন প্রশ্ন | سؤال جديد | 新建问题
+search | Search | খুঁজুন | بحث | 搜索
+all | All | সব | الكل | 全部
+filter | Show | দেখান | عرض | 筛选
+count | {0} Nothing found|{1} :n item|[2,*] :n items | {0} কিছু পাওয়া যায়নি|{1} :n টি|[2,*] :n টি | {0} لا نتائج|{1} عنصر واحد|{2} عنصران|[3,10] :n عناصر|[11,*] :n عنصرًا | {0} 没有结果|[1,*] :n 项
+none | Nothing here yet | এখনও কিছু নেই | لا يوجد شيء بعد | 暂无内容
+none_body | Add the first one with the button above. | উপরের বাটন দিয়ে প্রথমটি যোগ করুন। | أضف أول عنصر من الزر أعلاه. | 点击上方按钮添加第一项。
+none_wait | New ones appear here on their own. | নতুন কিছু এলে এখানে দেখা যাবে। | ستظهر العناصر الجديدة هنا تلقائيًا. | 有新内容时会自动显示。
+not_found | No match for this search | এই খোঁজে কিছু মেলেনি | لا نتائج لهذا البحث | 没有匹配结果
+clear | Clear search | খোঁজ মুছুন | امسح البحث | 清除搜索
+edit | Edit | সম্পাদনা | تعديل | 编辑
+open | Open | খুলুন | فتح | 打开
+actions | Actions | কাজ | إجراءات | 操作
+delete | Delete | মুছুন | حذف | 删除
+delete_ask | Delete “:name”? | “:name” মুছবেন? | حذف «:name»؟ | 删除“:name”？
+delete_body | You cannot undo this. | এটি আর ফেরানো যাবে না। | لا يمكن التراجع عن هذا. | 此操作无法撤销。
+delete_no | “:name” is used in a course or event, so it cannot be deleted. Change its status to Draft to hide it. | “:name” কোর্স বা ইভেন্টে ব্যবহার হচ্ছে, তাই মোছা যাবে না। লুকাতে অবস্থা খসড়া করুন। | «:name» مستخدم في دورة أو لقاء ولا يمكن حذفه. غيّر حالته إلى مسودة لإخفائه. | “:name”正被课程或讲座使用，无法删除。可将状态改为草稿来隐藏。
+cancel | Cancel | বাতিল | إلغاء | 取消
+save | Save | সেভ করুন | حفظ | 保存
+saved | Saved for this session | এই সেশনের জন্য সেভ হয়েছে | تم الحفظ لهذه الجلسة | 已保存（本次会话）
+created | Created for this session | এই সেশনের জন্য তৈরি হয়েছে | تم الإنشاء لهذه الجلسة | 已创建（本次会话）
+deleted | Deleted | মুছে ফেলা হয়েছে | تم الحذف | 已删除
+see | See it on the site | সাইটে দেখুন | شاهده على الموقع | 在网站上查看
+reset | Undo all admin changes | অ্যাডমিনের সব পরিবর্তন ফিরিয়ে নিন | تراجع عن كل تغييرات الإدارة | 撤销所有后台更改
+errors | Some fields need attention. | কয়েকটি ঘর ঠিক করতে হবে। | بعض الحقول تحتاج إلى تصحيح. | 有些字段需要修改。
+fallback | Empty languages show the English text. | খালি ভাষায় ইংরেজি লেখা দেখাবে। | تعرض اللغات الفارغة النص الإنجليزي. | 未填写的语言会显示英文。
+english_only | Write this in English. | এটি ইংরেজিতে লিখুন। | اكتب هذا بالإنجليزية. | 请用英文填写。
+heading_hint | Start a heading with ## | শিরোনামের শুরুতে ## দিন | ابدأ العنوان بـ ## | 标题以 ## 开头
+line_hint | One per line. | প্রতি লাইনে একটি। | عنصر واحد في كل سطر. | 每行一项。
+agenda_hint | One per line, time first: 10:00 Topic | প্রতি লাইনে একটি, আগে সময়: 10:00 বিষয় | عنصر في كل سطر، الوقت أولاً: 10:00 الموضوع | 每行一项，先写时间：10:00 主题
+f.name | Name | নাম | الاسم | 名称
+f.title | Title | শিরোনাম | العنوان | 标题
+f.text | Text | লেখা | النص | 正文
+f.summary | Short description | ছোট বর্ণনা | وصف قصير | 简介
+f.body | Full text | পুরো লেখা | النص الكامل | 全文
+f.link | Button text | বাটনের লেখা | نص الزر | 按钮文字
+f.route | Button opens | বাটনে যা খুলবে | يفتح الزر | 按钮跳转
+f.type | Type | ধরন | النوع | 类型
+f.style | Style | ধাঁচ | النمط | 样式
+f.enabled | On | চালু | مفعّل | 启用
+f.closable | Visitors can close it | ভিজিটর বন্ধ করতে পারবেন | يمكن للزائر إغلاقه | 访客可关闭
+f.starts_at | Starts | শুরু | يبدأ | 开始
+f.ends_at | Ends | শেষ | ينتهي | 结束
+f.status | Status | অবস্থা | الحالة | 状态
+f.price | Price | দাম | السعر | 价格
+f.price_6m | Price, 6 months | দাম, ৬ মাস | السعر، 6 أشهر | 6 个月价格
+f.price_1y | Price, 1 year | দাম, ১ বছর | السعر، سنة | 1 年价格
+f.price_2y | Price, 2 years | দাম, ২ বছর | السعر، سنتان | 2 年价格
+f.code | Code | কোড | الرمز | 代码
+f.category | Category | বিভাগ | الفئة | 类别
+f.level | Level | লেভেল | المستوى | 级别
+f.format | Format | ধরন | الطريقة | 形式
+f.taught | Taught in | পড়ানোর ভাষা | لغة التدريس | 授课语言
+f.weeks | Weeks | সপ্তাহ | الأسابيع | 周数
+f.in | Date | তারিখ | التاريخ | 日期
+f.time | Time | সময় | الوقت | 时间
+f.hours | Hours | ঘণ্টা | الساعات | 小时
+f.minutes | Minutes | মিনিট | الدقائق | 分钟
+f.seats | Seats left | বাকি আসন | المقاعد المتبقية | 剩余名额
+f.instructor | Instructor | প্রশিক্ষক | المدرب | 讲师
+f.know | Know before | আগে যা জানতে হবে | المطلوب مسبقًا | 课前要求
+f.points | What we will cover | যা আলোচনা হবে | ما سنتناوله | 讲座内容
+f.agenda | Plan for the day | দিনের পরিকল্পনা | خطة اليوم | 当天安排
+f.pages | Pages | পৃষ্ঠা | الصفحات | 页数
+f.inside | What is inside | ভেতরে কী আছে | المحتويات | 内容
+f.kind | Kind | ধরন | النوع | 类型
+f.file | File type | ফাইলের ধরন | نوع الملف | 文件格式
+f.role | Job title | পদ | المسمى الوظيفي | 职位
+f.expert | Expert in | দক্ষতা | الخبرة | 专长
+f.quote | Quote | উক্তি | الاقتباس | 引言
+f.before | Before the course | কোর্সের আগে | قبل الدورة | 学习前
+f.after | After the course | কোর্সের পরে | بعد الدورة | 学习后
+f.course | Course | কোর্স | الدورة | 课程
+f.student | Student | শিক্ষার্থী | الطالب | 学员
+f.completed | Completed on | শেষ করার তারিখ | تاريخ الإتمام | 完成日期
+f.issued | Issued on | ইস্যুর তারিখ | تاريخ الإصدار | 签发日期
+f.percent | Discount % | ছাড় % | الخصم % | 折扣 %
+f.expires | Last day | শেষ দিন | آخر يوم | 截止日期
+f.used | Used | ব্যবহার | الاستخدام | 已使用
+f.email | Email | ইমেইল | البريد الإلكتروني | 邮箱
+f.phone | Mobile number | মোবাইল নম্বর | رقم الجوال | 手机号码
+f.courses | Courses | কোর্স | الدورات | 课程
+f.rate | Commission % | কমিশন % | العمولة % | 佣金 %
+f.owed | Owed | পাওনা | المستحق | 应付
+f.method | Pay to | পেমেন্টের মাধ্যম | طريقة الدفع | 付款方式
+f.item | Item | পণ্য | العنصر | 项目
+f.date | Date | তারিখ | التاريخ | 日期
+f.number | Order | অর্ডার | الطلب | 订单
+f.group | Group | গ্রুপ | المجموعة | 分组
+f.question | Question | প্রশ্ন | السؤال | 问题
+f.answer | Answer | উত্তর | الإجابة | 答案
+f.message | Message | বার্তা | الرسالة | 消息
+f.sessions | Practice sessions | অনুশীলন সেশন | جلسات التدريب | 练习次数
+f.system | Simulator | সিমুলেটর | المحاكي | 模拟器
+f.plan | Plan | প্ল্যান | الخطة | 套餐
+f.assignment | Assignment | অ্যাসাইনমেন্ট | الواجب | 作业
+f.duration | Length | মেয়াদ | المدة | 时长
+o.status.live | On the site | সাইটে আছে | على الموقع | 已上线
+o.status.scheduled | Scheduled | নির্ধারিত | مجدول | 已排期
+o.status.ended | Ended | শেষ | منتهٍ | 已结束
+o.status.off | Off | বন্ধ | متوقف | 已关闭
+o.status.published | Published | প্রকাশিত | منشور | 已发布
+o.status.draft | Draft | খসড়া | مسودة | 草稿
+o.status.valid | Valid | বৈধ | صالحة | 有效
+o.status.revoked | Cancelled | বাতিল | ملغاة | 已撤销
+o.status.paid | Paid | পেমেন্ট হয়েছে | مدفوع | 已付款
+o.status.pending | Waiting for payment | পেমেন্টের অপেক্ষায় | بانتظار الدفع | 等待付款
+o.status.refunded | Refunded | টাকা ফেরত হয়েছে | مُسترد | 已退款
+o.status.failed | Failed | ব্যর্থ | فشل | 失败
+o.status.active | Active | চালু | نشط | 正常
+o.status.blocked | Blocked | বন্ধ করা | محظور | 已停用
+o.status.waiting | Waiting for approval | অনুমোদনের অপেক্ষায় | بانتظار الموافقة | 待审批
+o.status.paused | Paused | স্থগিত | موقوف | 已暂停
+o.status.new | New | নতুন | جديدة | 新消息
+o.status.answered | Answered | উত্তর দেওয়া হয়েছে | تم الرد | 已回复
+o.status.todo | Not submitted | জমা দেওয়া হয়নি | لم يُسلَّم | 未提交
+o.status.submitted | To review | যাচাই বাকি | للمراجعة | 待审阅
+o.status.review | Being reviewed | দেখা হচ্ছে | قيد المراجعة | 审阅中
+o.status.changes | Changes asked | পরিবর্তন চাওয়া হয়েছে | طُلب تعديل | 已要求修改
+o.status.approved | Approved | অনুমোদিত | معتمد | 已通过
+o.type.bar | Bar at the top | উপরের বার | شريط أعلى الصفحة | 顶部横条
+o.type.popup | Popup | পপআপ | نافذة منبثقة | 弹窗
+o.type.online | Online | অনলাইন | عبر الإنترنت | 线上
+o.type.in_person | In person | সরাসরি | حضوريًا | 线下
+o.type.contact | Contact | যোগাযোগ | تواصل | 联系
+o.type.consultation | Consultation | পরামর্শ | استشارة | 咨询
+o.type.quote | Quote | কোটেশন | عرض سعر | 报价
+o.type.abroad | Study abroad | বিদেশে পড়াশোনা | الدراسة في الخارج | 留学
+o.style.info | Information, blue | তথ্য, নীল | معلومات، أزرق | 信息，蓝色
+o.style.offer | Offer, white | অফার, সাদা | عرض، أبيض | 优惠，白色
+o.style.urgent | Urgent, red | জরুরি, লাল | عاجل، أحمر | 紧急，红色
+do.on | Turn on | চালু করুন | تفعيل | 开启
+do.off | Turn off | বন্ধ করুন | إيقاف | 关闭
+do.revoke | Cancel certificate | সার্টিফিকেট বাতিল করুন | إلغاء الشهادة | 撤销证书
+do.revoke_ask | Cancel this certificate? The verify page will say it is no longer valid. | সার্টিফিকেটটি বাতিল করবেন? যাচাই পেজে এটি আর বৈধ নয় দেখাবে। | إلغاء هذه الشهادة؟ ستعرض صفحة التحقق أنها لم تعد صالحة. | 撤销此证书？核实页面将显示其已失效。
+do.restore | Make valid again | আবার বৈধ করুন | إعادة تفعيلها | 恢复有效
+do.paid | Mark as paid | পেমেন্ট হয়েছে চিহ্নিত করুন | تحديد كمدفوع | 标记为已付款
+do.refund | Refund | টাকা ফেরত দিন | استرداد | 退款
+do.refund_ask | Refund this order? The student loses access. | এই অর্ডারের টাকা ফেরত দেবেন? শিক্ষার্থীর অ্যাক্সেস বন্ধ হবে। | استرداد هذا الطلب؟ سيفقد الطالب الوصول. | 为此订单退款？学员将失去访问权限。
+do.approve | Approve | অনুমোদন করুন | موافقة | 批准
+do.pay | Mark commission as paid | কমিশন পরিশোধ হয়েছে চিহ্নিত করুন | تحديد العمولة كمدفوعة | 标记佣金已付
+do.answered | Mark as answered | উত্তর দেওয়া হয়েছে চিহ্নিত করুন | تحديد كتم الرد | 标记为已回复
+do.view | View public page | পাবলিক পেজ দেখুন | عرض الصفحة العامة | 查看公开页面
+over.waiting | Waiting for you | আপনার অপেক্ষায় | بانتظارك | 待处理
+over.clear | Nothing is waiting. | কোনো কাজ বাকি নেই। | لا شيء بانتظارك. | 没有待处理事项。
+over.reviews | {1} :n assignment to review|[2,*] :n assignments to review | {1} :n টি অ্যাসাইনমেন্ট যাচাই বাকি|[2,*] :n টি অ্যাসাইনমেন্ট যাচাই বাকি | {1} واجب واحد للمراجعة|{2} واجبان للمراجعة|[3,10] :n واجبات للمراجعة|[11,*] :n واجبًا للمراجعة | [1,*] :n 份作业待审阅
+over.messages | {1} :n new message|[2,*] :n new messages | {1} :n টি নতুন বার্তা|[2,*] :n টি নতুন বার্তা | {1} رسالة جديدة|{2} رسالتان جديدتان|[3,10] :n رسائل جديدة|[11,*] :n رسالة جديدة | [1,*] :n 条新消息
+over.affiliates | {1} :n affiliate to approve|[2,*] :n affiliates to approve | {1} :n জন অ্যাফিলিয়েট অনুমোদন বাকি|[2,*] :n জন অ্যাফিলিয়েট অনুমোদন বাকি | {1} مسوّق واحد للموافقة|{2} مسوّقان للموافقة|[3,*] :n مسوّقين للموافقة | [1,*] :n 位推广员待审批
+over.orders | {1} :n order waiting for payment|[2,*] :n orders waiting for payment | {1} :n টি অর্ডারের পেমেন্ট বাকি|[2,*] :n টি অর্ডারের পেমেন্ট বাকি | {1} طلب واحد بانتظار الدفع|{2} طلبان بانتظار الدفع|[3,10] :n طلبات بانتظار الدفع|[11,*] :n طلبًا بانتظار الدفع | [1,*] :n 个订单等待付款
+over.sales | Sales, last 7 days | বিক্রি, গত ৭ দিন | المبيعات، آخر 7 أيام | 近 7 天销售额
+over.enrolments | Enrolments, last 7 days | ভর্তি, গত ৭ দিন | التسجيلات، آخر 7 أيام | 近 7 天报名
+over.recent | Recent orders | সাম্প্রতিক অর্ডার | أحدث الطلبات | 最近订单
+over.on_site | On the site now | এখন সাইটে | على الموقع الآن | 当前网站展示
+notice.preview | Live preview | লাইভ প্রিভিউ | معاينة مباشرة | 实时预览
+notice.preview_lang | Preview language | প্রিভিউর ভাষা | لغة المعاينة | 预览语言
+notice.when | When it shows | কখন দেখাবে | وقت العرض | 展示时间
+notice.when_hint | Bangladesh time. It turns itself off at the end. | বাংলাদেশ সময়। শেষ সময়ে নিজে থেকেই বন্ধ হবে। | بتوقيت بنغلاديش. يتوقف تلقائيًا عند النهاية. | 孟加拉国时间，到期自动关闭。
+notice.popup_hint | Use popups only for important news. | শুধু জরুরি খবরের জন্য পপআপ ব্যবহার করুন। | استخدم النوافذ للأخبار المهمة فقط. | 弹窗仅用于重要消息。
+notice.no_link | No button | বাটন নেই | بدون زر | 无按钮
+notice.end_first | The end must be after the start. | শেষ সময় শুরুর পরে হতে হবে। | يجب أن تكون النهاية بعد البداية. | 结束时间必须晚于开始时间。
+notice.sample | Your notice text appears here. | আপনার নোটিশের লেখা এখানে দেখা যাবে। | يظهر نص إشعارك هنا. | 通知内容将显示在这里。
+course.details | Details | বিস্তারিত | التفاصيل | 详情
+course.curriculum | Curriculum | সিলেবাস | المنهج | 课程大纲
+course.rules | Certificate rules | সার্টিফিকেটের নিয়ম | قواعد الشهادة | 证书规则
+course.new_hint | In the prototype a new course stays a draft. | প্রোটোটাইপে নতুন কোর্স খসড়া থাকে। | في النموذج الأولي تبقى الدورة الجديدة مسودة. | 原型中，新课程会保持草稿状态。
+course.language | Edit names in | যে ভাষায় নাম লিখবেন | تعديل الأسماء باللغة | 编辑语言
+course.module | Module :n | মডিউল :n | الوحدة :n | 模块 :n
+course.module_name | Module name | মডিউলের নাম | اسم الوحدة | 模块名称
+course.lesson_name | Lesson name | লেসনের নাম | اسم الدرس | 课程名称
+course.free | Free preview | ফ্রি প্রিভিউ | معاينة مجانية | 免费试看
+course.add_module | Add module | মডিউল যোগ করুন | إضافة وحدة | 添加模块
+course.add_lesson | Add lesson | লেসন যোগ করুন | إضافة درس | 添加课程
+course.has_assignment | This module has an assignment | এই মডিউলে অ্যাসাইনমেন্ট আছে | لهذه الوحدة واجب | 本模块有作业
+course.up | Move up | উপরে নিন | نقل لأعلى | 上移
+course.down | Move down | নিচে নিন | نقل لأسفل | 下移
+course.remove | Remove | সরান | إزالة | 移除
+course.min | Videos watched, at least % | অন্তত কত % ভিডিও দেখতে হবে | نسبة المشاهدة الدنيا % | 最低观看比例 %
+course.need_all | Every assignment must be submitted and approved | সব অ্যাসাইনমেন্ট জমা ও অনুমোদন হতে হবে | يجب تسليم كل الواجبات واعتمادها | 所有作业必须提交并通过
+course.auto | Issue the certificate automatically | সার্টিফিকেট নিজে থেকেই ইস্যু হবে | إصدار الشهادة تلقائيًا | 自动签发证书
+review.file | Submitted file | জমা দেওয়া ফাইল | الملف المُسلَّم | 提交的文件
+review.decision | Your decision | আপনার সিদ্ধান্ত | قرارك | 审阅结果
+review.feedback | Feedback for the student | শিক্ষার্থীর জন্য মতামত | ملاحظات للطالب | 给学员的反馈
+review.feedback_hint | Say what is right first, then what to fix. | আগে কী ঠিক আছে বলুন, পরে কী ঠিক করতে হবে। | ابدأ بما هو صحيح ثم ما يجب إصلاحه. | 先说做得好的地方，再说需要修改的地方。
+review.ask | Ask for changes | পরিবর্তন করতে বলুন | طلب تعديلات | 要求修改
+review.need_feedback | Write what the student should change. | শিক্ষার্থীকে কী বদলাতে হবে লিখুন। | اكتب ما يجب على الطالب تغييره. | 请写明学员需要修改的内容。
+review.next | Next assignment | পরের অ্যাসাইনমেন্ট | الواجب التالي | 下一份作业
+review.preview | Preview of the student’s file | শিক্ষার্থীর ফাইলের প্রিভিউ | معاينة ملف الطالب | 学员文件预览
+set.contact | Contact details | যোগাযোগের তথ্য | بيانات التواصل | 联系方式
+set.address | Address | ঠিকানা | العنوان | 地址
+set.whatsapp | WhatsApp link | WhatsApp লিংক | رابط WhatsApp | WhatsApp 链接
+set.messenger | Messenger link | Messenger লিংক | رابط Messenger | Messenger 链接
+set.languages | Languages in the menu | মেনুতে যে ভাষাগুলো থাকবে | اللغات في القائمة | 菜单中的语言
+set.english | English is always on. | ইংরেজি সবসময় চালু থাকে। | الإنجليزية مفعّلة دائمًا. | 英文始终启用。
+set.simulators | Simulator addresses | সিমুলেটরের ঠিকানা | عناوين المحاكيات | 模拟器地址
+set.live | Open to students | শিক্ষার্থীদের জন্য খোলা | مفتوح للطلاب | 对学员开放
+set.live_hint | When off, the site says “Launching soon”. | বন্ধ থাকলে সাইটে “শিগগির আসছে” দেখাবে। | عند الإيقاف يعرض الموقع «قريبًا». | 关闭时，网站显示“即将上线”。
+err.url | Enter a full address that starts with https:// | https:// দিয়ে শুরু পুরো ঠিকানা লিখুন | أدخل عنوانًا كاملاً يبدأ بـ https:// | 请输入以 https:// 开头的完整地址
+err.number | Enter a number, 0 or more. | ০ বা তার বেশি একটি সংখ্যা লিখুন। | أدخل رقمًا، 0 أو أكثر. | 请输入 0 或更大的数字。
+day_ago | {0} Today|{1} Yesterday|[2,*] :n days ago | {0} আজ|{1} গতকাল|[2,*] :n দিন আগে | {0} اليوم|{1} أمس|{2} قبل يومين|[3,10] قبل :n أيام|[11,*] قبل :n يومًا | {0} 今天|{1} 昨天|[2,*] :n 天前
+course.empty | No modules yet | এখনও কোনো মডিউল নেই | لا وحدات بعد | 暂无模块
+course.assignment_name | Assignment | অ্যাসাইনমেন্ট | الواجب | 作业
+course.after_create | Create the course first. Then you can add modules and lessons. | আগে কোর্স তৈরি করুন। তারপর মডিউল ও লেসন যোগ করতে পারবেন। | أنشئ الدورة أولاً، ثم أضف الوحدات والدروس. | 请先创建课程，然后添加模块和课时。
+course.assignments | Assignments | অ্যাসাইনমেন্ট | الواجبات | 作业
+course.assignments_body | One assignment per module. Turn it on inside the module. | প্রতি মডিউলে একটি অ্যাসাইনমেন্ট। মডিউলের ভেতরে এটি চালু করুন। | واجب واحد لكل وحدة. فعّله داخل الوحدة. | 每个模块一份作业，在模块内开启。
+over.chart_day | Day | দিন | اليوم | 日期

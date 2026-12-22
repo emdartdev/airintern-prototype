@@ -6,7 +6,7 @@
 @elseif($mine)
     <x-button :href="lroute('student.player', $course['slug'])" {{ $attributes }}>{{ __('course.cta.continue') }}</x-button>
 @elseif($state->role() === 'admin')
-    <x-button variant="outline" :href="lroute('admin.overview')" {{ $attributes }}>{{ __('course.cta.manage') }}</x-button>
+    <x-button variant="outline" :href="lroute('admin.edit', ['courses', $course['slug']])" {{ $attributes }}>{{ __('course.cta.manage') }}</x-button>
 @else
     <x-button :href="lroute('cart', ['add' => 'course:'.$course['slug']])" {{ $attributes }}>{{ __('ui.enroll') }}</x-button>
 @endif

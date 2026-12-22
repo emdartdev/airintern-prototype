@@ -107,6 +107,11 @@
   .float { position: fixed; bottom: calc(var(--float-bottom, 1rem) + env(safe-area-inset-bottom)); z-index: 40; }
 }
 
+/* In the admin the prototype tool sits at the end side, clear of the menu and the save bar. */
+.is-admin .float { left: auto; right: 1rem; }
+[dir='rtl'] .is-admin .float { left: 1rem; right: auto; }
+.is-admin:has(.savebar) { --float-bottom: 6rem; }
+
 /* AI assistant on a phone: a sheet that starts where the video ends. */
 @media (max-width: 63.99rem) {
   .sheet { position: fixed; inset-inline: 0; top: var(--sheet-top); bottom: 0; z-index: 45; background: var(--color-white); box-shadow: 0 -8px 24px rgb(8 18 32 / 0.25); }

@@ -30,9 +30,9 @@ class Learner
     }
 
     /** @return Collection<string, array> */
-    public function enrolments(): Collection
+    public function enrolments(?string $role = null): Collection
     {
-        return collect($this->file()['enrolments'][$this->state->role()] ?? [])->map(function (array $row, string $slug) {
+        return collect($this->file()['enrolments'][$role ?? $this->state->role()] ?? [])->map(function (array $row, string $slug) {
             $lessons = $this->lessons($slug);
             $extra = session("learner.watched.$slug", []);
             $watched = $lessons->keys()->filter(fn ($i) => $i <= $row['watched'] || in_array($i, $extra, true));

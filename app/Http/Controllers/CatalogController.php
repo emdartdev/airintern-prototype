@@ -17,7 +17,7 @@ class CatalogController extends Controller
 
     public function courses(Request $request)
     {
-        return view('pages.courses', ['courses' => $this->content->courses(), 'loading' => $request->query('state') === 'loading']);
+        return view('pages.courses', ['courses' => $this->content->courses()->where('status', '!=', 'draft'), 'loading' => $request->query('state') === 'loading']);
     }
 
     public function course()
