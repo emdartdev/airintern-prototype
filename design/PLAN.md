@@ -59,6 +59,7 @@ Definition of done for a page: four languages, looked at in a browser at 360 and
 - Campaign and notice dates are fixed (end 31 January 2027). After that date the home page shows the ended state.
 - The certificate QR is a drawing until phase 3.
 - Prototype bar labels stay in English because visitors never see them.
+- Reference site shikhefelo.com (viewed 22 December 2026, one-course landing page). Already shared: dark opening with one yellow action, price card that stays beside the content, "what you get" list, numbered curriculum, FAQ, WhatsApp button. Not taken, because the brief says to avoid it: very round shapes, repeated icon cards, centered phone layout, moving text strip. The owner decides in the phase 1 review whether to move closer.
 
 ## Placeholders so far
 - Prices (`resources/prototype/prices.php`), weeks and lesson counts (`courses.php`), campaign and notice dates
