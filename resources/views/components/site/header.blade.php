@@ -27,7 +27,7 @@
         <div class="hidden xl:block">
             <x-site.menu :label="$current" align="end" :name="__('ui.nav.language').': '.$current"><x-site.languages :class="$item" /></x-site.menu>
         </div>
-        <a href="{{ lroute('cart') }}" class="grid size-11 place-items-center rounded-sm hover:bg-ink-soft" aria-label="{{ __('ui.nav.cart') }}"><x-icon name="shopping-cart" /></a>
+        <a href="{{ lroute('cart') }}" class="relative grid size-11 place-items-center rounded-sm hover:bg-ink-soft" aria-label="{{ __('ui.nav.cart') }}"><x-icon name="shopping-cart" />@if($n = count(session('cart', [])))<span class="absolute end-0 top-0.5 grid size-5 place-items-center rounded-full bg-sign text-xs font-bold leading-none text-ink">{{ num($n) }}</span>@endif</a>
         @if($state->isGuest())
             <a href="{{ lroute('login') }}" class="hidden h-11 items-center rounded-md border-2 border-ink-line px-4 font-bold whitespace-nowrap hover:border-white xl:flex">{{ __('ui.nav.login') }}</a>
         @else

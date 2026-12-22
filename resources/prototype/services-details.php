@@ -1,0 +1,12 @@
+<?php
+
+/* What each service includes. Titles and summaries are in lang home.services.items. */
+
+return [
+    'management-system' => [t4('A website for your packages and enquiries', 'প্যাকেজ ও গ্রাহকের বার্তার জন্য ওয়েবসাইট', 'موقع لباقاتك واستفسارات عملائك', '展示线路并接收咨询的网站'), t4('Accounts management software you open in a browser', 'ব্রাউজারে চলে এমন হিসাবের সফটওয়্যার', 'برنامج حسابات يعمل في المتصفح', '在浏览器中使用的账务软件'), t4('Excel sheets to track sales, suppliers and staff', 'বিক্রি, সাপ্লায়ার ও কর্মীর খোঁজ রাখার Excel শিট', 'جداول Excel لمتابعة المبيعات والموردين والموظفين', '跟踪销售、供应商和员工的 Excel 表格'), t4('Training for your team', 'আপনার টিমের প্রশিক্ষণ', 'تدريب لفريقك', '团队培训')],
+    'web-development' => [t4('Pages for tours, tickets and visa services', 'ট্যুর, টিকিট ও ভিসা সেবার পেজ', 'صفحات للرحلات والتذاكر والتأشيرات', '旅游、机票和签证页面'), t4('A design that works on phones', 'ফোনে ভালোভাবে চলে এমন ডিজাইন', 'تصميم يعمل على الهواتف', '适配手机的设计'), t4('An admin panel you can use yourself', 'নিজে চালানোর মতো অ্যাডমিন প্যানেল', 'لوحة إدارة تستخدمها بنفسك', '可自行操作的后台')],
+    'digital-marketing' => [t4('A campaign plan with a budget', 'বাজেটসহ ক্যাম্পেইন পরিকল্পনা', 'خطة حملة بميزانية', '含预算的推广计划'), t4('Facebook and Google ads', 'Facebook ও Google বিজ্ঞাপন', 'إعلانات Facebook وGoogle', 'Facebook 和 Google 广告'), t4('A monthly report in simple words', 'সহজ ভাষায় মাসিক রিপোর্ট', 'تقرير شهري بلغة بسيطة', '通俗易懂的月度报告')],
+    'graphic-design' => [t4('Fare offers and tour posters', 'ভাড়ার অফার ও ট্যুর পোস্টার', 'عروض أسعار وملصقات رحلات', '特价机票图与旅游海报'), t4('Social media templates your team can reuse', 'টিম বারবার ব্যবহার করতে পারবে এমন টেমপ্লেট', 'قوالب يعيد فريقك استخدامها', '团队可重复使用的模板'), t4('Files for print and screen', 'প্রিন্ট ও স্ক্রিনের ফাইল', 'ملفات للطباعة والشاشة', '印刷与屏幕文件')],
+    'video-editing' => [t4('Tour videos and reels', 'ট্যুর ভিডিও ও রিলস', 'فيديوهات رحلات ومقاطع قصيرة', '旅游视频与短视频'), t4('Subtitles in Bangla or English', 'বাংলা বা ইংরেজি সাবটাইটেল', 'ترجمة بالبنغالية أو الإنجليزية', '孟加拉语或英语字幕'), t4('Sizes for each channel', 'প্রতিটি মাধ্যমের সঠিক মাপ', 'مقاسات لكل قناة', '适配各平台的尺寸')],
+    'ai-automation' => [t4('Automatic first replies to enquiries', 'গ্রাহকের বার্তার প্রথম উত্তর নিজে থেকেই', 'ردود أولى تلقائية على الاستفسارات', '自动首次回复咨询'), t4('Reports that arrive every morning', 'প্রতিদিন সকালে রিপোর্ট', 'تقارير تصل كل صباح', '每天早上自动送达的报告'), t4('A person checks before anything important is sent', 'গুরুত্বপূর্ণ কিছু পাঠানোর আগে একজন মানুষ যাচাই করেন', 'يراجع شخص كل ما هو مهم قبل إرساله', '重要内容发送前由人工审核')],
+];

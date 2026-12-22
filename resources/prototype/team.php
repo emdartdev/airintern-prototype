@@ -1,0 +1,11 @@
+<?php
+
+/* PLACEHOLDERS: sample people only. Replace every entry. */
+
+return [
+    'instructor-1' => ['name' => t4('Sample instructor 1', 'নমুনা প্রশিক্ষক ১', 'مدرب تجريبي 1', '示例讲师 1'), 'role' => t4('GDS and ticketing instructor', 'GDS ও টিকেটিং প্রশিক্ষক', 'مدرب GDS والتذاكر', 'GDS 与票务讲师'), 'expert' => [t4('Sabre and Amadeus', 'Sabre ও Amadeus', 'Sabre وAmadeus', 'Sabre 与 Amadeus'), t4('Reissue and refund', 'রিইস্যু ও রিফান্ড', 'إعادة الإصدار والاسترداد', '改签与退票')], 'teaches' => ['sabre-master-class', 'amadeus-master-class', 'gds-mastery-pro']],
+    'instructor-2' => ['name' => t4('Sample instructor 2', 'নমুনা প্রশিক্ষক ২', 'مدرب تجريبي 2', '示例讲师 2'), 'role' => t4('Visa processing instructor', 'ভিসা প্রসেসিং প্রশিক্ষক', 'مدرب معاملات التأشيرات', '签证讲师'), 'expert' => [t4('Tourist and work visa files', 'ট্যুরিস্ট ও ওয়ার্ক ভিসার ফাইল', 'ملفات تأشيرات السياحة والعمل', '旅游与工作签证材料'), t4('Client interviews', 'গ্রাহকের সাথে সাক্ষাৎ', 'مقابلات العملاء', '客户面谈')], 'teaches' => ['visa-processing']],
+    'instructor-3' => ['name' => t4('Sample instructor 3', 'নমুনা প্রশিক্ষক ৩', 'مدرب تجريبي 3', '示例讲师 3'), 'role' => t4('Travel accounting instructor', 'ট্রাভেল অ্যাকাউন্টিং প্রশিক্ষক', 'مدرب محاسبة السفر', '旅行社会计讲师'), 'expert' => [t4('Agency accounts', 'এজেন্সির হিসাব', 'حسابات الوكالات', '旅行社账务'), t4('Excel reports', 'Excel রিপোর্ট', 'تقارير Excel', 'Excel 报表')], 'teaches' => ['travel-accounting', 'office-workspace']],
+    'instructor-4' => ['name' => t4('Sample instructor 4', 'নমুনা প্রশিক্ষক ৪', 'مدرب تجريبي 4', '示例讲师 4'), 'role' => t4('Digital and AI instructor', 'ডিজিটাল ও AI প্রশিক্ষক', 'مدرب المهارات الرقمية والذكاء الاصطناعي', '数字与 AI 讲师'), 'expert' => [t4('Digital marketing', 'ডিজিটাল মার্কেটিং', 'التسويق الرقمي', '数字营销'), t4('Canva and AI tools', 'Canva ও AI টুল', 'Canva وأدوات الذكاء الاصطناعي', 'Canva 与 AI 工具')], 'teaches' => ['digital-marketing-ai', 'ai-literacy', 'graphic-design-canva-ai', 'website-management']],
+    'advisor-1' => ['name' => t4('Sample advisor', 'নমুনা পরামর্শক', 'مستشار تجريبي', '示例顾问'), 'role' => t4('Career advisor', 'ক্যারিয়ার পরামর্শক', 'مستشار مهني', '职业顾问'), 'expert' => [t4('Choosing a route', 'পথ বাছাই', 'اختيار المسار', '选择路线'), t4('Interview preparation', 'ইন্টারভিউর প্রস্তুতি', 'التحضير للمقابلات', '面试准备')], 'teaches' => []],
+];

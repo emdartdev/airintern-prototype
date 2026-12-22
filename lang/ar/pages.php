@@ -8,4 +8,5 @@ return [
     'contact' => 'تواصل معنا', 'faq' => 'الأسئلة الشائعة', 'privacy' => 'الخصوصية', 'terms' => 'الشروط', 'refunds' => 'سياسة الاسترداد', 'cart' => 'السلة', 'checkout' => 'إتمام الدفع',
     'login' => 'تسجيل الدخول', 'register' => 'إنشاء حساب', 'student.dashboard' => 'لوحة التحكم', 'student.learning' => 'دوراتي', 'student.certificates' => 'الشهادات',
     'student.affiliate' => 'التسويق بالعمولة', 'student.profile' => 'الملف الشخصي', 'admin.overview' => 'لوحة الإدارة',
+    'master-classes.show' => 'دورة مكثفة', 'events.show' => 'لقاء', 'ebooks.show' => 'كتاب إلكتروني', 'team.show' => 'الفريق', 'stories.show' => 'قصة نجاح', 'blog.category' => 'المدونة', 'blog.show' => 'مقال', 'forgot' => 'نسيت كلمة المرور', 'maintenance' => 'صيانة', 'order.result' => 'الطلب',
 ];

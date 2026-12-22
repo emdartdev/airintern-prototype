@@ -70,6 +70,9 @@
         ],
         "pre-package-uninstall": [
             "Illuminate\\Foundation\\ComposerScripts::prePackageUninstall"
+        ],
+        "lang": [
+            "@php scripts/lang.php"
         ]
     },
     "extra": {

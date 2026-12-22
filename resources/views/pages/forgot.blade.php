@@ -1,0 +1,1 @@
+<x-auth :title="__('shop.auth.forgot_title')" :lead="__('shop.auth.forgot_body')"><x-form :button="__('shop.auth.send_link')" :done-title="__('shop.auth.sent')" :done-body="__('shop.auth.sent_body')"><x-field name="email" type="email" /></x-form><x-go :href="lroute('login')" class="mt-6">{{ __('ui.nav.login') }}</x-go></x-auth>

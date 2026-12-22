@@ -1,6 +1,8 @@
 <?php
 
+use App\Http\Controllers\CatalogController;
 use App\Http\Controllers\PrototypeController;
+use App\Http\Controllers\ShopController;
 use App\Http\Controllers\SiteController;
 use App\Http\Middleware\SetLocale;
 use Illuminate\Support\Facades\Route;
@@ -12,36 +14,57 @@ use Illuminate\Support\Facades\Route;
 */
 $pages = function () {
     Route::get('/', [SiteController::class, 'home'])->name('home');
-    Route::get('/courses/{course}', [SiteController::class, 'course'])->name('courses.show');
+
+    Route::controller(CatalogController::class)->group(function () {
+        Route::get('/courses', 'courses')->name('courses.index');
+        Route::get('/courses/{course}', 'course')->name('courses.show');
+        Route::get('/tracks/{course}', 'track')->name('tracks.show');
+        Route::get('/master-classes', 'masterClasses')->name('master-classes.index');
+        Route::get('/master-classes/{class}', 'masterClass')->name('master-classes.show');
+        Route::get('/webinars-seminars', 'events')->name('events.index');
+        Route::get('/webinars-seminars/{event}', 'event')->name('events.show');
+        Route::get('/simulators', 'simulators')->name('simulators');
+        Route::get('/ebooks', 'ebooks')->name('ebooks.index');
+        Route::get('/ebooks/{ebook}', 'ebook')->name('ebooks.show');
+        Route::get('/resources', 'resources')->name('resources.index');
+        Route::get('/all-access', 'allAccess')->name('all-access');
+        Route::get('/services', 'services')->name('services.index');
+        Route::get('/services/{service}', 'service')->name('services.show');
+    });
+
+    Route::controller(SiteController::class)->group(function () {
+        Route::get('/verify/{code?}', 'verify')->name('verify');
+        Route::get('/team', 'team')->name('team.index');
+        Route::get('/team/{person}', 'member')->name('team.show');
+        Route::get('/success-stories', 'stories')->name('stories.index');
+        Route::get('/success-stories/{story}', 'story')->name('stories.show');
+        Route::get('/blog', 'blog')->name('blog.index');
+        Route::get('/blog/category/{category}', 'blog')->name('blog.category');
+        Route::get('/blog/{article}', 'article')->name('blog.show');
+        Route::get('/faq', 'faq')->name('faq');
+        Route::get('/privacy', 'policy')->name('privacy');
+        Route::get('/terms', 'policy')->name('terms');
+        Route::get('/refund-policy', 'policy')->name('refunds');
+        Route::get('/study-abroad', 'page')->name('study-abroad');
+        Route::get('/career-consultation', 'page')->name('consultation');
+        Route::get('/affiliate-program', 'page')->name('affiliate');
+        Route::get('/contact', 'page')->name('contact');
+        Route::get('/login', 'page')->name('login');
+        Route::get('/sign-up', 'page')->name('register');
+        Route::get('/forgot-password', 'page')->name('forgot');
+        Route::get('/maintenance', 'page')->name('maintenance');
+    });
+
+    Route::controller(ShopController::class)->group(function () {
+        Route::get('/cart', 'cart')->name('cart');
+        Route::post('/cart/remove', 'remove')->name('cart.remove');
+        Route::post('/cart/coupon', 'coupon')->name('cart.coupon');
+        Route::get('/checkout', 'checkout')->name('checkout');
+        Route::get('/order/{status}', 'result')->whereIn('status', ['success', 'failed', 'pending'])->name('order.result');
+    });
 
     // Pages planned for later phases. Move each one up when it is built.
     foreach ([
-        'courses.index' => '/courses',
-        'tracks.show' => '/tracks/{course}',
-        'master-classes.index' => '/master-classes',
-        'events.index' => '/webinars-seminars',
-        'simulators' => '/simulators',
-        'ebooks.index' => '/ebooks',
-        'resources.index' => '/resources',
-        'all-access' => '/all-access',
-        'services.index' => '/services',
-        'services.show' => '/services/{service}',
-        'study-abroad' => '/study-abroad',
-        'consultation' => '/career-consultation',
-        'verify' => '/verify/{code?}',
-        'affiliate' => '/affiliate-program',
-        'team.index' => '/team',
-        'stories.index' => '/success-stories',
-        'blog.index' => '/blog',
-        'contact' => '/contact',
-        'faq' => '/faq',
-        'privacy' => '/privacy',
-        'terms' => '/terms',
-        'refunds' => '/refund-policy',
-        'cart' => '/cart',
-        'checkout' => '/checkout',
-        'login' => '/login',
-        'register' => '/sign-up',
         'student.dashboard' => '/student',
         'student.learning' => '/student/learning',
         'student.certificates' => '/student/certificates',
@@ -49,7 +72,7 @@ $pages = function () {
         'student.profile' => '/student/profile',
         'admin.overview' => '/admin',
     ] as $name => $uri) {
-        Route::get($uri, [SiteController::class, 'planned'])->name($name);
+        Route::get($uri, fn () => view('pages.planned', ['heading' => __('pages.'.route_base()), 'note' => null]))->name($name);
     }
 };
 

@@ -31,8 +31,8 @@
                 @foreach([
                     [__('home.board.format'), __('ui.format.'.$course['format'])],
                     [__('home.board.length'), tcount('ui.weeks', $course['weeks']).' / '.tcount('ui.lessons', $course['lessons'])],
-                    [__('course.starts'), __('course.starts_value')],
-                    [__('course.language'), __('course.language_value')],
+                    [__('course.starts'), $course['format'] === 'recorded' ? __('catalog.start_any') : __('course.starts_value')],
+                    [__('course.language'), __('catalog.taught.'.$course['taught'])],
                     [__('course.access'), __('course.access_value')],
                     [__('home.board.code'), null],
                 ] as [$label, $value])
@@ -62,7 +62,7 @@
                     @endunless
                     <h2 class="mt-6 text-base!">{{ __('course.buy.includes') }}</h2>
                     <ul class="mt-2 grid gap-2">
-                        @foreach(['live' => 'monitor-play', 'practice' => 'file-text', 'feedback' => 'clipboard-check', 'cert' => 'award'] as $key => $icon)<li class="flex items-start gap-3"><x-icon :name="$icon" class="mt-0.5 text-runway" />{{ __("course.buy.$key") }}</li>@endforeach
+                        @foreach(['live' => 'monitor-play', 'practice' => 'file-text', 'feedback' => 'clipboard-check', 'cert' => 'award'] as $key => $icon)@continue($key === 'practice' && ! $detail['command'])<li class="flex items-start gap-3"><x-icon :name="$icon" class="mt-0.5 text-runway" />{{ $key === 'live' && $course['format'] === 'recorded' ? tcount('ui.lessons', $course['lessons']).' ('.__('ui.format.recorded').')' : __("course.buy.$key") }}</li>@endforeach
                     </ul>
                     @if(! $owned && $campaign && $campaign['active'])
                         <a href="{{ lroute('all-access') }}" class="mt-5 flex min-h-12 items-end border-t border-line pt-4 font-bold text-runway underline underline-offset-4">{{ __('course.buy.campaign', ['date' => ldate($campaign['ends'])]) }}</a>
@@ -80,6 +80,7 @@
                 @foreach($sections as $id)<a href="#{{ $id }}" class="inline-flex min-h-11 items-center font-bold text-runway underline decoration-2 underline-offset-4 hover:text-runway-deep">{{ __("course.$id") }}</a>@endforeach
             </nav>
 
+            @if($detail['english'])<x-english-note class="mt-6" />@endif
             <section id="outcome" class="mt-8">
                 <h2 class="{{ $h2 }}">{{ __('course.outcome') }}</h2>
                 <ul class="mt-5 grid gap-3 text-lg">@foreach($detail['outcome'] as $line)<li class="flex gap-3"><x-icon name="check" class="mt-1 size-6 text-success" />{{ $line }}</li>@endforeach</ul>
@@ -124,10 +125,10 @@
                         </details>
                     @endforeach
                 </div>
-                <div class="mt-8 grid items-center gap-x-8 gap-y-3 sm:grid-cols-[auto_1fr]">
-                    <p dir="ltr" lang="en" class="code justify-self-start rounded-md bg-ink-deep px-5 py-4 text-xl font-bold text-white sm:text-2xl"><span class="text-sign" aria-hidden="true">&gt; </span>115JANDACDXB</p>
+                @if($detail['command'])<div class="mt-8 grid items-center gap-x-8 gap-y-3 sm:grid-cols-[auto_1fr]">
+                    <p dir="ltr" lang="en" class="code justify-self-start rounded-md bg-ink-deep px-5 py-4 text-xl font-bold text-white sm:text-2xl"><span class="text-sign" aria-hidden="true">&gt; </span>{{ $detail['command']['text'] }}</p>
                     <p><strong class="block">{{ $detail['command']['title'] }}</strong><span class="text-slate">{{ $detail['command']['body'] }}</span></p>
-                </div>
+                </div>@endif
             </section>
 
             <section class="mt-16">
@@ -145,7 +146,7 @@
                 <h2 class="{{ $h2 }}">{{ __('course.instructor') }}</h2>
                 <div class="mt-6 grid gap-6 sm:grid-cols-[12rem_1fr]">
                     <x-photo :what="__('course.instructor_photo')" size="480 × 480" ratio="1" class="max-sm:w-48" />
-                    <div><h3>{{ __('course.instructor_name') }}</h3><p class="text-slate">{{ __('course.instructor_role') }}</p><p class="mt-3">{{ __('course.instructor_bio') }}</p></div>
+                    <div><h3>@if($instructor)<a class="hover:text-runway hover:underline" href="{{ lroute('team.show', $instructor['slug']) }}">{{ $instructor['name'] }}</a>@else{{ __('course.instructor_name') }}@endif</h3><p class="text-slate">{{ $instructor['role'] ?? __('course.instructor_role') }}</p><p class="mt-3">{{ __('course.instructor_bio') }}</p></div>
                 </div>
             </section>
 

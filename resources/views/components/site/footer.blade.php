@@ -1,5 +1,5 @@
 @php($c = config('academy.contact'))
-<footer class="on-ink no-print">
+<footer class="border-t border-ink-line on-ink no-print">
     <div class="wrap grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-[1.6fr_1fr_1fr_1fr] lg:gap-8">
         <div>
             <x-logo reversed class="h-11" />

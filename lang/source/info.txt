@@ -1,0 +1,105 @@
+services.lead | Air Intern Academy also works for travel agencies. Choose a service, tell us what you need, and we send a quote. | Air Intern Academy ট্রাভেল এজেন্সির জন্যও কাজ করে। একটি সার্ভিস বেছে নিন, কী দরকার জানান, আমরা খরচের হিসাব পাঠাব। | تعمل Air Intern Academy مع وكالات السفر أيضًا. اختر خدمة وأخبرنا بما تحتاجه وسنرسل لك عرض سعر. | Air Intern Academy 也为旅行社提供服务。选择服务并告诉我们需求，我们会发送报价。
+services.get | What you get | যা যা পাবেন | ما ستحصل عليه | 您将获得
+services.how | How we work | যেভাবে কাজ করি | كيف نعمل | 合作流程
+services.step.0 | You send the form | আপনি ফর্ম পাঠান | ترسل النموذج | 您提交表单
+services.step.1 | We call and ask about your agency | আমরা ফোন করে এজেন্সি সম্পর্কে জেনে নিই | نتصل بك ونسأل عن وكالتك | 我们致电了解您的旅行社
+services.step.2 | You get a written quote with a price and dates | মূল্য ও তারিখসহ লিখিত হিসাব পাবেন | تستلم عرضًا مكتوبًا بالسعر والمواعيد | 您收到含价格和日期的书面报价
+services.step.3 | Work starts after you approve it | আপনি অনুমোদন দিলে কাজ শুরু হয় | يبدأ العمل بعد موافقتك | 您确认后开始工作
+services.quote | Request a quote | খরচের হিসাব চান | اطلب عرض سعر | 索取报价
+services.which | Service | সার্ভিস | الخدمة | 服务
+services.need | What do you need? | আপনার কী দরকার? | ماذا تحتاج؟ | 您需要什么？
+services.need_hint | For example: a website with tour packages and a visa page. | যেমন: ট্যুর প্যাকেজ ও ভিসা পেজসহ একটি ওয়েবসাইট। | مثال: موقع يعرض باقات الرحلات وصفحة للتأشيرات. | 例如：一个包含旅游线路和签证页面的网站。
+services.done | Your request is with us | আপনার অনুরোধ পেয়েছি | وصلنا طلبك | 我们已收到您的需求
+services.other | Other services | অন্য সার্ভিস | خدمات أخرى | 其他服务
+abroad.lead | We are preparing a guidance service for students who want to study in these two countries. | এই দুই দেশে পড়তে চান এমন শিক্ষার্থীদের জন্য আমরা একটি পরামর্শ সেবা তৈরি করছি। | نُعدّ خدمة إرشاد للطلاب الراغبين في الدراسة في هذين البلدين. | 我们正在为希望前往这两个国家留学的学生准备咨询服务。
+abroad.soon | Coming soon | শিগগিরই আসছে | قريبًا | 即将推出
+abroad.malaysia | Malaysia | মালয়েশিয়া | ماليزيا | 马来西亚
+abroad.lithuania | Lithuania | লিথুয়ানিয়া | ليتوانيا | 立陶宛
+abroad.plan | We plan to help with: choosing a course, preparing documents and understanding the visa steps. | যেসব কাজে সাহায্যের পরিকল্পনা আছে: কোর্স বাছাই, কাগজপত্র তৈরি ও ভিসার ধাপ বোঝা। | نخطط للمساعدة في: اختيار التخصص وتجهيز المستندات وفهم خطوات التأشيرة. | 我们计划协助：选择专业、准备材料、了解签证步骤。
+abroad.form | Tell me when it opens | চালু হলে আমাকে জানান | أخبرني عند الافتتاح | 开放后通知我
+abroad.country | Which country? | কোন দেশ? | أي بلد؟ | 哪个国家？
+abroad.study | What do you want to study? | কী নিয়ে পড়তে চান? | ماذا تريد أن تدرس؟ | 您想学什么专业？
+abroad.done | You are on the list | আপনি তালিকায় আছেন | أنت على القائمة | 您已加入名单
+abroad.done_body | We will contact you when the service opens. This is not an application. | সেবা চালু হলে যোগাযোগ করব। এটি ভর্তির আবেদন নয়। | سنتواصل معك عند افتتاح الخدمة. هذا ليس طلب التحاق. | 服务开放后我们会联系您。这不是入学申请。
+consult.title | A free talk about your career | আপনার ক্যারিয়ার নিয়ে ফ্রি আলোচনা | حديث مجاني عن مسارك المهني | 免费聊聊您的职业规划
+consult.lead | You talk to an advisor on the phone or online. You leave with a clear next step. | ফোনে বা অনলাইনে একজন পরামর্শকের সাথে কথা বলবেন। শেষে জানবেন এরপর কী করতে হবে। | تتحدث مع مستشار عبر الهاتف أو الإنترنت، وتخرج بخطوة تالية واضحة. | 通过电话或线上与顾问交流，结束时您会清楚下一步该做什么。
+consult.happens | What happens in the session | আলোচনায় যা হয় | ماذا يحدث في الجلسة | 咨询过程
+consult.step.0 | We ask about you | আপনার কথা শুনি | نسأل عنك | 了解您的情况
+consult.step_body.0 | Your education, work experience, English level and the time you have each week. | আপনার পড়াশোনা, কাজের অভিজ্ঞতা, ইংরেজির মান ও সপ্তাহে কত সময় দিতে পারবেন। | تعليمك وخبرتك ومستوى لغتك الإنجليزية والوقت المتاح لك أسبوعيًا. | 您的学历、工作经验、英语水平和每周可用时间。
+consult.step.1 | We explain the jobs | পদগুলো বুঝিয়ে বলি | نشرح الوظائف | 介绍岗位
+consult.step_body.1 | What people do all day in ticketing, reservation, visa and accounts. | টিকেটিং, রিজার্ভেশন, ভিসা ও অ্যাকাউন্টসে সারা দিন কী কাজ হয়। | ماذا يفعل الموظفون يوميًا في التذاكر والحجوزات والتأشيرات والحسابات. | 票务、预订、签证和会计岗位每天做什么。
+consult.step.2 | We suggest a route | একটি পথ সাজিয়ে দিই | نقترح مسارًا | 建议路线
+consult.step_body.2 | One course or a track, or a free resource if you are not ready to pay. | একটি কোর্স বা ট্র্যাক, আর এখনই খরচ করতে না চাইলে একটি ফ্রি রিসোর্স। | دورة أو مسار، أو مورد مجاني إن لم تكن مستعدًا للدفع. | 一门课程或一条路线；若暂不想付费，我们会推荐免费资料。
+consult.goal | What do you want to do? | আপনি কী করতে চান? | ماذا تريد أن تفعل؟ | 您的目标是什么？
+consult.goals.0 | Get a first job in travel | ট্রাভেলে প্রথম চাকরি পেতে | الحصول على أول وظيفة في السفر | 找到第一份旅游业工作
+consult.goals.1 | Get better at my current job | বর্তমান কাজে আরও দক্ষ হতে | التطور في عملي الحالي | 提升现有工作能力
+consult.goals.2 | Start my own agency | নিজের এজেন্সি শুরু করতে | تأسيس وكالتي الخاصة | 自己开旅行社
+consult.goals.3 | I am not sure yet | এখনও নিশ্চিত নই | لست متأكدًا بعد | 还不确定
+consult.day | Choose a day | একটি দিন বেছে নিন | اختر يومًا | 选择日期
+consult.time | Choose a time | একটি সময় বেছে নিন | اختر وقتًا | 选择时间
+consult.done | Your consultation is booked | আপনার পরামর্শের সময় ঠিক হয়েছে | تم حجز استشارتك | 咨询已预约
+consult.done_body | An advisor will call the number you gave. If you cannot make it, message us on WhatsApp. | আপনার দেওয়া নম্বরে একজন পরামর্শক ফোন করবেন। সময় না হলে WhatsApp-এ জানান। | سيتصل بك مستشار على الرقم الذي أدخلته. إن تعذّر عليك الموعد فراسلنا عبر WhatsApp. | 顾问会拨打您提供的号码。如时间有变，请通过 WhatsApp 告知我们。
+verify.title | Verify a certificate | সার্টিফিকেট যাচাই করুন | تحقق من شهادة | 验证证书
+verify.valid | This certificate is real | সার্টিফিকেটটি আসল | هذه الشهادة حقيقية | 该证书真实有效
+verify.valid_body | Air Intern Academy issued it to the person named below. | নিচের নামের ব্যক্তিকে Air Intern Academy এটি দিয়েছে। | أصدرتها Air Intern Academy للشخص المذكور أدناه. | 由 Air Intern Academy 颁发给以下人员。
+verify.missing | We have no certificate with this code | এই কোডে কোনো সার্টিফিকেট নেই | لا توجد لدينا شهادة بهذا الرمز | 没有找到此编号的证书
+verify.missing_body | Check each letter and number again. The letter O and the number 0 are easy to mix up. If the code is correct, this certificate is not from us. | প্রতিটি অক্ষর ও সংখ্যা আবার মিলিয়ে দেখুন। O অক্ষর আর 0 সংখ্যা গুলিয়ে যেতে পারে। কোড ঠিক থাকলে সার্টিফিকেটটি আমাদের দেওয়া নয়। | راجع كل حرف ورقم. من السهل الخلط بين الحرف O والرقم 0. إن كان الرمز صحيحًا فهذه الشهادة ليست صادرة عنا. | 请逐一核对字母和数字，字母 O 和数字 0 容易混淆。如果编号无误，则该证书并非由我们颁发。
+verify.revoked | This certificate was cancelled | সার্টিফিকেটটি বাতিল করা হয়েছে | أُلغيت هذه الشهادة | 该证书已被撤销
+verify.revoked_body | We issued it, but it is no longer valid. Please do not accept it. Contact us if you need to know more. | এটি আমরাই দিয়েছিলাম, তবে এখন আর বৈধ নয়। অনুগ্রহ করে গ্রহণ করবেন না। আরও জানতে যোগাযোগ করুন। | أصدرناها لكنها لم تعد صالحة. يرجى عدم قبولها. تواصل معنا لمعرفة المزيد. | 该证书由我们颁发，但已失效，请勿采信。如需了解更多，请联系我们。
+verify.invalid | This is not a certificate code | এটি সার্টিফিকেট কোড নয় | هذا ليس رمز شهادة | 这不是证书编号
+verify.revoked_on | Cancelled on | বাতিলের তারিখ | تاريخ الإلغاء | 撤销日期
+verify.privacy | We only show the name, course and dates. We never show contact details. | আমরা শুধু নাম, কোর্স ও তারিখ দেখাই। যোগাযোগের তথ্য কখনও দেখাই না। | نعرض الاسم والدورة والتواريخ فقط، ولا نعرض بيانات الاتصال أبدًا. | 我们只显示姓名、课程和日期，绝不显示联系方式。
+affiliate.title | Completed a course? Earn by recommending us | কোর্স শেষ করেছেন? অন্যকে জানিয়ে আয় করুন | أكملت دورة؟ اربح بترشيحنا للآخرين | 已完成课程？推荐他人即可获得佣金
+affiliate.lead | We only pay people who have studied here, because they can honestly say what the courses are like. | আমরা শুধু তাঁদেরই সুযোগ দিই যাঁরা এখানে পড়েছেন, কারণ কোর্স কেমন তা তাঁরাই ঠিক বলতে পারেন। | ندفع فقط لمن درس هنا، لأنهم يستطيعون وصف الدورات بصدق. | 我们只向在这里学习过的人支付佣金，因为他们能如实介绍课程。
+affiliate.who | Who can join | কারা যোগ দিতে পারেন | من يمكنه الانضمام | 谁可以加入
+affiliate.who_body | Students who have completed at least one course and have a certificate. | যাঁরা অন্তত একটি কোর্স শেষ করে সার্টিফিকেট পেয়েছেন। | الطلاب الذين أكملوا دورة واحدة على الأقل وحصلوا على شهادة. | 至少完成一门课程并获得证书的学员。
+affiliate.how | How it works | যেভাবে কাজ করে | كيف يعمل البرنامج | 运作方式
+affiliate.step.0 | Join from your student account | আপনার অ্যাকাউন্ট থেকে যোগ দিন | انضم من حسابك | 在学员账户中加入
+affiliate.step.1 | Share your own link | নিজের লিংক শেয়ার করুন | شارك رابطك الخاص | 分享您的专属链接
+affiliate.step.2 | Someone buys a course with it | লিংক দিয়ে কেউ কোর্স কেনেন | يشتري أحدهم دورة عبر الرابط | 有人通过链接购买课程
+affiliate.step.3 | You get a commission | আপনি কমিশন পান | تحصل على عمولة | 您获得佣金
+affiliate.pay | How payment works | টাকা যেভাবে পাবেন | كيف يتم الدفع | 如何付款
+affiliate.pay_body | Commission is [commission rate] of the price paid. We pay to bKash, Nagad or a bank account every month, once you reach [minimum amount]. A sale is counted after the refund period ends. | কমিশন হলো পরিশোধিত মূল্যের [কমিশনের হার]। [ন্যূনতম পরিমাণ] জমা হলে প্রতি মাসে bKash, Nagad বা ব্যাংকে টাকা পাঠাই। রিফান্ডের সময় শেষ হলে বিক্রিটি হিসাবে ধরা হয়। | العمولة هي [نسبة العمولة] من السعر المدفوع. ندفع شهريًا إلى bKash أو Nagad أو حساب بنكي عند بلوغ [الحد الأدنى]. تُحتسب عملية البيع بعد انتهاء مدة الاسترداد. | 佣金为实付金额的 [佣金比例]。达到 [最低金额] 后，我们每月付款至 bKash、Nagad 或银行账户。退款期结束后，订单才会计入。
+affiliate.rules | Two simple rules | দুটি সহজ নিয়ম | قاعدتان بسيطتان | 两条简单规则
+affiliate.rule.0 | Tell people that you earn a commission. | আপনি কমিশন পান, এটি মানুষকে জানাবেন। | أخبر الناس أنك تحصل على عمولة. | 请告知他人您会获得佣金。
+affiliate.rule.1 | Do not promise jobs or results. | চাকরি বা ফলাফলের প্রতিশ্রুতি দেবেন না। | لا تَعِد بوظائف أو نتائج. | 请勿承诺工作或结果。
+affiliate.cta | Go to my affiliate page | আমার অ্যাফিলিয়েট পেজে যান | اذهب إلى صفحة العمولة | 前往我的推广页面
+team.title | The people who teach and support you | যাঁরা পড়ান ও পাশে থাকেন | من يعلّمك ويدعمك | 教您、帮您的人
+team.lead | These are sample profiles. Real names, photos and experience go here before launch. | এগুলো নমুনা প্রোফাইল। চালুর আগে আসল নাম, ছবি ও অভিজ্ঞতা বসানো হবে। | هذه ملفات تجريبية. ستوضع الأسماء والصور والخبرات الحقيقية قبل الإطلاق. | 以下为示例资料，上线前将替换为真实姓名、照片和经历。
+team.photo | portrait at work | কাজের সময়ের ছবি | صورة أثناء العمل | 工作照
+team.expert | Expert in | দক্ষতা | الخبرة | 专长
+team.bio | [Short biography: past employers, years of experience and what this person helps students with.] | [সংক্ষিপ্ত পরিচয়: আগের কর্মস্থল, কত বছরের অভিজ্ঞতা এবং শিক্ষার্থীদের কী কাজে সাহায্য করেন।] | [نبذة قصيرة: جهات العمل السابقة وسنوات الخبرة وكيف يساعد الطلاب.] | [简介：过往任职单位、从业年限，以及如何帮助学员。]
+team.teaches | Teaches | যেসব কোর্স পড়ান | يدرّس | 教授课程
+team.all | See the whole team | পুরো টিম দেখুন | شاهد الفريق كاملاً | 查看整个团队
+stories.lead | How learners moved into travel work, step by step. These are sample stories. | শিক্ষার্থীরা কীভাবে ধাপে ধাপে ট্রাভেলের কাজে এলেন। এগুলো নমুনা গল্প। | كيف انتقل المتعلمون إلى العمل في السفر خطوة بخطوة. هذه قصص تجريبية. | 学员如何一步步进入旅游行业。以下为示例故事。
+stories.read | Read the story | গল্পটি পড়ুন | اقرأ القصة | 阅读故事
+stories.before | Before | আগে | قبل | 之前
+stories.after | After | পরে | بعد | 之后
+stories.course | Course taken | যে কোর্স করেছেন | الدورة | 所学课程
+stories.more | More stories | আরও গল্প | قصص أخرى | 更多故事
+blog.lead | Plain answers about GDS, tickets, visas and working in an agency. | GDS, টিকিট, ভিসা ও এজেন্সির কাজ নিয়ে সহজ উত্তর। | إجابات واضحة عن GDS والتذاكر والتأشيرات والعمل في الوكالات. | 用通俗的话解答 GDS、机票、签证和旅行社工作的问题。
+blog.minutes | {1} :n minute read|[2,*] :n minute read | {1} পড়তে :n মিনিট|[2,*] পড়তে :n মিনিট | {1} قراءة في دقيقة|{2} قراءة في دقيقتين|[3,10] قراءة في :n دقائق|[11,*] قراءة في :n دقيقة | {1} 阅读约 :n 分钟|[2,*] 阅读约 :n 分钟
+blog.contents | In this article | এই লেখায় আছে | في هذا المقال | 本文内容
+blog.next | Read next | এরপর পড়ুন | اقرأ التالي | 接着阅读
+blog.course | Learn this properly | বিষয়টি ভালোভাবে শিখুন | تعلّم هذا بشكل صحيح | 系统学习
+blog.cat.careers | Careers | ক্যারিয়ার | المهن | 职业
+blog.cat.gds | GDS | GDS | GDS | GDS
+blog.cat.visa | Visa | ভিসা | التأشيرات | 签证
+blog.cat.agency | Running an agency | এজেন্সি চালানো | إدارة الوكالة | 旅行社经营
+contact.title | Talk to us | আমাদের সাথে কথা বলুন | تحدث معنا | 联系我们
+contact.lead | WhatsApp is the fastest way. For orders and refunds, use the form so we can find your account. | সবচেয়ে দ্রুত উত্তর পাবেন WhatsApp-এ। অর্ডার বা রিফান্ডের জন্য ফর্মটি ব্যবহার করুন, তাহলে আপনার অ্যাকাউন্ট খুঁজে পাব। | WhatsApp هو الأسرع. أما الطلبات والاسترداد فاستخدم النموذج لنتمكن من إيجاد حسابك. | WhatsApp 回复最快。订单和退款问题请填写表单，方便我们找到您的账户。
+contact.topic | What is it about? | কোন বিষয়ে? | ما الموضوع؟ | 咨询主题
+contact.topics.0 | Choosing a course | কোর্স বাছাই | اختيار دورة | 选择课程
+contact.topics.1 | Payment or refund | পেমেন্ট বা রিফান্ড | الدفع أو الاسترداد | 付款或退款
+contact.topics.2 | A problem in my course | কোর্সে কোনো সমস্যা | مشكلة في دورتي | 课程使用问题
+contact.topics.3 | Something else | অন্য কিছু | موضوع آخر | 其他
+contact.send | Send message | বার্তা পাঠান | أرسل الرسالة | 发送留言
+contact.done | Your message is with us | আপনার বার্তা পেয়েছি | وصلتنا رسالتك | 我们已收到您的留言
+contact.hours | Open hours | খোলা থাকে | ساعات العمل | 营业时间
+contact.hours_value | [Days and hours] | [দিন ও সময়] | [الأيام والساعات] | [营业日与时间]
+contact.map | map of the office | অফিসের ম্যাপ | خريطة المكتب | 办公室地图
+faq.title | Questions people ask us | যেসব প্রশ্ন আমরা বেশি পাই | أسئلة تصلنا كثيرًا | 常见问题
+faq.more | Did not find your answer? | উত্তর পাননি? | لم تجد إجابتك؟ | 没找到答案？
+policy.draft | Draft text. A lawyer should review this page before launch. | খসড়া লেখা। চালুর আগে একজন আইনজীবীকে দিয়ে দেখিয়ে নিতে হবে। | نص مسودة. يجب أن يراجعه محامٍ قبل الإطلاق. | 草稿文本。上线前应由律师审阅。
+policy.updated | Last updated: [date] | সর্বশেষ আপডেট: [তারিখ] | آخر تحديث: [التاريخ] | 最后更新：[日期]
+contact.office | Office address | অফিসের ঠিকানা | عنوان المكتب | 办公地址

@@ -14,6 +14,7 @@ return Application::configure(basePath: dirname(__DIR__))
     ->withMiddleware(function (Middleware $middleware): void {
         // Written by JavaScript when a visitor closes a notice, so it is not encrypted.
         $middleware->encryptCookies(except: ['aia_closed_notices']);
+        $middleware->web(append: [\App\Http\Middleware\PrototypeParams::class]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         $exceptions->shouldRenderJsonWhen(

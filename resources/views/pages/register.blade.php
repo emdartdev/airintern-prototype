@@ -1,0 +1,3 @@
+<x-auth :title="__('shop.auth.register')"><form id="enter" action="{{ lroute('student.dashboard') }}" hidden><input name="as" value="student"></form>
+    <x-form :button="__('pages.register')" go="enter"><x-field name="name" :hint="__('shop.auth.name_hint')" /><x-field name="email" type="email" /><x-field name="phone" type="tel" /><x-field name="password" type="password" rule="password" autocomplete="new-password" :hint="__('shop.auth.password_hint')" /></x-form>
+    <p class="mt-8 border-t border-line pt-5">{{ __('shop.auth.has_account') }} <a href="{{ lroute('login') }}" class="inline-flex min-h-11 items-center font-bold text-runway underline underline-offset-4">{{ __('ui.nav.login') }}</a></p></x-auth>

@@ -1,0 +1,4 @@
+<x-layout :title="__('pages.team.index')" :description="__('info.team.title')">
+    <div class="wrap pb-section pt-10 lg:pt-16"><h1 class="max-w-3xl text-h2! lg:text-6xl!">{{ __('info.team.title') }}</h1><x-sample class="mt-5">{{ __('info.team.lead') }}</x-sample>
+        <ul class="mt-10 grid gap-x-8 gap-y-12 sm:grid-cols-2 lg:grid-cols-6">@foreach($team as $p)<li class="{{ $loop->index < 2 ? 'lg:col-span-3' : 'lg:col-span-2' }}"><a href="{{ lroute('team.show', $p['slug']) }}" class="group block"><x-photo :what="__('info.team.photo')" :size="$loop->index < 2 ? '900 × 675' : '600 × 600'" :ratio="$loop->index < 2 ? '4/3' : '1'" /><span class="mt-4 block text-xl font-bold group-hover:text-runway group-hover:underline">{{ $p['name'] }}</span><span class="block">{{ $p['role'] }}</span><span class="mt-1 block text-sm text-slate">{{ implode(' / ', $p['expert']) }}</span></a></li>@endforeach</ul></div>
+</x-layout>

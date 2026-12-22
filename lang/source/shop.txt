@@ -1,0 +1,61 @@
+cart.title | Your cart | আপনার কার্ট | سلتك | 您的购物车
+cart.added | Added to your cart | কার্টে যোগ হয়েছে | أُضيف إلى سلتك | 已加入购物车
+cart.empty | Your cart is empty | আপনার কার্ট খালি | سلتك فارغة | 购物车是空的
+cart.empty_body | Choose a course first. If you are not sure, start with a free consultation. | আগে একটি কোর্স বেছে নিন। নিশ্চিত না হলে ফ্রি পরামর্শ নিন। | اختر دورة أولاً. إن لم تكن متأكدًا فابدأ باستشارة مجانية. | 请先选择课程。如不确定，可先预约免费咨询。
+cart.remove | Remove | সরান | إزالة | 移除
+cart.remove_item | Remove :name | :name সরান | إزالة :name | 移除 :name
+cart.coupon | Coupon code | কুপন কোড | رمز القسيمة | 优惠码
+cart.apply | Apply | ব্যবহার করুন | تطبيق | 使用
+cart.coupon_hint | Sample codes: WELCOME10 works, OLD5 has expired. | নমুনা কোড: WELCOME10 কাজ করে, OLD5-এর মেয়াদ শেষ। | رموز تجريبية: WELCOME10 يعمل، وOLD5 منتهي الصلاحية. | 示例优惠码：WELCOME10 可用，OLD5 已过期。
+cart.coupon_ok | Coupon :code applied | :code কুপন যোগ হয়েছে | طُبّقت القسيمة :code | 已使用优惠码 :code
+cart.coupon_bad | We do not know this code. Check the spelling. | কোডটি পাওয়া যায়নি। বানান মিলিয়ে দেখুন। | لا نعرف هذا الرمز. تحقق من كتابته. | 找不到此优惠码，请检查拼写。
+cart.coupon_old | This coupon has expired. | কুপনটির মেয়াদ শেষ হয়েছে। | انتهت صلاحية هذه القسيمة. | 此优惠码已过期。
+cart.summary | Order summary | অর্ডারের হিসাব | ملخص الطلب | 订单摘要
+cart.subtotal | Subtotal | মোট | المجموع الفرعي | 小计
+cart.discount | Discount | ছাড় | الخصم | 折扣
+cart.total | Total to pay | পরিশোধ করতে হবে | المبلغ المستحق | 应付总额
+cart.checkout | Go to checkout | চেকআউটে যান | إتمام الدفع | 去结账
+cart.keep | Keep looking | আরও দেখুন | تابع التصفح | 继续浏览
+checkout.title | Checkout | চেকআউট | إتمام الدفع | 结账
+checkout.you | Your details | আপনার তথ্য | بياناتك | 您的信息
+checkout.you_hint | Your course opens in the account with this email. | এই ইমেইলের অ্যাকাউন্টে কোর্স খুলবে। | ستُفتح الدورة في الحساب المرتبط بهذا البريد. | 课程将在此邮箱对应的账户中开通。
+checkout.pay | How do you want to pay? | কীভাবে পেমেন্ট করবেন? | كيف تريد الدفع؟ | 选择付款方式
+checkout.method.bkash | You go to bKash and confirm with your PIN there. | bKash-এ নিয়ে যাবে, সেখানে PIN দিয়ে নিশ্চিত করবেন। | تنتقل إلى bKash وتؤكد هناك برقمك السري. | 跳转至 bKash，在那里输入 PIN 确认。
+checkout.method.nagad | You go to Nagad and confirm with your PIN there. | Nagad-এ নিয়ে যাবে, সেখানে PIN দিয়ে নিশ্চিত করবেন। | تنتقل إلى Nagad وتؤكد هناك برقمك السري. | 跳转至 Nagad，在那里输入 PIN 确认。
+checkout.method.card | You go to a secure card page. We never see your card number. | নিরাপদ কার্ড পেজে নিয়ে যাবে। আপনার কার্ড নম্বর আমরা দেখি না। | تنتقل إلى صفحة دفع آمنة. لا نرى رقم بطاقتك أبدًا. | 跳转至安全的银行卡页面，我们看不到您的卡号。
+checkout.card | Card | কার্ড | بطاقة | 银行卡
+checkout.agree | I agree to the terms and the refund policy | আমি শর্তাবলি ও রিফান্ড নীতি মেনে নিচ্ছি | أوافق على الشروط وسياسة الاسترداد | 我同意服务条款和退款政策
+checkout.button | Pay :amount | :amount পেমেন্ট করুন | ادفع :amount | 支付 :amount
+checkout.working | Opening payment… | পেমেন্ট পেজ খুলছে… | جارٍ فتح صفحة الدفع… | 正在打开付款页面…
+checkout.demo | Prototype: choose the result you want to see. | প্রোটোটাইপ: কোন ফলাফল দেখতে চান বেছে নিন। | نموذج أولي: اختر النتيجة التي تريد رؤيتها. | 原型：请选择想查看的结果。
+result.success | Payment complete. Your course is open | পেমেন্ট হয়েছে। আপনার কোর্স খুলে গেছে | تم الدفع. دورتك مفتوحة الآن | 付款成功，课程已开通
+result.success_body | We sent a receipt to your email. You can start the first lesson now. | ইমেইলে রসিদ পাঠিয়েছি। এখনই প্রথম লেসন শুরু করতে পারেন। | أرسلنا الإيصال إلى بريدك. يمكنك بدء الدرس الأول الآن. | 收据已发送到您的邮箱，现在就可以开始第一节课。
+result.success_cta | Start learning | শেখা শুরু করুন | ابدأ التعلم | 开始学习
+result.failed | The payment did not go through | পেমেন্ট হয়নি | لم تتم عملية الدفع | 付款未成功
+result.failed_body | You were not charged. Check your balance or limit, then try again or choose another way to pay. | আপনার টাকা কাটা হয়নি। ব্যালেন্স বা লিমিট দেখে আবার চেষ্টা করুন, অথবা অন্যভাবে পেমেন্ট করুন। | لم يُخصم أي مبلغ. تحقق من رصيدك أو الحد المسموح ثم حاول مجددًا أو اختر طريقة أخرى. | 未扣款。请检查余额或限额后重试，或选择其他付款方式。
+result.failed_cta | Try again | আবার চেষ্টা করুন | حاول مرة أخرى | 重试
+result.pending | We are waiting for the payment | পেমেন্টের অপেক্ষায় আছি | ننتظر تأكيد الدفع | 正在等待付款确认
+result.pending_body | This can take a few minutes. Do not pay again. We will email you when the course opens. | কয়েক মিনিট লাগতে পারে। আবার পেমেন্ট করবেন না। কোর্স খুললে ইমেইলে জানাব। | قد يستغرق ذلك بضع دقائق. لا تدفع مرة أخرى. سنراسلك عند فتح الدورة. | 可能需要几分钟，请勿重复付款。课程开通后我们会发邮件通知您。
+result.pending_cta | Check again | আবার দেখুন | تحقق مرة أخرى | 重新查询
+result.order | Order number | অর্ডার নম্বর | رقم الطلب | 订单编号
+result.method | Paid with | পেমেন্টের মাধ্যম | طريقة الدفع | 付款方式
+result.help | Need help? Send us this order number. | সাহায্য লাগলে এই অর্ডার নম্বরটি আমাদের পাঠান। | تحتاج مساعدة؟ أرسل لنا رقم الطلب هذا. | 需要帮助？请把此订单编号发给我们。
+auth.login | Log in to continue learning | লগ ইন করে শেখা চালিয়ে যান | سجّل الدخول لمتابعة التعلم | 登录后继续学习
+auth.need | Please log in first. | আগে লগ ইন করুন। | يرجى تسجيل الدخول أولاً. | 请先登录。
+auth.forgot | Forgot your password? | পাসওয়ার্ড ভুলে গেছেন? | نسيت كلمة المرور؟ | 忘记密码？
+auth.no_account | No account yet? | অ্যাকাউন্ট নেই? | ليس لديك حساب؟ | 还没有账户？
+auth.has_account | Already have an account? | আগে থেকেই অ্যাকাউন্ট আছে? | لديك حساب بالفعل؟ | 已有账户？
+auth.register | Create your student account | আপনার শিক্ষার্থী অ্যাকাউন্ট খুলুন | أنشئ حساب الطالب | 创建学员账户
+auth.name_hint | Write it as you want it on your certificate. | সার্টিফিকেটে যেভাবে চান, সেভাবে লিখুন। | اكتبه كما تريد أن يظهر في شهادتك. | 请按希望在证书上显示的方式填写。
+auth.password_hint | At least 8 characters | অন্তত ৮টি অক্ষর | 8 أحرف على الأقل | 至少 8 个字符
+auth.show | Show password | পাসওয়ার্ড দেখুন | إظهار كلمة المرور | 显示密码
+auth.forgot_title | Get a new password | নতুন পাসওয়ার্ড নিন | احصل على كلمة مرور جديدة | 重设密码
+auth.forgot_body | Enter your email. We will send a link to set a new password. | আপনার ইমেইল লিখুন। নতুন পাসওয়ার্ড দেওয়ার লিংক পাঠাব। | أدخل بريدك الإلكتروني وسنرسل رابطًا لتعيين كلمة مرور جديدة. | 输入邮箱，我们会发送重设密码的链接。
+auth.send_link | Send the link | লিংক পাঠান | أرسل الرابط | 发送链接
+auth.sent | Check your email | আপনার ইমেইল দেখুন | تحقق من بريدك | 请查看邮箱
+auth.sent_body | If there is an account with this email, the link is on its way. Look in the spam folder too. | এই ইমেইলে অ্যাকাউন্ট থাকলে লিংকটি পৌঁছে যাবে। স্প্যাম ফোল্ডারও দেখুন। | إن كان هناك حساب بهذا البريد فسيصلك الرابط قريبًا. ابحث في مجلد الرسائل غير المرغوبة أيضًا. | 如果该邮箱已注册，链接即将送达。请同时查看垃圾邮件文件夹。
+auth.sign.0 | Your lessons open where you stopped | যেখানে থেমেছিলেন, সেখান থেকেই লেসন খুলবে | تُفتح دروسك من حيث توقفت | 从上次停下的地方继续
+auth.sign.1 | Your certificates are saved here | আপনার সার্টিফিকেট এখানে থাকে | شهاداتك محفوظة هنا | 证书保存在这里
+auth.sign.2 | Your orders and receipts are here too | অর্ডার ও রসিদও এখানে পাবেন | طلباتك وإيصالاتك هنا أيضًا | 订单和收据也在这里
+maintenance.title | We are updating the website | ওয়েবসাইটে কাজ চলছে | نحدّث الموقع حاليًا | 网站正在更新
+maintenance.body | Please come back in a little while. Your courses and certificates are safe. If you have a live class now, use the link in your email. | একটু পরে আবার আসুন। আপনার কোর্স ও সার্টিফিকেট নিরাপদ আছে। এখন লাইভ ক্লাস থাকলে ইমেইলের লিংকটি ব্যবহার করুন। | يرجى العودة بعد قليل. دوراتك وشهاداتك محفوظة. إن كانت لديك حصة مباشرة الآن فاستخدم الرابط في بريدك. | 请稍后再来。您的课程和证书都很安全。如果现在有直播课，请使用邮件中的链接。

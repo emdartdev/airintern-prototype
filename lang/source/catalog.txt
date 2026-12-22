@@ -1,0 +1,135 @@
+english_note | This part is available in English for now. | এই অংশটি আপাতত ইংরেজিতে আছে। | هذا الجزء متاح بالإنجليزية حاليًا. | 此部分目前仅提供英文版。
+free | Free | ফ্রি | مجاني | 免费
+buy | Buy | কিনুন | اشترِ | 购买
+add | Add to cart | কার্টে যোগ করুন | أضف إلى السلة | 加入购物车
+from | From | শুরু | ابتداءً من | 起价
+loading | Loading… | লোড হচ্ছে… | جارٍ التحميل… | 正在加载…
+courses.title | Find your course | আপনার কোর্স খুঁজুন | اعثر على دورتك | 找到适合您的课程
+courses.lead | Search by course, job or code. If you are new to the industry, start with the career track. | কোর্স, পদ বা কোড দিয়ে খুঁজুন। এই পেশায় নতুন হলে ক্যারিয়ার ট্র্যাক দিয়ে শুরু করুন। | ابحث باسم الدورة أو الوظيفة أو الرمز. إن كنت جديدًا في المجال فابدأ بالمسار المهني. | 可按课程、岗位或代码搜索。刚入行的话，建议从职业路线开始。
+courses.search | Search courses | কোর্স খুঁজুন | ابحث في الدورات | 搜索课程
+courses.placeholder | Sabre, visa, SBR | Sabre, ভিসা, SBR | Sabre، تأشيرة، SBR | Sabre、签证、SBR
+courses.filters | Filters | ফিল্টার | التصفية | 筛选
+courses.clear | Clear filters | ফিল্টার মুছুন | امسح التصفية | 清除筛选
+courses.show | Show courses | কোর্স দেখান | اعرض الدورات | 显示课程
+courses.none | No course matches these filters | এই ফিল্টারে কোনো কোর্স নেই | لا توجد دورة تطابق هذه التصفية | 没有符合条件的课程
+courses.none_body | Remove a filter or search with another word. You can also ask us which course fits you. | একটি ফিল্টার সরান বা অন্য শব্দে খুঁজুন। কোন কোর্স আপনার জন্য ঠিক, আমাদের জিজ্ঞাসাও করতে পারেন। | أزل أحد خيارات التصفية أو ابحث بكلمة أخرى. يمكنك أيضًا أن تسألنا عن الدورة المناسبة لك. | 请去掉一个筛选条件或换个词搜索，也可以直接咨询我们。
+filter.category | Category | বিভাগ | الفئة | 类别
+filter.level | Level | স্তর | المستوى | 级别
+filter.format | Format | ক্লাসের ধরন | طريقة الدراسة | 上课方式
+filter.taught | Taught in | ক্লাসের ভাষা | لغة التدريس | 授课语言
+filter.price | Price | মূল্য | السعر | 价格
+filter.all | All | সব | الكل | 全部
+category.track | Career track | ক্যারিয়ার ট্র্যাক | مسار مهني | 职业路线
+category.aviation | Aviation and travel | এভিয়েশন ও ট্রাভেল | الطيران والسفر | 航空与旅游
+category.it | IT for travel | ট্রাভেলের জন্য আইটি | تقنية المعلومات للسفر | 旅游业 IT
+taught.bn | Bangla | বাংলা | البنغالية | 孟加拉语
+taught.en | English | ইংরেজি | الإنجليزية | 英语
+price.low | Under ৳5,000 | ৳৫,০০০ এর কম | أقل من ⁦৳5,000⁩ | 低于 ৳5,000
+price.mid | ৳5,000 to ৳10,000 | ৳৫,০০০ থেকে ৳১০,০০০ | من ⁦৳5,000⁩ إلى ⁦৳10,000⁩ | ৳5,000 至 ৳10,000
+price.high | Over ৳10,000 | ৳১০,০০০ এর বেশি | أكثر من ⁦৳10,000⁩ | 高于 ৳10,000
+track.stops | The route, stop by stop | ধাপে ধাপে পুরো পথ | المسار محطةً بمحطة | 逐站了解路线
+track.after | After this stop you can | এই ধাপ শেষে আপনি পারবেন | بعد هذه المحطة يمكنك | 学完这一站，您可以
+track.arrive | Where the route ends | পথের শেষে | نهاية المسار | 路线终点
+track.arrive_body | You have four certificates, one for each course, and the skills for these jobs: | আপনার হাতে থাকবে চারটি সার্টিফিকেট, প্রতি কোর্সের একটি, আর এই পদগুলোর দক্ষতা: | ستحصل على أربع شهادات، واحدة لكل دورة، وعلى مهارات هذه الوظائف: | 您将获得四份证书（每门课程一份），并具备以下岗位所需的技能：
+track.separate | Four courses bought separately | চারটি কোর্স আলাদা কিনলে | سعر الدورات الأربع منفصلة | 四门课程单独购买
+track.together | This career track | এই ক্যারিয়ার ট্র্যাক | هذا المسار المهني | 本职业路线
+track.save | You save | আপনার সাশ্রয় | توفّر | 您节省
+track.order | You can start any stop as soon as you enroll. We suggest this order because each course uses skills from the one before. | ভর্তি হলেই যেকোনো ধাপ শুরু করতে পারবেন। তবে এই ক্রম মেনে চলা ভালো, কারণ প্রতিটি কোর্সে আগেরটির দক্ষতা লাগে। | يمكنك البدء بأي محطة فور التسجيل. ننصح بهذا الترتيب لأن كل دورة تعتمد على مهارات الدورة السابقة. | 报名后可从任何一站开始。建议按此顺序学习，因为每门课都会用到前一门的技能。
+mc.lead | One topic, one day, live with an instructor. For people who already know the basics. | এক দিনে একটি বিষয়, প্রশিক্ষকের সাথে লাইভ। যাঁরা মূল বিষয়গুলো জানেন, তাঁদের জন্য। | موضوع واحد في يوم واحد، مباشرة مع مدرب. لمن يعرف الأساسيات. | 一天一个主题，讲师在线直播。适合已掌握基础的学员。
+mc.full | Looking for a full GDS course? | সম্পূর্ণ GDS কোর্স খুঁজছেন? | تبحث عن دورة GDS كاملة؟ | 想学完整的 GDS 课程？
+mc.agenda | Plan for the day | সারা দিনের পরিকল্পনা | برنامج اليوم | 当天安排
+mc.know | Know this before you join | যোগ দেওয়ার আগে যা জানা দরকার | ما يجب أن تعرفه قبل الانضمام | 参加前您需要掌握
+mc.take | What you take away | যা নিয়ে যাবেন | ما ستخرج به | 您将获得
+mc.reserve | Reserve a seat | সিট বুক করুন | احجز مقعدًا | 预订名额
+mc.hours | {1} :n hour|[2,*] :n hours | {1} :n ঘণ্টা|[2,*] :n ঘণ্টা | {1} ساعة واحدة|{2} ساعتان|[3,10] :n ساعات|[11,*] :n ساعة | {1} :n 小时|[2,*] :n 小时
+events.lead | Free and paid talks on careers, GDS and agency work. | ক্যারিয়ার, GDS ও এজেন্সির কাজ নিয়ে ফ্রি ও পেইড আলোচনা। | لقاءات مجانية ومدفوعة عن المهن وأنظمة GDS وعمل الوكالات. | 关于职业、GDS 和旅行社业务的免费及付费讲座。
+events.upcoming | Upcoming | সামনে আছে | القادمة | 即将举行
+events.past | Past | হয়ে গেছে | السابقة | 往期
+events.online | Online | অনলাইন | عبر الإنترنت | 线上
+events.in_person | In person | সরাসরি উপস্থিত থেকে | حضوريًا | 线下
+events.seats | {0} No seats left|{1} :n seat left|[2,*] :n seats left | {0} কোনো সিট বাকি নেই|{1} :nটি সিট বাকি|[2,*] :nটি সিট বাকি | {0} لا توجد مقاعد متبقية|{1} بقي مقعد واحد|{2} بقي مقعدان|[3,10] بقي :n مقاعد|[11,*] بقي :n مقعدًا | {0} 名额已满|{1} 剩余 :n 个名额|[2,*] 剩余 :n 个名额
+events.tz | Bangladesh time (GMT+6) | বাংলাদেশ সময় (GMT+6) | بتوقيت بنغلاديش (GMT+6) | 孟加拉国时间（GMT+6）
+events.register | Register | রেজিস্ট্রেশন করুন | سجّل | 报名参加
+events.watch | Watch recording | রেকর্ডিং দেখুন | شاهد التسجيل | 观看回放
+events.about | What we will cover | যা নিয়ে আলোচনা হবে | ما سنتناوله | 讲座内容
+events.speaker | Speaker | আলোচক | المتحدث | 主讲人
+events.done | You are registered | আপনার রেজিস্ট্রেশন হয়েছে | تم تسجيلك | 报名成功
+events.done_body | We will send the joining link before the event starts. | অনুষ্ঠান শুরুর আগে যোগ দেওয়ার লিংক পাঠানো হবে। | سنرسل لك رابط الانضمام قبل بدء اللقاء. | 活动开始前，我们会把参加链接发送给您。
+events.full | This event is full | সব সিট পূর্ণ হয়ে গেছে | اكتمل العدد | 名额已满
+events.full_body | Leave your email and we will send you the recording. | আপনার ইমেইল দিন, আমরা রেকর্ডিং পাঠাব। | اترك بريدك الإلكتروني وسنرسل لك التسجيل. | 留下邮箱，我们会把回放发送给您。
+events.none | No upcoming events right now | এখন সামনে কোনো অনুষ্ঠান নেই | لا توجد لقاءات قادمة حاليًا | 目前没有即将举行的活动
+sims.title | Practise on a GDS before your first job | প্রথম চাকরির আগেই GDS-এ অনুশীলন করুন | تدرّب على نظام GDS قبل أول وظيفة | 入职前先练熟 GDS
+sims.lead | You type real command formats and see how the system answers. Nothing you do reaches an airline. | আসল কমান্ডের নিয়মে টাইপ করুন আর সিস্টেম কী উত্তর দেয় দেখুন। আপনার কোনো কাজ এয়ারলাইনের কাছে পৌঁছায় না। | تكتب صيغ الأوامر الحقيقية وترى كيف يرد النظام. لا يصل أي شيء تفعله إلى شركة طيران. | 输入真实的指令格式，查看系统如何回应。您的操作不会传到任何航空公司。
+sims.what | What is a GDS? | GDS কী? | ما هو نظام GDS؟ | 什么是 GDS？
+sims.what_1 | GDS means Global Distribution System. Think of it as one large timetable and booking desk shared by hundreds of airlines. | GDS মানে Global Distribution System। ধরুন, এটি শত শত এয়ারলাইনের একটি বড় সময়সূচি আর বুকিং কাউন্টার একসাথে। | GDS اختصار لنظام التوزيع العالمي. تخيّله جدول مواعيد ومكتب حجز كبيرًا تشترك فيه مئات شركات الطيران. | GDS 即全球分销系统。可以把它看作数百家航空公司共用的大型时刻表和订票柜台。
+sims.what_2 | A travel agent types a short command. The system shows flights, prices or a booking. Agencies usually use Sabre, Amadeus or Galileo. The job is the same in each one, but the commands are different. | ট্রাভেল এজেন্ট একটি ছোট কমান্ড লেখেন, সিস্টেম ফ্লাইট, ভাড়া বা বুকিং দেখায়। এজেন্সিগুলো সাধারণত Sabre, Amadeus বা Galileo ব্যবহার করে। কাজ একই, শুধু কমান্ড আলাদা। | يكتب وكيل السفر أمرًا قصيرًا فيعرض النظام الرحلات أو الأسعار أو الحجز. تستخدم الوكالات عادةً Sabre أو Amadeus أو Galileo. العمل واحد في كلٍّ منها، لكن الأوامر تختلف. | 旅行顾问输入一条简短指令，系统就会显示航班、价格或预订。旅行社通常使用 Sabre、Amadeus 或 Galileo。工作内容相同，只是指令不同。
+sims.plans | :name simulator plans | :name সিমুলেটরের প্ল্যান | خطط محاكي :name | :name 模拟器方案
+sims.per_month | per month | প্রতি মাসে | شهريًا | 每月
+sims.choose | Choose :plan | :plan নিন | اختر :plan | 选择:plan
+sims.open | Open :name simulator | :name সিমুলেটর খুলুন | افتح محاكي :name | 打开 :name 模拟器
+sims.soon_body | The simulator is not open yet. You can compare plans now and we will tell you when it starts. | সিমুলেটর এখনও চালু হয়নি। আপাতত প্ল্যান তুলনা করুন, চালু হলে জানাব। | لم يُفتح المحاكي بعد. يمكنك مقارنة الخطط الآن وسنخبرك عند بدئه. | 模拟器尚未开放。您可以先比较方案，上线后我们会通知您。
+sims.notify | Tell me when it opens | চালু হলে আমাকে জানান | أخبرني عند الافتتاح | 上线后通知我
+sims.notify_done | We will email you when it opens | চালু হলে ইমেইলে জানাব | سنراسلك عند الافتتاح | 上线后我们会发邮件通知您
+sims.plan.starter | Starter | স্টার্টার | المبتدئ | 入门版
+sims.plan.standard | Standard | স্ট্যান্ডার্ড | القياسي | 标准版
+sims.plan.advanced | Advanced | অ্যাডভান্সড | المتقدم | 高级版
+sims.for.starter | For your first commands | প্রথম কমান্ড শেখার জন্য | لأوامرك الأولى | 适合初学指令
+sims.for.standard | For course students | কোর্সের শিক্ষার্থীদের জন্য | لطلاب الدورات | 适合课程学员
+sims.for.advanced | For working agents | কর্মরত এজেন্টদের জন্য | للوكلاء العاملين | 适合在职人员
+sims.feature.search | Flight search and availability | ফ্লাইট ও সিট খোঁজা | البحث عن الرحلات والمقاعد | 查询航班与座位
+sims.feature.booking | Create and change bookings | বুকিং তৈরি ও পরিবর্তন | إنشاء الحجوزات وتعديلها | 创建和修改预订
+sims.feature.pricing | Fares and pricing | ভাড়া ও হিসাব | الأسعار وحسابها | 票价与计算
+sims.feature.ticketing | Ticketing, void and refund | টিকিট ইস্যু, ভয়েড ও রিফান্ড | الإصدار والإبطال والاسترداد | 出票、作废与退票
+sims.feature.cases | Practice cases from a real desk | ডেস্কের বাস্তব কেস অনুশীলন | حالات تدريبية من العمل الفعلي | 真实柜台案例练习
+sims.feature.assistant | AI Learning Assistant with your own key | নিজের key দিয়ে AI Learning Assistant | مساعد التعلم الذكي بمفتاحك الخاص | 使用自己密钥的 AI 学习助手
+sims.yes | Included | আছে | مشمول | 包含
+sims.no | Not included | নেই | غير مشمول | 不包含
+sims.limit.starter | 20 practice sessions | ২০টি অনুশীলন সেশন | 20 جلسة تدريب | 20 次练习
+sims.limit.standard | 100 practice sessions | ১০০টি অনুশীলন সেশন | 100 جلسة تدريب | 100 次练习
+sims.limit.advanced | No session limit | সেশনের কোনো সীমা নেই | جلسات بلا حد | 不限次数
+sims.practice | Practice | অনুশীলন | التدريب | 练习
+sims.compare | What is included | যা যা আছে | ما الذي تشمله | 包含内容
+ebooks.lead | Short books for the desk. Read on your phone, search when a customer is waiting. | ডেস্কে কাজে লাগার মতো ছোট বই। ফোনে পড়ুন, গ্রাহক সামনে থাকতেই খুঁজে নিন। | كتب قصيرة تفيدك في العمل. اقرأها على هاتفك وابحث فيها والعميل أمامك. | 适合柜台使用的小册子。手机阅读，接待客户时随查随用。
+ebooks.pages | {1} :n page|[2,*] :n pages | {1} :n পৃষ্ঠা|[2,*] :n পৃষ্ঠা | {1} صفحة واحدة|{2} صفحتان|[3,10] :n صفحات|[11,*] :n صفحة | {1} :n 页|[2,*] :n 页
+ebooks.preview | Read a sample | নমুনা পড়ুন | اقرأ عيّنة | 试读
+ebooks.sample | Sample pages | নমুনা পৃষ্ঠা | صفحات للمعاينة | 试读页
+ebooks.inside | What is inside | বইয়ে যা আছে | محتويات الكتاب | 书中内容
+ebooks.format | PDF, read on phone or computer | PDF, ফোন বা কম্পিউটারে পড়ুন | PDF، اقرأه على الهاتف أو الحاسوب | PDF，可在手机或电脑阅读
+ebooks.others | Other ebooks | অন্য ইবুক | كتب أخرى | 其他电子书
+ebooks.bundle | All ebooks in one bundle | এক বান্ডেলে সব ইবুক | كل الكتب في باقة واحدة | 全部电子书套餐
+ebooks.bundle_body | Read every ebook, including new ones, for as long as your access lasts. | আপনার মেয়াদ যত দিন, সব ইবুক পড়ুন। নতুন বইও পাবেন। | اقرأ كل الكتب، بما فيها الجديدة، طوال مدة اشتراكك. | 有效期内可阅读全部电子书，包括新书。
+ebooks.plan.monthly | Monthly | মাসিক | شهري | 月度
+ebooks.plan.quarterly | Quarterly | ত্রৈমাসিক | ربع سنوي | 季度
+ebooks.plan.yearly | Yearly | বার্ষিক | سنوي | 年度
+ebooks.plan.lifetime | Lifetime | আজীবন | مدى الحياة | 终身
+ebooks.per.monthly | every month | প্রতি মাসে | كل شهر | 每月付款
+ebooks.per.quarterly | every 3 months | প্রতি ৩ মাসে | كل 3 أشهر | 每 3 个月付款
+ebooks.per.yearly | every year | প্রতি বছর | كل سنة | 每年付款
+ebooks.per.lifetime | one payment | একবারই পেমেন্ট | دفعة واحدة | 一次付款
+ebooks.get | Get the bundle | বান্ডেলটি নিন | احصل على الباقة | 购买套餐
+resources.lead | Files you can use at work today: templates, checklists and Excel sheets. | আজই কাজে লাগানোর মতো ফাইল: টেমপ্লেট, চেকলিস্ট ও Excel শিট। | ملفات تستخدمها في عملك اليوم: قوالب وقوائم تحقق وجداول Excel. | 今天就能用的文件：模板、清单和 Excel 表格。
+resources.type | Type | ধরন | النوع | 类型
+resources.kind.template | Template | টেমপ্লেট | قالب | 模板
+resources.kind.checklist | Checklist | চেকলিস্ট | قائمة تحقق | 清单
+resources.kind.excel | Excel sheet | Excel শিট | جدول Excel | Excel 表格
+resources.kind.guide | Quick guide | কুইক গাইড | دليل سريع | 速查指南
+resources.download | Download | ডাউনলোড করুন | تنزيل | 下载
+resources.done | Sample: the real file will download here. | নমুনা: এখানে আসল ফাইলটি ডাউনলোড হবে। | نموذج: سيُنزَّل الملف الحقيقي هنا. | 示例：此处将下载真实文件。
+access.choose | How long do you want access? | কত দিনের জন্য নিতে চান? | ما المدة التي تريدها؟ | 您想要多长的有效期？
+access.monthly | About :price a month | মাসে প্রায় :price | نحو :price شهريًا | 约每月 :price
+access.get | Get All-Access | All-Access নিন | احصل على All-Access | 购买 All-Access
+access.covered | What is covered | যা যা পাবেন | ما الذي يشمله العرض | 包含内容
+access.not | Not covered | যা থাকছে না | غير مشمول | 不包含
+access.not_list | Simulators, ebooks, master classes and services are sold separately. | সিমুলেটর, ইবুক, মাস্টার ক্লাস ও সার্ভিস আলাদা কিনতে হবে। | المحاكيات والكتب والدورات المكثفة والخدمات تُباع بشكل منفصل. | 模拟器、电子书、大师课和企业服务需另行购买。
+access.terms | Terms of this offer | অফারের শর্ত | شروط العرض | 优惠条款
+access.term.0 | Access starts on the day you pay. | যেদিন পেমেন্ট করবেন, সেদিন থেকে মেয়াদ শুরু। | يبدأ الوصول من يوم الدفع. | 有效期自付款当天开始。
+access.term.1 | There is no automatic renewal. You pay once. | নিজে থেকে নবায়ন হবে না। একবারই পেমেন্ট। | لا يوجد تجديد تلقائي. تدفع مرة واحدة. | 不会自动续费，只需付款一次。
+access.term.2 | You earn a certificate for each course you complete while your access is active. | মেয়াদ থাকতে যে কোর্স শেষ করবেন, তার সার্টিফিকেট পাবেন। | تحصل على شهادة عن كل دورة تكملها خلال مدة الوصول. | 在有效期内完成的每门课程都可获得证书。
+access.term.3 | Certificates stay valid after your access ends. | মেয়াদ শেষ হলেও সার্টিফিকেট বৈধ থাকবে। | تبقى الشهادات صالحة بعد انتهاء مدة الوصول. | 有效期结束后，证书仍然有效。
+access.ended_on | This offer ended on :date. | অফারটি :date তারিখে শেষ হয়েছে। | انتهى هذا العرض في :date. | 该优惠已于 :date 结束。
+access.tell | Tell me about the next offer | পরের অফারের খবর জানান | أخبرني بالعرض القادم | 通知我下次优惠
+access.tell_done | We will email you about the next offer | পরের অফার এলে ইমেইলে জানাব | سنراسلك عند العرض القادم | 下次优惠时我们会发邮件通知您
+review.0 | [Sample review] The lessons are short and the examples come from real agency work. | [নমুনা রিভিউ] লেসনগুলো ছোট, উদাহরণও এজেন্সির বাস্তব কাজ থেকে। | [تقييم تجريبي] الدروس قصيرة والأمثلة من عمل حقيقي في الوكالات. | [示例评价] 课程简短，例子都来自旅行社的真实工作。
+review.1 | [Sample review] I had to redo one assignment. After that I understood it properly. | [নমুনা রিভিউ] একটি অ্যাসাইনমেন্ট আবার করতে হয়েছে। এরপর বিষয়টি ভালোভাবে বুঝেছি। | [تقييم تجريبي] اضطررت لإعادة أحد الواجبات، ثم فهمت الموضوع جيدًا. | [示例评价] 有一份作业需要重做，之后我才真正弄懂。
+start_any | Start any day | যেকোনো দিন শুরু করা যায় | ابدأ في أي يوم | 随时开始
+sims.item | :name simulator, :plan plan | :name সিমুলেটর, :plan প্ল্যান | محاكي :name، خطة :plan | :name 模拟器，:plan 套餐

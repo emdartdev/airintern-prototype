@@ -8,4 +8,5 @@ return [
     'contact' => 'যোগাযোগ', 'faq' => 'সাধারণ প্রশ্ন', 'privacy' => 'গোপনীয়তা নীতি', 'terms' => 'শর্তাবলি', 'refunds' => 'রিফান্ড নীতি', 'cart' => 'কার্ট', 'checkout' => 'চেকআউট',
     'login' => 'লগ ইন', 'register' => 'সাইন আপ', 'student.dashboard' => 'ড্যাশবোর্ড', 'student.learning' => 'আমার কোর্স', 'student.certificates' => 'সার্টিফিকেট',
     'student.affiliate' => 'অ্যাফিলিয়েট', 'student.profile' => 'প্রোফাইল', 'admin.overview' => 'অ্যাডমিন',
+    'master-classes.show' => 'মাস্টার ক্লাস', 'events.show' => 'ওয়েবিনার বা সেমিনার', 'ebooks.show' => 'ইবুক', 'team.show' => 'টিম', 'stories.show' => 'সফলতার গল্প', 'blog.category' => 'ব্লগ', 'blog.show' => 'লেখা', 'forgot' => 'পাসওয়ার্ড ভুলে গেছি', 'maintenance' => 'রক্ষণাবেক্ষণ', 'order.result' => 'অর্ডার',
 ];

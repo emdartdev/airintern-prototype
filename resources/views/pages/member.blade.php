@@ -1,0 +1,5 @@
+<x-layout :title="$person['name']"><div class="wrap grid gap-10 pb-section pt-8 md:grid-cols-[18rem_1fr] lg:grid-cols-[24rem_1fr] lg:gap-20 lg:pt-12"><x-photo :what="__('info.team.photo')" size="800 × 1000" ratio="4/5" class="max-md:w-56" /><div>
+    <a href="{{ lroute('team.index') }}" class="go"><x-icon name="arrow-right" flip class="size-5 rotate-180" />{{ __('info.team.all') }}</a><h1 class="mt-3 text-h2!">{{ $person['name'] }}</h1><p class="lead text-slate">{{ $person['role'] }}</p><p class="mt-6 max-w-prose text-lg">{{ __('info.team.bio') }}</p>
+    <h2 class="mt-10 text-xl!">{{ __('info.team.expert') }}</h2><ul class="mt-2 grid gap-1 text-lg">@foreach($person['expert'] as $e)<li>{{ $e }}</li>@endforeach</ul>
+    @if($person['teaches'])<h2 class="mt-10 text-xl!">{{ __('info.team.teaches') }}</h2><ul class="mt-3">@foreach($person['teaches'] as $slug)<x-course-row :course="$courses[$slug]" />@endforeach</ul>@else<x-button :href="lroute('consultation')" class="mt-8">{{ __('home.consult.cta') }}</x-button>@endif
+</div></div></x-layout>

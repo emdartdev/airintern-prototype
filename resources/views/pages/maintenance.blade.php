@@ -1,0 +1,5 @@
+@php($here = config('academy.locales')[app()->getLocale()])
+<!DOCTYPE html>
+<html lang="{{ $here['html'] }}" dir="{{ $here['dir'] }}">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>{{ __('shop.maintenance.title') }} | Air Intern Academy</title><link rel="icon" href="/favicon.svg">@vite(array_filter([app()->getLocale() === 'en' ? null : 'resources/css/fonts-'.app()->getLocale().'.css', 'resources/css/app.css']))</head>
+<body class="on-ink grid min-h-dvh content-between px-gutter py-10"><x-logo reversed class="h-10" /><main class="max-w-3xl py-16"><span class="mb-8 block h-3 w-40 bg-sign" aria-hidden="true"></span><h1>{{ __('shop.maintenance.title') }}</h1><p class="lead mt-5 text-ink-muted">{{ __('shop.maintenance.body') }}</p><a href="{{ config('academy.contact.whatsapp') }}" class="btn btn-primary mt-8"><x-icon set="brands" name="whatsapp" />{{ __('ui.contact.whatsapp') }}</a></main><nav class="flex flex-wrap gap-x-6"><x-site.languages class="inline-flex min-h-11 items-center text-ink-muted aria-[current]:text-white" /></nav></body></html>

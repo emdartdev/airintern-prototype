@@ -19,7 +19,8 @@ class SiteTest extends TestCase
     #[DataProvider('locales')]
     public function test_pages_open(string $locale): void
     {
-        $sample = ['course' => 'sabre-master-class', 'service' => 'web-development'];
+        $sample = ['course' => 'visa-processing', 'service' => 'web-development', 'class' => 'group-booking', 'event' => 'visa-mistakes', 'ebook' => 'travel-english', 'person' => 'instructor-1', 'story' => 'visa-files', 'category' => 'gds', 'article' => 'what-is-a-pnr', 'status' => 'failed', 'code' => 'AIA-7K2M-94QX'];
+        $this->withSession(['cart' => ['course:sabre-master-class', 'sim:sabre:standard'], 'prototype' => ['role' => str_contains($locale, 'x') ? 'guest' : 'completed']]);
         $count = 0;
 
         foreach (Route::getRoutes() as $route) {
@@ -28,8 +29,8 @@ class SiteTest extends TestCase
             if (! $name || $prefix !== $locale || ! in_array('GET', $route->methods()) || str_starts_with($route->getActionName(), 'Closure') || str_starts_with($name, 'storage')) {
                 continue;
             }
-            $html = $this->get(route($name, Arr::only($sample, $route->parameterNames())))->assertOk()->getContent();
-            $this->assertDoesNotMatchRegularExpression('/>\s*(ui|home|course|courses|pages)\.[a-z_.-]+\s*</', $html, $name);
+            $html = $this->get(route($name, [...Arr::only($sample, $route->parameterNames()), ...(str_ends_with($name, 'tracks.show') ? ['course' => 'air-ticketing-visa-specialization'] : []), ...(str_contains($name, 'admin.') ? ['as' => 'admin'] : [])]))->assertOk()->getContent();
+            $this->assertDoesNotMatchRegularExpression('/>\s*(ui|home|course|courses|pages|catalog|info|shop|forms|student|admin)\.[a-z_.-]+\s*</', $html, $name);
             $count++;
         }
         $this->assertGreaterThan(30, $count);
@@ -67,6 +68,34 @@ class SiteTest extends TestCase
     {
         $this->travelTo('2027-02-01 00:01');
         $this->get('/')->assertSee('The All-Access offer has ended')->assertDontSee('Year-end offer');
+    }
+
+    public function test_every_course_has_a_full_page_in_every_language(): void
+    {
+        foreach (['', '/bn', '/ar', '/zh'] as $prefix) {
+            foreach (array_keys(require resource_path('prototype/course-details.php')) as $slug) {
+                $this->get("$prefix/courses/$slug")->assertOk();
+            }
+        }
+    }
+
+    public function test_certificate_results(): void
+    {
+        $this->get('/verify/AIA-7K2M-94QX')->assertSee('This certificate is real');
+        $this->get('/verify/AIA-9RVK-22DN')->assertSee('was cancelled');
+        $this->get('/verify/AIA-0000-0000')->assertSee('no certificate with this code');
+        $this->get('/verify/hello')->assertSee('not a certificate code');
+    }
+
+    public function test_cart_and_coupon(): void
+    {
+        $this->get('/cart?add=course:sabre-master-class')->assertRedirect('/cart');
+        $this->post('/cart/coupon', ['coupon' => 'welcome10'])->assertRedirect('/cart');
+        $this->get('/cart')->assertSee('8,550');
+        $this->post('/cart/coupon', ['coupon' => 'OLD5']);
+        $this->get('/cart')->assertSee('has expired');
+        $this->get('/order/success')->assertSee('Sabre Master Class');
+        $this->get('/cart')->assertSee('Your cart is empty');
     }
 
     public function test_unknown_page_is_translated(): void

@@ -54,3 +54,19 @@ if (! function_exists('ldate')) {
         return CarbonImmutable::parse($date)->locale($locale)->isoFormat($locale === 'zh' ? 'LL' : 'D MMMM YYYY');
     }
 }
+
+if (! function_exists('t4')) {
+    /** Sample text in four languages. Arabic and Chinese may be left out for long content; English is shown instead. */
+    function t4(string $en, string $bn, ?string $ar = null, ?string $zh = null): array
+    {
+        return array_filter(['en' => $en, 'bn' => $bn, 'ar' => $ar, 'zh' => $zh]);
+    }
+}
+
+if (! function_exists('taka')) {
+    /** A price inside a sentence. The invisible marks keep ৳ before the number in Arabic. */
+    function taka(int|float $amount): string
+    {
+        return "\u{2066}৳".num(round($amount))."\u{2069}";
+    }
+}

@@ -1,0 +1,20 @@
+name | Full name | পুরো নাম | الاسم الكامل | 姓名
+email | Email | ইমেইল | البريد الإلكتروني | 电子邮箱
+phone | Mobile number | মোবাইল নম্বর | رقم الجوال | 手机号码
+message | Message | বার্তা | الرسالة | 留言
+password | Password | পাসওয়ার্ড | كلمة المرور | 密码
+company | Agency name | এজেন্সির নাম | اسم الوكالة | 旅行社名称
+optional | optional | না দিলেও চলবে | اختياري | 选填
+choose | Choose one | একটি বেছে নিন | اختر واحدًا | 请选择
+sending | Sending… | পাঠানো হচ্ছে… | جارٍ الإرسال… | 正在发送…
+saving | Saving… | সেভ হচ্ছে… | جارٍ الحفظ… | 正在保存…
+again | Send another | আরেকটি পাঠান | أرسل طلبًا آخر | 再发送一次
+reply | We reply by phone or email. [Reply time] | আমরা ফোন বা ইমেইলে উত্তর দেব। [উত্তর দেওয়ার সময়] | نرد عبر الهاتف أو البريد الإلكتروني. [مدة الرد] | 我们会通过电话或邮件回复。[回复时间]
+err.required | This field is empty. Please fill it in. | ঘরটি খালি আছে। অনুগ্রহ করে পূরণ করুন। | هذا الحقل فارغ. يرجى تعبئته. | 此项为空，请填写。
+err.email | Enter the full email address, like name@example.com. | সম্পূর্ণ ইমেইল লিখুন, যেমন name@example.com। | أدخل البريد الإلكتروني كاملاً، مثل name@example.com. | 请输入完整的邮箱地址，例如 name@example.com。
+err.phone | Enter a mobile number with at least 8 digits. | অন্তত ৮ সংখ্যার মোবাইল নম্বর লিখুন। | أدخل رقم جوال من 8 أرقام على الأقل. | 请输入至少 8 位数字的手机号码。
+err.password | Use at least 8 characters. | অন্তত ৮টি অক্ষর ব্যবহার করুন। | استخدم 8 أحرف على الأقل. | 请至少使用 8 个字符。
+err.check | Please tick this box to continue. | এগোতে এই ঘরে টিক দিন। | ضع علامة في هذا المربع للمتابعة. | 请勾选此项以继续。
+err.failed | We could not send this. Check your internet connection and try again. Your answers are still here. | পাঠানো যায়নি। ইন্টারনেট সংযোগ দেখে আবার চেষ্টা করুন। আপনার লেখা মুছে যায়নি। | تعذّر الإرسال. تحقق من اتصال الإنترنت وحاول مرة أخرى. لم تُحذف إجاباتك. | 发送失败。请检查网络后重试，您填写的内容仍然保留。
+note | Prototype: nothing you type is sent or saved. | প্রোটোটাইপ: আপনার লেখা কোথাও পাঠানো বা সেভ করা হয় না। | نموذج أولي: لا يُرسل أو يُحفظ أي شيء تكتبه. | 原型：您输入的内容不会被发送或保存。
+err.pick | Choose one of these. | যেকোনো একটি বেছে নিন। | اختر واحدًا من هذه الخيارات. | 请选择一项。

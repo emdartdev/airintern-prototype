@@ -41,6 +41,62 @@ Alpine.data('verifyForm', (base, messages) => ({
     },
 }));
 
+/**
+ * Prototype form: checks fields, shows loading, then success. Nothing is sent.
+ * options: { messages, fail, go }. go = id of a real form to submit afterwards.
+ */
+Alpine.data('demoForm', ({ messages, fail = false, go = null }) => ({
+    errors: {}, state: 'idle', fail,
+    problem(el) {
+        const value = el.type === 'checkbox' ? el.checked : el.type === 'radio' ? !!this.$refs.form.querySelector(`[name="${el.name}"]:checked`) : el.value.trim();
+        if (el.required && !value) return { checkbox: messages.check, radio: messages.pick, 'select-one': messages.pick }[el.type] ?? messages.required;
+        if (value && el.type === 'email' && !/^\S+@\S+\.\S{2,}$/.test(value)) return messages.email;
+        if (value && el.type === 'tel' && value.replace(/\D/g, '').length < 8) return messages.phone;
+        if (value && el.dataset.rule === 'password' && value.length < 8) return messages.password;
+        return '';
+    },
+    check(el) { if (this.errors[el.name]) this.errors[el.name] = this.problem(el); },
+    submit() {
+        const fields = [...this.$refs.form.elements].filter((el) => el.name);
+        this.errors = Object.fromEntries(fields.map((el) => [el.name, this.problem(el)]).filter(([, e]) => e));
+        const first = fields.find((el) => this.errors[el.name]);
+        if (first) return first.focus();
+        this.state = 'busy';
+        setTimeout(() => {
+            if (this.fail) { this.fail = false; this.state = 'failed'; return; }
+            if (go) return document.getElementById(go).submit();
+            this.state = 'done';
+            this.$nextTick(() => { this.$refs.done.focus({ preventScroll: true }); this.$refs.done.scrollIntoView({ block: 'center' }); });
+        }, 700);
+    },
+    again() { this.state = 'idle'; this.$nextTick(() => this.$refs.form.reset()); },
+}));
+
+/** Course search and filters. Works on the rows already in the page and keeps the address in step. */
+Alpine.data('courseFilter', () => ({
+    f: { q: '', category: '', level: '', format: '', taught: '', price: '' }, count: 0,
+    init() {
+        const params = new URLSearchParams(location.search);
+        for (const key in this.f) this.f[key] = params.get(key) ?? '';
+        this.apply();
+        this.$watch('f', () => this.apply());
+    },
+    get active() { return Object.entries(this.f).filter(([k, v]) => k !== 'q' && v).length; },
+    apply() {
+        const words = this.f.q.toLowerCase().split(/\s+/).filter(Boolean);
+        this.count = 0;
+        this.$root.querySelectorAll('[data-course]').forEach((row) => {
+            const d = row.dataset;
+            const show = words.every((w) => d.text.includes(w)) && ['category', 'level', 'format', 'taught', 'price'].every((k) => !this.f[k] || this.f[k] === d[k]);
+            row.hidden = !show;
+            this.count += show;
+        });
+        const params = new URLSearchParams(Object.entries(this.f).filter(([, v]) => v));
+        history.replaceState(null, '', params.size ? `?${params}` : location.pathname);
+    },
+    clear() { for (const key in this.f) this.f[key] = ''; },
+}));
+
 /** Contact buttons step aside when they would cover a control. */
 Alpine.data('contactButtons', () => ({
     clear: true,

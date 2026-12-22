@@ -8,5 +8,5 @@
 @elseif($role === 'admin')
     <x-button variant="outline" :href="lroute('admin.overview')" {{ $attributes }}>{{ __('course.cta.manage') }}</x-button>
 @else
-    <x-button :href="lroute('cart', ['add' => $course['slug']])" {{ $attributes }}>{{ __('ui.enroll') }}</x-button>
+    <x-button :href="lroute('cart', ['add' => 'course:'.$course['slug']])" {{ $attributes }}>{{ __('ui.enroll') }}</x-button>
 @endif

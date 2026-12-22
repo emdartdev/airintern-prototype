@@ -1,6 +1,6 @@
 {{-- A course as one line of a timetable: code, title, facts, price. --}}
 @props(['course'])
-<li class="border-t border-line last:border-b">
+<li {{ $attributes->class('border-t border-line last:border-b') }}>
     <a href="{{ $course['url'] }}" class="group grid grid-cols-[auto_1fr] gap-x-4 gap-y-1 py-5 sm:grid-cols-[auto_1fr_auto] sm:items-center">
         <x-code-tile :code="$course['code']" />
         <span class="min-w-0">
