@@ -1,0 +1,13 @@
+<?php
+
+/* Page names, keyed by route name. Used for titles and links. */
+
+return [
+    'home' => 'Home', 'courses.index' => 'Courses', 'courses.show' => 'Course', 'tracks.show' => 'Career track', 'master-classes.index' => 'Master Classes',
+    'events.index' => 'Webinars & Seminars', 'simulators' => 'Simulators', 'ebooks.index' => 'Ebooks', 'resources.index' => 'Resources',
+    'all-access' => 'All-Access offer', 'services.index' => 'Services', 'services.show' => 'Service', 'study-abroad' => 'Study Abroad', 'consultation' => 'Career Consultation',
+    'verify' => 'Verify Certificate', 'affiliate' => 'Affiliate Program', 'team.index' => 'Team', 'stories.index' => 'Success Stories', 'blog.index' => 'Blog',
+    'contact' => 'Contact', 'faq' => 'FAQ', 'privacy' => 'Privacy', 'terms' => 'Terms', 'refunds' => 'Refund Policy', 'cart' => 'Cart', 'checkout' => 'Checkout',
+    'login' => 'Log in', 'register' => 'Sign up', 'student.dashboard' => 'Dashboard', 'student.learning' => 'My Learning', 'student.certificates' => 'Certificates',
+    'student.affiliate' => 'Affiliate', 'student.profile' => 'Profile', 'admin.overview' => 'Admin overview',
+];

@@ -1,0 +1,11 @@
+<?php
+
+return [
+    'home' => 'الرئيسية', 'courses.index' => 'الدورات', 'courses.show' => 'الدورة', 'tracks.show' => 'المسار المهني', 'master-classes.index' => 'دورات متقدمة مكثفة',
+    'events.index' => 'الندوات واللقاءات', 'simulators' => 'المحاكيات', 'ebooks.index' => 'الكتب الإلكترونية', 'resources.index' => 'الموارد',
+    'all-access' => 'عرض All-Access', 'services.index' => 'الخدمات', 'services.show' => 'الخدمة', 'study-abroad' => 'الدراسة في الخارج', 'consultation' => 'استشارة مهنية',
+    'verify' => 'التحقق من الشهادة', 'affiliate' => 'برنامج التسويق بالعمولة', 'team.index' => 'فريقنا', 'stories.index' => 'قصص النجاح', 'blog.index' => 'المدونة',
+    'contact' => 'تواصل معنا', 'faq' => 'الأسئلة الشائعة', 'privacy' => 'الخصوصية', 'terms' => 'الشروط', 'refunds' => 'سياسة الاسترداد', 'cart' => 'السلة', 'checkout' => 'إتمام الدفع',
+    'login' => 'تسجيل الدخول', 'register' => 'إنشاء حساب', 'student.dashboard' => 'لوحة التحكم', 'student.learning' => 'دوراتي', 'student.certificates' => 'الشهادات',
+    'student.affiliate' => 'التسويق بالعمولة', 'student.profile' => 'الملف الشخصي', 'admin.overview' => 'لوحة الإدارة',
+];

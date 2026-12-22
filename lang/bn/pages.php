@@ -1,0 +1,11 @@
+<?php
+
+return [
+    'home' => 'হোম', 'courses.index' => 'কোর্স', 'courses.show' => 'কোর্স', 'tracks.show' => 'ক্যারিয়ার ট্র্যাক', 'master-classes.index' => 'মাস্টার ক্লাস',
+    'events.index' => 'ওয়েবিনার ও সেমিনার', 'simulators' => 'সিমুলেটর', 'ebooks.index' => 'ইবুক', 'resources.index' => 'রিসোর্স',
+    'all-access' => 'All-Access অফার', 'services.index' => 'সার্ভিস', 'services.show' => 'সার্ভিস', 'study-abroad' => 'বিদেশে পড়াশোনা', 'consultation' => 'ক্যারিয়ার পরামর্শ',
+    'verify' => 'সার্টিফিকেট যাচাই', 'affiliate' => 'অ্যাফিলিয়েট প্রোগ্রাম', 'team.index' => 'আমাদের টিম', 'stories.index' => 'সফলতার গল্প', 'blog.index' => 'ব্লগ',
+    'contact' => 'যোগাযোগ', 'faq' => 'সাধারণ প্রশ্ন', 'privacy' => 'গোপনীয়তা নীতি', 'terms' => 'শর্তাবলি', 'refunds' => 'রিফান্ড নীতি', 'cart' => 'কার্ট', 'checkout' => 'চেকআউট',
+    'login' => 'লগ ইন', 'register' => 'সাইন আপ', 'student.dashboard' => 'ড্যাশবোর্ড', 'student.learning' => 'আমার কোর্স', 'student.certificates' => 'সার্টিফিকেট',
+    'student.affiliate' => 'অ্যাফিলিয়েট', 'student.profile' => 'প্রোফাইল', 'admin.overview' => 'অ্যাডমিন',
+];

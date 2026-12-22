@@ -1,0 +1,3 @@
+@font-face { font-family: 'Anek Bangla'; font-weight: 700 800; font-display: swap; src: url('@fontsource/anek-bangla/files/anek-bangla-bengali-700-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Hind Siliguri'; font-weight: 400; font-display: swap; src: url('@fontsource/hind-siliguri/files/hind-siliguri-bengali-400-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Hind Siliguri'; font-weight: 700; font-display: swap; src: url('@fontsource/hind-siliguri/files/hind-siliguri-bengali-700-normal.woff2') format('woff2'); }

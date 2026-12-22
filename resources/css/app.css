@@ -1,0 +1,110 @@
+@import 'tailwindcss';
+@import './tokens.css';
+@source '../views';
+
+@font-face {
+  font-family: 'Overpass Variable'; font-weight: 100 900; font-display: swap;
+  src: url('@fontsource-variable/overpass/files/overpass-latin-wght-normal.woff2') format('woff2-variations');
+}
+@font-face {
+  font-family: 'B612 Mono'; font-weight: 400; font-display: swap;
+  src: url('@fontsource/b612-mono/files/b612-mono-latin-400-normal.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'B612 Mono'; font-weight: 700; font-display: swap;
+  src: url('@fontsource/b612-mono/files/b612-mono-latin-700-normal.woff2') format('woff2');
+}
+/* Only the taka sign, which Overpass does not have. 2.5 KB. */
+@font-face {
+  font-family: 'Taka'; font-display: swap; unicode-range: U+09F3;
+  src: url('../fonts/taka-600.woff2') format('woff2');
+}
+
+@layer base {
+  html { font-family: var(--font-body); line-height: var(--leading-body); scroll-padding-top: 6rem; -webkit-text-size-adjust: 100%; }
+  body { @apply bg-paper text-ink text-base antialiased; --focus: var(--color-runway); }
+  h1, h2, h3, h4 { font-family: var(--font-head); font-weight: var(--weight-head); line-height: var(--leading-head); letter-spacing: var(--tracking-head); text-wrap: balance; }
+  h1 { font-size: var(--text-h1); }
+  h2 { font-size: var(--text-h2); }
+  h3 { font-size: var(--text-xl); }
+  p { text-wrap: pretty; }
+  button, summary, [role='button'] { cursor: pointer; }
+  :focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; border-radius: var(--radius-sm); }
+  dialog::backdrop { background: rgb(8 18 32 / 0.6); }
+  summary::-webkit-details-marker { display: none; }
+  summary { list-style: none; }
+  [x-cloak] { display: none !important; }
+  @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: 1ms !important; animation-iteration-count: 1 !important; transition-duration: 1ms !important; }
+  }
+}
+
+@layer components {
+  .wrap { width: 100%; max-width: 82rem; margin-inline: auto; padding-inline: var(--spacing-gutter); }
+  .section { padding-block: var(--spacing-section); }
+  .on-ink { @apply bg-ink text-white; --focus: var(--color-sign); }
+  .lead { @apply text-lg; max-width: 62ch; }
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-md px-5 font-bold text-base text-center;
+    min-height: 3rem; padding-block: 0.5rem; line-height: 1.25;
+    transition: background-color var(--duration-fast), transform var(--duration-fast);
+  }
+  /* Overpass sits high in its line box. */
+  :lang(en) .btn { padding-block: 0.625rem 0.375rem; }
+  .btn:active { transform: translateY(1px); }
+  .btn-primary { @apply bg-sign text-ink hover:bg-sign-press; }
+  .btn-outline { @apply border-2 border-ink hover:bg-ink hover:text-white; }
+  .on-ink .btn-outline { @apply border-white hover:bg-white hover:text-ink; }
+
+  /* Text link with a direction arrow. */
+  .go { @apply inline-flex items-center gap-2 font-bold text-runway underline decoration-2 underline-offset-4 hover:text-runway-deep; min-height: 2.75rem; }
+  .on-ink .go { @apply text-runway-light hover:text-white; }
+
+  /* Codes and commands: always left-to-right, always the cockpit font. */
+  .code, .code-tile, .flap { font-family: var(--font-code); direction: ltr; unicode-bidi: isolate; letter-spacing: 0; line-height: 1.3; }
+  .code-tile { @apply inline-grid shrink-0 place-items-center rounded-sm bg-ink font-bold text-sign; }
+
+  .field { @apply w-full rounded-md border border-field bg-white px-4 text-ink; min-height: 3rem; }
+  .field::placeholder { @apply text-slate opacity-100; }
+  .field[aria-invalid='true'] { @apply border-2 border-error; }
+
+  .ph { @apply relative grid place-items-center overflow-hidden rounded-md border border-dashed border-field bg-runway-tint p-4 text-center text-sm text-slate; }
+
+  /* Route: a line with stops. */
+  .route > li { @apply relative; padding-inline-start: 2.5rem; padding-block-end: 1.5rem; }
+  .route > li::before { content: ''; position: absolute; inset-block: 0.75rem -0.75rem; inset-inline-start: 0.6875rem; width: 4px; background: var(--color-runway); }
+  .route > li::after { content: ''; position: absolute; inset-block-start: 0.125rem; inset-inline-start: 0; width: 1.625rem; height: 1.625rem; border-radius: 50%; border: 5px solid var(--color-runway); background: var(--color-white); }
+  .route > li:last-child { padding-block-end: 0; }
+  .route > li:last-child::before { display: none; }
+  @media (min-width: 64rem) {
+    .route-across { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; }
+    .route-across > li { padding: 3rem 2rem 0 0; padding-inline: 0 2rem; }
+    .route-across > li::before { inset-block: 0.6875rem auto; inset-inline: 0.75rem -0.75rem; width: auto; height: 4px; }
+    .route-across > li::after { inset-block-start: 0; }
+  }
+
+  /* Accordion marker */
+  details[open] > summary .turn { transform: rotate(180deg); }
+  .turn { transition: transform var(--duration-base) var(--ease-out); }
+
+  /* Split-flap letters on the careers board. The text is complete without motion. */
+  .flap { @apply relative inline-grid place-items-center rounded-sm bg-ink-soft font-bold text-sign; width: 1.375rem; height: 1.875rem; font-size: 1rem; }
+  @media (min-width: 40rem) { .flap { width: 1.75rem; height: 2.25rem; font-size: 1.125rem; } }
+  .flap::after { content: ''; position: absolute; inset-inline: 0; top: 50%; height: 1px; background: var(--color-ink-deep); }
+  .flap.is-turning > span { animation: flap 90ms linear; }
+  @keyframes flap { from { transform: rotateX(-80deg); } to { transform: none; } }
+
+  .notice-info { @apply bg-runway text-white; --focus: var(--color-white); }
+  .notice-offer { @apply bg-white text-ink border-b border-line; }
+  .notice-urgent { @apply bg-error text-white; --focus: var(--color-white); }
+
+  /* Floating contact buttons rise above the mobile purchase bar. */
+  .has-buybar { --float-bottom: 6rem; }
+  .has-buybar > footer { padding-bottom: 4rem; }
+  @media (min-width: 64rem) { .has-buybar { --float-bottom: 1rem; } .has-buybar > footer { padding-bottom: 0; } }
+  .float { position: fixed; bottom: calc(var(--float-bottom, 1rem) + env(safe-area-inset-bottom)); z-index: 40; }
+}
+
+@media print { .no-print { display: none !important; } }
