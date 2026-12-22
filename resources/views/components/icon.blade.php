@@ -10,4 +10,4 @@
     $svg = $svgs["$set/$name"];
     $classes = $attributes->class(['shrink-0', 'size-5' => ! str_contains($attributes->get('class', ''), 'size-'), 'rtl:-scale-x-100' => $flip])->get('class');
 @endphp
-{!! str_replace('<svg', '<svg aria-hidden="true" class="'.e($classes).'"'.($set === 'brands' ? ' fill="currentColor"' : ''), trim($svg)) !!}
+{!! str_replace('<svg', '<svg aria-hidden="true" class="'.e($classes).'" '.$attributes->except('class').''.($set === 'brands' ? ' fill="currentColor"' : ''), trim($svg)) !!}

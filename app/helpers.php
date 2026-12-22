@@ -51,7 +51,7 @@ if (! function_exists('ldate')) {
     {
         $locale = app()->getLocale();
 
-        return CarbonImmutable::parse($date)->locale($locale)->isoFormat($locale === 'zh' ? 'LL' : 'D MMMM YYYY');
+        return digits(CarbonImmutable::parse($date)->locale($locale)->isoFormat($locale === 'zh' ? 'LL' : 'D MMMM YYYY'));
     }
 }
 
@@ -68,5 +68,13 @@ if (! function_exists('taka')) {
     function taka(int|float $amount): string
     {
         return "\u{2066}৳".num(round($amount))."\u{2069}";
+    }
+}
+
+if (! function_exists('digits')) {
+    /** Text with its digits in the current language. Not for codes or phone numbers. */
+    function digits(string $text): string
+    {
+        return app()->getLocale() === 'bn' ? strtr($text, ['০', '১', '২', '৩', '৪', '৫', '৬', '৭', '৮', '৯']) : $text;
     }
 }

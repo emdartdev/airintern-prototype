@@ -44,12 +44,18 @@ class Navigation
             return [self::link('admin.overview', 'ui.account.admin')];
         }
 
-        return array_values(array_filter([
-            self::link('student.dashboard'),
-            self::link('student.learning'),
-            $role === 'student' ? null : self::link('student.certificates'),
-            self::link('student.affiliate'),
-            self::link('student.profile'),
-        ]));
+        return [self::link('student.dashboard'), self::link('student.learning'), self::link('student.certificates'), self::link('student.profile')];
+    }
+
+    /** Side menu of the student area: [icon, route]. */
+    public static function student(): array
+    {
+        $icons = [
+            'dashboard' => 'layout-dashboard', 'learning' => 'monitor-play', 'assignments' => 'clipboard-check', 'certificates' => 'award',
+            'assistant' => 'sparkles', 'library' => 'book-open', 'simulators' => 'terminal', 'orders' => 'file-text',
+            'subscriptions' => 'calendar', 'affiliate' => 'share-2', 'profile' => 'user',
+        ];
+
+        return array_map(fn ($name, $icon) => [...self::link("student.$name", "student.nav.$name"), 'icon' => $icon], array_keys($icons), $icons);
     }
 }

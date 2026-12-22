@@ -107,4 +107,39 @@
   .float { position: fixed; bottom: calc(var(--float-bottom, 1rem) + env(safe-area-inset-bottom)); z-index: 40; }
 }
 
+/* AI assistant on a phone: a sheet that starts where the video ends. */
+@media (max-width: 63.99rem) {
+  .sheet { position: fixed; inset-inline: 0; top: var(--sheet-top); bottom: 0; z-index: 45; background: var(--color-white); box-shadow: 0 -8px 24px rgb(8 18 32 / 0.25); }
+}
+
 @media print { .no-print { display: none !important; } }
+
+/* Printable certificate: A4 landscape, 297 x 210 mm. Everything scales with the box. */
+@layer components {
+  .cert-box { container-type: inline-size; }
+  .cert { display: grid; grid-template-columns: 1fr 27cqw; aspect-ratio: 297 / 210; background: var(--color-white); color: var(--color-ink); border: 1px solid var(--color-line); box-shadow: var(--shadow-float); font-size: 1.55cqw; line-height: 1.35; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+  .cert-main { display: flex; flex-direction: column; justify-content: space-between; padding: 5cqw; border-top: 1.6cqw solid var(--color-ink); }
+  .cert-main > header { display: flex; align-items: center; justify-content: space-between; font-size: 1.9cqw; font-weight: 700; }
+  .cert-logo { height: 5.4cqw !important; }
+  .cert-small { color: var(--color-slate); font-size: 1.7cqw; }
+  .cert-name { font-size: 6cqw; line-height: 1.15; margin-block: 0.8cqw 2.4cqw; }
+  .cert-course { font-family: var(--font-head); font-weight: 800; font-size: 3.2cqw; line-height: 1.2; margin-top: 0.6cqw; }
+  .cert-main > footer { display: flex; gap: 5cqw; }
+  .cert-sign { flex: 1; border-top: 1px solid var(--color-ink); padding-top: 0.8cqw; margin-top: 7cqw; }
+  .cert-stub { display: flex; flex-direction: column; justify-content: space-between; padding: 5cqw 3cqw; background: var(--color-ink); color: var(--color-white); border-inline-start: 0.3cqw dashed var(--color-white); }
+  .cert-code3 { font-size: 7.6cqw; font-weight: 700; line-height: 1; color: var(--color-sign); }
+  .cert-stub dl { display: grid; gap: 1.6cqw; }
+  .cert-stub dt { color: var(--color-ink-muted); font-size: 1.4cqw; }
+  .cert-stub dd { font-weight: 700; font-size: 1.75cqw; }
+  .cert-qr { width: 13cqw; height: 13cqw; }
+  .cert-check { font-size: 1.25cqw; margin-top: 1cqw; color: var(--color-ink-muted); }
+}
+@page { margin: 12mm; }
+@page certificate { size: A4 landscape; margin: 0; }
+@media print {
+  body { background: white; }
+  body:has(.cert) :is(h1) { display: none; }
+  body:has(.cert) :is(main, .wrap, .wrap > div) { display: block; margin: 0; padding: 0; max-width: none; }
+  .cert-box { page: certificate; width: 297mm; margin: 0 !important; }
+  .cert { border: 0; box-shadow: none; height: 209.5mm; aspect-ratio: auto; break-inside: avoid; }
+}

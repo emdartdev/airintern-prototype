@@ -19,7 +19,7 @@ class SiteTest extends TestCase
     #[DataProvider('locales')]
     public function test_pages_open(string $locale): void
     {
-        $sample = ['course' => 'visa-processing', 'service' => 'web-development', 'class' => 'group-booking', 'event' => 'visa-mistakes', 'ebook' => 'travel-english', 'person' => 'instructor-1', 'story' => 'visa-files', 'category' => 'gds', 'article' => 'what-is-a-pnr', 'status' => 'failed', 'code' => 'AIA-7K2M-94QX'];
+        $sample = ['course' => 'visa-processing', 'service' => 'web-development', 'class' => 'group-booking', 'event' => 'visa-mistakes', 'ebook' => 'travel-english', 'person' => 'instructor-1', 'story' => 'visa-files', 'category' => 'gds', 'article' => 'what-is-a-pnr', 'status' => 'failed', 'code' => 'AIA-7K2M-94QX', 'lesson' => 2, 'assignment' => 'visa-processing-1'];
         $this->withSession(['cart' => ['course:sabre-master-class', 'sim:sabre:standard'], 'prototype' => ['role' => str_contains($locale, 'x') ? 'guest' : 'completed']]);
         $count = 0;
 
@@ -96,6 +96,33 @@ class SiteTest extends TestCase
         $this->get('/cart')->assertSee('has expired');
         $this->get('/order/success')->assertSee('Sabre Master Class');
         $this->get('/cart')->assertSee('Your cart is empty');
+    }
+
+    public function test_guests_are_sent_to_log_in(): void
+    {
+        $this->get('/student')->assertRedirect('/login');
+        $this->get('/bn/student/orders')->assertRedirect('/bn/login');
+    }
+
+    public function test_every_student_state_opens(): void
+    {
+        foreach (['student', 'completed', 'affiliate'] as $role) {
+            foreach (['', '/learning', '/certificates', '/affiliate', '/assignments', '/learning/sabre-master-class/certificate'] as $page) {
+                $this->get("/student$page?as=$role")->assertOk();
+            }
+        }
+        foreach (['todo', 'submitted', 'review', 'changes', 'approved'] as $state) {
+            $this->get("/student/assignments/sabre-master-class-2?as=student&state=$state")->assertOk();
+        }
+    }
+
+    public function test_watching_and_submitting_move_progress(): void
+    {
+        $this->get('/student/learning/visa-processing/certificate?as=student')->assertSee('Watch 10 more lessons');
+        $this->post('/student/learning/visa-processing/3/watched')->assertRedirect('/student/learning/visa-processing/4');
+        $this->get('/student/learning/visa-processing/certificate')->assertSee('Watch 9 more lessons');
+        $this->post('/student/assignments/visa-processing-2')->assertRedirect();
+        $this->get('/student/assignments/visa-processing-2')->assertSee('We received your file');
     }
 
     public function test_unknown_page_is_translated(): void

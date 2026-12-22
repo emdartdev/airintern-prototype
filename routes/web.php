@@ -4,6 +4,8 @@ use App\Http\Controllers\CatalogController;
 use App\Http\Controllers\PrototypeController;
 use App\Http\Controllers\ShopController;
 use App\Http\Controllers\SiteController;
+use App\Http\Controllers\StudentController;
+use App\Http\Middleware\RequireRole;
 use App\Http\Middleware\SetLocale;
 use Illuminate\Support\Facades\Route;
 
@@ -63,13 +65,29 @@ $pages = function () {
         Route::get('/order/{status}', 'result')->whereIn('status', ['success', 'failed', 'pending'])->name('order.result');
     });
 
+    Route::controller(StudentController::class)->prefix('student')->name('student.')->middleware(RequireRole::class.':student')->group(function () {
+        Route::get('/', 'dashboard')->name('dashboard');
+        Route::get('/learning', 'learning')->name('learning');
+        Route::get('/learning/{course}/certificate', 'requirements')->name('requirements');
+        Route::get('/learning/{course}/{lesson?}', 'player')->whereNumber('lesson')->name('player');
+        Route::post('/learning/{course}/{lesson}/watched', 'watched')->whereNumber('lesson')->name('watched');
+        Route::get('/assignments', 'assignments')->name('assignments');
+        Route::get('/assignments/{assignment}', 'assignment')->name('assignment');
+        Route::post('/assignments/{assignment}', 'submit')->name('assignment.submit');
+        Route::get('/library', 'library')->name('library');
+        Route::get('/simulators', 'simulators')->name('simulators');
+        Route::get('/assistant', 'assistant')->name('assistant');
+        Route::get('/certificates', 'certificates')->name('certificates');
+        Route::get('/certificates/{code}', 'certificate')->name('certificate');
+        Route::get('/orders', 'orders')->name('orders');
+        Route::get('/subscriptions', 'subscriptions')->name('subscriptions');
+        Route::get('/affiliate', 'affiliate')->name('affiliate');
+        Route::get('/profile', 'profile')->name('profile');
+    });
+    Route::post('/logout', [StudentController::class, 'logout'])->name('logout');
+
     // Pages planned for later phases. Move each one up when it is built.
     foreach ([
-        'student.dashboard' => '/student',
-        'student.learning' => '/student/learning',
-        'student.certificates' => '/student/certificates',
-        'student.affiliate' => '/student/affiliate',
-        'student.profile' => '/student/profile',
         'admin.overview' => '/admin',
     ] as $name => $uri) {
         Route::get($uri, fn () => view('pages.planned', ['heading' => __('pages.'.route_base()), 'note' => null]))->name($name);

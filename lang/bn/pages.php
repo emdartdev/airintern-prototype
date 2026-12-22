@@ -9,4 +9,5 @@ return [
     'login' => 'লগ ইন', 'register' => 'সাইন আপ', 'student.dashboard' => 'ড্যাশবোর্ড', 'student.learning' => 'আমার কোর্স', 'student.certificates' => 'সার্টিফিকেট',
     'student.affiliate' => 'অ্যাফিলিয়েট', 'student.profile' => 'প্রোফাইল', 'admin.overview' => 'অ্যাডমিন',
     'master-classes.show' => 'মাস্টার ক্লাস', 'events.show' => 'ওয়েবিনার বা সেমিনার', 'ebooks.show' => 'ইবুক', 'team.show' => 'টিম', 'stories.show' => 'সফলতার গল্প', 'blog.category' => 'ব্লগ', 'blog.show' => 'লেখা', 'forgot' => 'পাসওয়ার্ড ভুলে গেছি', 'maintenance' => 'রক্ষণাবেক্ষণ', 'order.result' => 'অর্ডার',
+    'student.library' => 'আমার ইবুক ও রিসোর্স', 'student.simulators' => 'আমার সিমুলেটর', 'student.assistant' => 'AI লার্নিং অ্যাসিস্ট্যান্ট', 'student.orders' => 'অর্ডার', 'student.subscriptions' => 'সাবস্ক্রিপশন', 'student.assignments' => 'অ্যাসাইনমেন্ট', 'student.assignment' => 'অ্যাসাইনমেন্ট', 'student.player' => 'লেসন', 'student.requirements' => 'সার্টিফিকেটের অগ্রগতি', 'student.certificate' => 'সার্টিফিকেট',
 ];

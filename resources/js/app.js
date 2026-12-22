@@ -66,7 +66,7 @@ Alpine.data('demoForm', ({ messages, fail = false, go = null }) => ({
             if (this.fail) { this.fail = false; this.state = 'failed'; return; }
             if (go) return document.getElementById(go).submit();
             this.state = 'done';
-            this.$nextTick(() => { this.$refs.done.focus({ preventScroll: true }); this.$refs.done.scrollIntoView({ block: 'center' }); });
+            setTimeout(() => { this.$refs.done.focus({ preventScroll: true }); this.$refs.done.scrollIntoView({ block: 'center' }); }, 60);
         }, 700);
     },
     again() { this.state = 'idle'; this.$nextTick(() => this.$refs.form.reset()); },
@@ -95,6 +95,112 @@ Alpine.data('courseFilter', () => ({
         history.replaceState(null, '', params.size ? `?${params}` : location.pathname);
     },
     clear() { for (const key in this.f) this.f[key] = ''; },
+}));
+
+/** Copy text to the clipboard and say so. */
+Alpine.data('copy', (text) => ({
+    done: false,
+    async run() {
+        try { await navigator.clipboard.writeText(text); } catch {
+            const area = Object.assign(document.createElement('textarea'), { value: text });
+            document.body.append(area); area.select(); document.execCommand('copy'); area.remove();
+        }
+        this.done = true;
+        setTimeout(() => (this.done = false), 2000);
+    },
+}));
+
+/** Assignment upload. Checks the file in the browser. The file itself is never sent. */
+Alpine.data('upload', (messages) => ({
+    file: null, error: '', busy: false, done: 0, over: false,
+    take(file) {
+        if (!file) return;
+        this.error = !/\.(pdf|docx|jpe?g|png)$/i.test(file.name) ? messages.type : file.size > 10485760 ? messages.size : '';
+        this.file = this.error ? null : file;
+    },
+    send() {
+        if (!this.file) { this.error ||= messages.none; return; }
+        this.busy = true;
+        const timer = setInterval(() => {
+            this.done += 20;
+            if (this.done >= 100) { clearInterval(timer); this.$el.submit(); }
+        }, 180);
+    },
+}));
+
+/** Lesson page: a stand-in video with real controls, notes, tabs and the assistant sheet. */
+Alpine.data('lesson', ({ key, length, start }) => ({
+    length, time: start, playing: false, speed: 1, note: '', sheet: false, top: 0,
+    side: new URLSearchParams(location.search).has('assistant') ? 'assistant' : 'lessons',
+    tab: matchMedia('(min-width: 64rem)').matches ? 'notes' : 'lessons',
+    init() {
+        const saved = JSON.parse(sessionStorage.getItem(`lesson-${key}`) ?? 'null');
+        if (saved) { this.time = saved.time; this.note = saved.note; }
+        setInterval(() => {
+            if (!this.playing) return;
+            this.time = Math.min(this.length, this.time + this.speed);
+            if (this.time >= this.length) this.playing = false;
+            this.save();
+        }, 1000);
+        if (this.side === 'assistant' && matchMedia('(max-width: 63.99rem)').matches) this.$nextTick(() => this.openAssistant());
+    },
+    clock: (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`,
+    toggle() { if (this.time >= this.length) this.time = 0; this.playing = !this.playing; },
+    seek(t) { this.time = Math.max(0, Math.min(this.length, t)); this.save(); },
+    save() { sessionStorage.setItem(`lesson-${key}`, JSON.stringify({ time: this.time, note: this.note })); },
+    stamp() { this.note += `${this.note ? '\n' : ''}[${this.clock(this.time)}] `; this.save(); document.getElementById('note').focus(); },
+    move(step) {
+        const tabs = [...this.$el.querySelectorAll('[role=tab]')].filter((t) => t.offsetWidth);
+        const next = tabs[(tabs.indexOf(document.activeElement) + (document.dir === 'rtl' ? -step : step) + tabs.length) % tabs.length];
+        next.click(); next.focus();
+    },
+    openAssistant() {
+        const gap = this.$refs.video.getBoundingClientRect().top - document.querySelector('header').offsetHeight;
+        if (gap > 0) scrollBy({ top: gap, behavior: 'instant' }); // bring the video to the top first
+        this.top = Math.min(this.$refs.video.getBoundingClientRect().bottom, innerHeight * 0.55);
+        this.sheet = true;
+        this.$nextTick(() => document.getElementById('shut-assistant').focus());
+    },
+    closeAssistant() { this.sheet = false; this.$refs.opener.focus(); },
+}));
+
+/** AI Learning Assistant. Scripted. The key is looked at once and thrown away. */
+Alpine.data('assistant', ({ start, providers, q, a, other }) => ({
+    providers, provider: Object.keys(providers)[0], problem: '', busy: false, asking: false, messages: [], thinking: false,
+    view: { connected: 'chat', error: 'chat', invalid: 'invalid', credit: 'credit' }[start] ?? (sessionStorage.getItem('assistant-on') ? 'chat' : 'connect'),
+    init() { if (start === 'error') this.messages.push({ q: q[0], a: '', failed: true }); },
+    get left() { return q.filter((text) => !this.messages.some((m) => m.q === text)); },
+    connect() {
+        const typed = this.$refs.key.value.trim();
+        this.$refs.key.value = '';
+        this.problem = typed ? '' : this.$el.querySelector('[data-empty]').dataset.empty;
+        if (!typed) return this.$refs.key.focus();
+        const next = { bad: 'invalid', credit: 'credit' }[typed.toLowerCase()] ?? 'chat';
+        this.busy = true;
+        setTimeout(() => {
+            this.busy = false; this.view = next;
+            if (next === 'chat') sessionStorage.setItem('assistant-on', '1'); // only the fact that it is on
+        }, 900);
+    },
+    reset() { sessionStorage.removeItem('assistant-on'); this.asking = false; this.messages = []; this.view = 'connect'; },
+    send(text) {
+        text = text.trim();
+        if (!text || this.thinking) return;
+        this.$refs.ask.value = '';
+        this.messages.push({ q: text, a: '', failed: false });
+        this.answer(this.messages.length - 1);
+    },
+    again(i) { this.messages[i].failed = false; this.answer(i); },
+    answer(i) {
+        this.thinking = true;
+        const end = () => this.$nextTick(() => (this.$refs.log.scrollTop = this.$refs.log.scrollHeight));
+        end();
+        setTimeout(() => {
+            this.thinking = false;
+            this.messages[i].a = a[q.indexOf(this.messages[i].q)] ?? other;
+            end();
+        }, 1100);
+    },
 }));
 
 /** Contact buttons step aside when they would cover a control. */

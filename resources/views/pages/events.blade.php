@@ -11,7 +11,7 @@
                 @foreach($events as $event)
                     <article class="flex flex-col rounded-lg border border-line bg-white">
                         <div class="flex gap-5 p-6"><x-date-block :date="$event['date']" />
-                            <div><p class="flex flex-wrap gap-x-4 text-sm text-slate"><span class="flex items-center gap-1.5"><x-icon :name="$event['type'] === 'online' ? 'monitor' : 'map-pin'" class="size-4" />{{ __('catalog.events.'.$event['type']) }}</span><span>{{ $event['date']->isoFormat('HH:mm') }}, {{ __('catalog.events.tz') }}</span></p>
+                            <div><p class="flex flex-wrap gap-x-4 text-sm text-slate"><span class="flex items-center gap-1.5"><x-icon :name="$event['type'] === 'online' ? 'monitor' : 'map-pin'" class="size-4" />{{ __('catalog.events.'.$event['type']) }}</span><span>{{ digits($event['date']->isoFormat('HH:mm')) }}, {{ __('catalog.events.tz') }}</span></p>
                                 <h2 class="mt-2 text-xl!">{{ $event['title'] }}</h2><p class="mt-2 text-slate">{{ $event['summary'] }}</p></div></div>
                         <div class="mt-auto flex flex-wrap items-center justify-between gap-3 border-t-2 border-dashed border-line px-6 py-4">
                             @if($tab === 'upcoming')

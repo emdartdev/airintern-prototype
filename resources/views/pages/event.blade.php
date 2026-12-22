@@ -10,7 +10,7 @@
             @endif
             <dl class="mt-8 flex flex-wrap gap-x-12 gap-y-4 border-y-2 border-ink py-5">
                 <div><dt class="text-sm text-slate">{{ __('catalog.events.'.$event['type']) }}</dt><dd class="text-lg font-bold">{{ ldate($event['date']) }}</dd></div>
-                <div><dt class="text-sm text-slate">{{ __('catalog.events.tz') }}</dt><dd dir="ltr" class="text-lg font-bold tabular-nums">{{ $event['date']->isoFormat('HH:mm') }} – {{ $event['date']->addMinutes($event['minutes'])->isoFormat('HH:mm') }}</dd></div>
+                <div><dt class="text-sm text-slate">{{ __('catalog.events.tz') }}</dt><dd dir="ltr" class="text-lg font-bold tabular-nums">{{ digits($event['date']->isoFormat('HH:mm')) }} – {{ digits($event['date']->addMinutes($event['minutes'])->isoFormat('HH:mm')) }}</dd></div>
                 <div><dt class="text-sm text-slate">{{ __('ui.price') }}</dt><dd class="text-lg font-bold">@if($event['price'])<x-price :amount="$event['price']" />@else{{ __('catalog.free') }}@endif</dd></div>
                 @if($event['type'] === 'in_person')<div><dt class="text-sm text-slate">{{ __('info.contact.office') }}</dt><dd class="text-lg font-bold">{{ config('academy.contact.address') }}</dd></div>@endif
             </dl>

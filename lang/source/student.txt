@@ -1,0 +1,212 @@
+nav.label | Student menu | শিক্ষার্থী মেনু | قائمة الطالب | 学员菜单
+nav.dashboard | Dashboard | ড্যাশবোর্ড | لوحة التحكم | 学习首页
+nav.learning | My Learning | আমার কোর্স | دوراتي | 我的课程
+nav.assignments | Assignments | অ্যাসাইনমেন্ট | الواجبات | 作业
+nav.library | My Ebooks and Resources | আমার ইবুক ও রিসোর্স | كتبي ومواردي | 我的电子书与资料
+nav.simulators | My Simulators | আমার সিমুলেটর | محاكياتي | 我的模拟器
+nav.assistant | AI Learning Assistant | AI লার্নিং অ্যাসিস্ট্যান্ট | مساعد التعلم الذكي | AI 学习助手
+nav.certificates | Certificates | সার্টিফিকেট | الشهادات | 证书
+nav.orders | Orders | অর্ডার | الطلبات | 订单
+nav.subscriptions | Subscriptions | সাবস্ক্রিপশন | الاشتراكات | 订阅
+nav.affiliate | Affiliate | অ্যাফিলিয়েট | التسويق بالعمولة | 推广
+nav.profile | Profile | প্রোফাইল | الملف الشخصي | 个人资料
+nav.logout | Log out | লগ আউট | تسجيل الخروج | 退出登录
+dash.hello | Welcome back | আবার স্বাগতম | مرحبًا بعودتك | 欢迎回来
+dash.continue | Continue where you stopped | যেখানে থেমেছিলেন, সেখান থেকে শুরু করুন | تابع من حيث توقفت | 从上次停下的地方继续
+dash.stopped | You stopped at :time | আপনি :time-এ থেমেছিলেন | توقفت عند :time | 上次学到 :time
+dash.play | Continue the lesson | লেসন চালিয়ে যান | تابع الدرس | 继续上课
+dash.deadlines | Next deadlines | সামনের শেষ সময় | المواعيد القادمة | 即将到期
+dash.no_deadlines | No deadlines this week. | এ সপ্তাহে কোনো শেষ সময় নেই। | لا مواعيد هذا الأسبوع. | 本周没有截止事项。
+dash.live | Upcoming classes and webinars | সামনের ক্লাস ও ওয়েবিনার | الحصص والندوات القادمة | 即将开始的课程与讲座
+dash.progress | Your progress | আপনার অগ্রগতি | تقدمك | 学习进度
+dash.due | {0} Due today|{1} Due tomorrow|[2,*] Due in :n days | {0} আজ শেষ দিন|{1} আগামীকাল শেষ দিন|[2,*] আর :n দিন বাকি | {0} التسليم اليوم|{1} التسليم غدًا|{2} التسليم خلال يومين|[3,10] التسليم خلال :n أيام|[11,*] التسليم خلال :n يومًا | {0} 今天截止|{1} 明天截止|[2,*] 还剩 :n 天
+dash.new | Your instructor asked for changes | প্রশিক্ষক কিছু পরিবর্তন করতে বলেছেন | طلب المدرب بعض التعديلات | 讲师要求修改
+learn.watched | :done of :total lessons watched | :total টির মধ্যে :done টি লেসন দেখা হয়েছে | شاهدت :done من :total درسًا | 已看 :done / :total 课
+learn.active | In progress | চলছে | قيد الدراسة | 学习中
+learn.done | Completed | শেষ হয়েছে | مكتملة | 已完成
+learn.next | Next: :lesson | এরপর: :lesson | التالي: :lesson | 下一课：:lesson
+learn.requirements | What is left for the certificate | সার্টিফিকেটের জন্য কী বাকি | ما تبقى للشهادة | 距离证书还差什么
+learn.find | Find another course | আরেকটি কোর্স খুঁজুন | ابحث عن دورة أخرى | 寻找其他课程
+player.back | Back to My Learning | আমার কোর্সে ফিরে যান | العودة إلى دوراتي | 返回我的课程
+player.lessons | Lessons | লেসন | الدروس | 课程目录
+player.notes | Notes | নোট | الملاحظات | 笔记
+player.resources | Resources | রিসোর্স | الموارد | 资料
+player.assignment | Assignment | অ্যাসাইনমেন্ট | الواجب | 作业
+player.assistant | Ask the assistant | অ্যাসিস্ট্যান্টকে জিজ্ঞেস করুন | اسأل المساعد | 问问助手
+player.play | Play | চালু করুন | تشغيل | 播放
+player.pause | Pause | থামান | إيقاف مؤقت | 暂停
+player.seek | Position in the video | ভিডিওর অবস্থান | الموضع في الفيديو | 播放进度
+player.speed | Speed | গতি | السرعة | 速度
+player.back10 | Back 10 seconds | ১০ সেকেন্ড পিছনে | رجوع 10 ثوانٍ | 后退 10 秒
+player.full | Full screen | পুরো স্ক্রিন | ملء الشاشة | 全屏
+player.video | Lesson video goes here | এখানে লেসনের ভিডিও বসবে | فيديو الدرس هنا | 课程视频放在这里
+player.mark | Mark as watched | দেখা হয়েছে | تحديد كمُشاهد | 标记为已看
+player.watched | Watched | দেখা হয়েছে | تمت المشاهدة | 已观看
+player.next | Next lesson | পরের লেসন | الدرس التالي | 下一课
+player.prev | Previous lesson | আগের লেসন | الدرس السابق | 上一课
+player.note_label | Your notes for this lesson | এই লেসনের জন্য আপনার নোট | ملاحظاتك على هذا الدرس | 本课笔记
+player.note_hint | Notes stay in this browser in the prototype. | প্রোটোটাইপে নোট শুধু এই ব্রাউজারে থাকে। | في النموذج الأولي تبقى الملاحظات في هذا المتصفح فقط. | 原型中，笔记只保存在此浏览器。
+player.note_time | Add the video time | ভিডিওর সময় যোগ করুন | أضف وقت الفيديو | 插入视频时间
+player.sheet | Practice sheet for this lesson | এই লেসনের অনুশীলন শিট | ورقة تدريب لهذا الدرس | 本课练习表
+player.slides | Lesson slides | লেসনের স্লাইড | شرائح الدرس | 课程幻灯片
+player.no_assignment | This module has no assignment. | এই মডিউলে অ্যাসাইনমেন্ট নেই। | لا يوجد واجب في هذه الوحدة. | 本模块没有作业。
+player.minutes | {1} :n minute|[2,*] :n minutes | {1} :n মিনিট|[2,*] :n মিনিট | {1} دقيقة|{2} دقيقتان|[3,10] :n دقائق|[11,*] :n دقيقة | [1,*] :n 分钟
+player.finished | You have watched every lesson | আপনি সব লেসন দেখেছেন | شاهدت كل الدروس | 您已看完全部课程
+work.title | Assignments | অ্যাসাইনমেন্ট | الواجبات | 作业
+work.lead | An instructor reads every assignment and writes back. | প্রতিটি অ্যাসাইনমেন্ট একজন প্রশিক্ষক পড়ে মতামত দেন। | يقرأ المدرب كل واجب ويكتب لك رأيه. | 讲师会审阅每份作业并回复。
+work.status.todo | Not submitted | জমা দেওয়া হয়নি | لم يُسلَّم | 未提交
+work.status.submitted | Submitted | জমা হয়েছে | تم التسليم | 已提交
+work.status.review | Under review | দেখা হচ্ছে | قيد المراجعة | 审阅中
+work.status.changes | Needs changes | পরিবর্তন দরকার | يحتاج إلى تعديل | 需要修改
+work.status.approved | Approved | অনুমোদিত | معتمد | 已通过
+work.say.todo | Read the instructions, do the work, then upload one file. | নির্দেশনা পড়ে কাজটি করুন, তারপর একটি ফাইল আপলোড করুন। | اقرأ التعليمات وأنجز العمل ثم ارفع ملفًا واحدًا. | 阅读说明，完成作业，然后上传一个文件。
+work.say.submitted | We received your file. An instructor will open it within [review days]. | আপনার ফাইল পেয়েছি। একজন প্রশিক্ষক [রিভিউর দিন]-এর মধ্যে দেখবেন। | استلمنا ملفك. سيفتحه المدرب خلال [أيام المراجعة]. | 已收到您的文件，讲师将在 [审阅天数] 内查看。
+work.say.review | An instructor is reading your work now. You will get an email with the result. | একজন প্রশিক্ষক এখন আপনার কাজ দেখছেন। ফলাফল ইমেইলে পাবেন। | يقرأ المدرب عملك الآن. ستصلك النتيجة بالبريد. | 讲师正在审阅您的作业，结果会发送到您的邮箱。
+work.say.changes | Read the feedback, fix those points and upload again. Your first file is kept. | মতামত পড়ে সেগুলো ঠিক করুন, তারপর আবার আপলোড করুন। আগের ফাইলটিও থাকবে। | اقرأ الملاحظات وأصلح النقاط ثم ارفع من جديد. ملفك الأول محفوظ. | 阅读反馈，修改后重新上传。第一次的文件会保留。
+work.say.approved | This assignment counts towards your certificate. | এই অ্যাসাইনমেন্ট সার্টিফিকেটের হিসাবে যোগ হয়েছে। | يُحتسب هذا الواجب ضمن شهادتك. | 此作业已计入证书要求。
+work.instructions | Instructions | নির্দেশনা | التعليمات | 作业说明
+work.step.0 | Watch the lessons in this module again if you need to. | দরকার হলে এই মডিউলের লেসনগুলো আবার দেখুন। | أعد مشاهدة دروس هذه الوحدة عند الحاجة. | 如有需要，请重看本模块课程。
+work.step.1 | Do the task and write down each step or command you used. | কাজটি করুন এবং প্রতিটি ধাপ বা কমান্ড লিখে রাখুন। | أنجز المهمة واكتب كل خطوة أو أمر استخدمته. | 完成任务，并写下每个步骤或指令。
+work.step.2 | Add one sentence on what was difficult. | কোন অংশ কঠিন লেগেছে, এক বাক্যে লিখুন। | أضف جملة واحدة عمّا كان صعبًا. | 用一句话写出困难之处。
+work.step.3 | Save it as one PDF, Word file or clear photo. | একটি PDF, Word ফাইল বা পরিষ্কার ছবি হিসেবে সেভ করুন। | احفظه ملف PDF أو Word أو صورة واضحة. | 保存为一个 PDF、Word 文件或清晰照片。
+work.upload | Upload your work | আপনার কাজ আপলোড করুন | ارفع عملك | 上传作业
+work.pick | Choose a file | ফাইল বেছে নিন | اختر ملفًا | 选择文件
+work.rules | PDF, DOCX, JPG or PNG. Up to 10 MB. | PDF, DOCX, JPG বা PNG। সর্বোচ্চ ১০ MB। | PDF أو DOCX أو JPG أو PNG. حتى 10 ميغابايت. | 支持 PDF、DOCX、JPG 或 PNG，最大 10 MB。
+work.submit | Submit assignment | অ্যাসাইনমেন্ট জমা দিন | سلّم الواجب | 提交作业
+work.uploading | Uploading… | আপলোড হচ্ছে… | جارٍ الرفع… | 正在上传…
+work.err_none | Choose a file first. | আগে একটি ফাইল বেছে নিন। | اختر ملفًا أولاً. | 请先选择文件。
+work.err_type | This file type does not work. Save it as PDF, DOCX, JPG or PNG. | এই ধরনের ফাইল চলবে না। PDF, DOCX, JPG বা PNG হিসেবে সেভ করুন। | هذا النوع غير مقبول. احفظه بصيغة PDF أو DOCX أو JPG أو PNG. | 不支持此格式，请保存为 PDF、DOCX、JPG 或 PNG。
+work.err_size | This file is over 10 MB. Make it smaller or take a new photo. | ফাইলটি ১০ MB-এর বেশি। ছোট করুন বা নতুন ছবি তুলুন। | حجم الملف أكبر من 10 ميغابايت. صغّره أو التقط صورة جديدة. | 文件超过 10 MB，请压缩或重新拍照。
+work.note | Prototype: the file stays on your device. | প্রোটোটাইপ: ফাইলটি আপনার ডিভাইসেই থাকে। | نموذج أولي: يبقى الملف على جهازك. | 原型：文件不会离开您的设备。
+work.feedback | Instructor feedback | প্রশিক্ষকের মতামত | ملاحظات المدرب | 讲师反馈
+work.sample_changes | [Sample] The booking is correct. Two things to fix: the child’s date of birth is missing, and the contact number needs the country code. | [নমুনা] বুকিং ঠিক আছে। দুটি জিনিস ঠিক করুন: শিশুর জন্মতারিখ নেই, আর ফোন নম্বরে দেশের কোড লাগবে। | [نموذج] الحجز صحيح. أصلح أمرين: تاريخ ميلاد الطفل غير موجود، ورقم الهاتف يحتاج إلى رمز الدولة. | [示例] 预订正确。需修改两处：缺少儿童出生日期；联系电话需加国家代码。
+work.sample_approved | [Sample] Clear and correct. You explained each code well. Go on to the next module. | [নমুনা] পরিষ্কার ও সঠিক। প্রতিটি কোড ভালোভাবে বুঝিয়েছেন। পরের মডিউলে যান। | [نموذج] واضح وصحيح. شرحت كل رمز جيدًا. انتقل إلى الوحدة التالية. | [示例] 清楚正确，每个代码都解释得很好。请继续下一模块。
+work.your_file | Your file | আপনার ফাইল | ملفك | 您的文件
+work.again | Upload again | আবার আপলোড করুন | ارفع من جديد | 重新上传
+work.to_course | Go to the course | কোর্সে যান | اذهب إلى الدورة | 前往课程
+work.none | No assignments yet. They appear when you start a course. | এখনও কোনো অ্যাসাইনমেন্ট নেই। কোর্স শুরু করলে এখানে আসবে। | لا توجد واجبات بعد. ستظهر عندما تبدأ دورة. | 还没有作业。开始课程后会显示在这里。
+cert.progress_title | Your way to the certificate | সার্টিফিকেটের পথে | طريقك إلى الشهادة | 证书进度
+cert.missing | {1} One thing is missing|[2,*] :n things are missing | {1} একটি কাজ বাকি|[2,*] :n টি কাজ বাকি | {1} بقي أمر واحد|{2} بقي أمران|[3,10] بقيت :n أمور|[11,*] بقي :n أمرًا | [1,*] 还差 :n 项
+cert.ready | Everything is done | সব কাজ শেষ | كل شيء مكتمل | 全部完成
+cert.videos | Watch at least 95% of the videos | অন্তত ৯৫% ভিডিও দেখুন | شاهد 95% على الأقل من الفيديوهات | 观看至少 95% 的视频
+cert.videos_left | {1} Watch :n more lesson|[2,*] Watch :n more lessons | {1} আরও :n টি লেসন দেখুন|[2,*] আরও :n টি লেসন দেখুন | {1} شاهد درسًا واحدًا إضافيًا|{2} شاهد درسين إضافيين|[3,10] شاهد :n دروس إضافية|[11,*] شاهد :n درسًا إضافيًا | [1,*] 还需观看 :n 课
+cert.submit_all | Submit every assignment | সব অ্যাসাইনমেন্ট জমা দিন | سلّم كل الواجبات | 提交全部作业
+cert.approve_all | Every assignment approved | সব অ্যাসাইনমেন্ট অনুমোদিত | اعتماد كل الواجبات | 全部作业通过
+cert.count | :done of :total | :total টির মধ্যে :done টি | :done من :total | :done / :total
+cert.done | Done | সম্পন্ন | تم | 已完成
+cert.left | Not finished | বাকি আছে | لم يكتمل | 未完成
+cert.issue_note | We issue the certificate automatically when all three are done. | তিনটিই শেষ হলে সার্টিফিকেট নিজে থেকেই ইস্যু হবে। | تصدر الشهادة تلقائيًا عند اكتمال الثلاثة. | 三项全部完成后，证书会自动签发。
+cert.empty | No certificate yet | এখনও সার্টিফিকেট নেই | لا توجد شهادة بعد | 还没有证书
+cert.empty_body | Your first certificate appears here when you finish a course. | কোর্স শেষ করলে আপনার প্রথম সার্টিফিকেট এখানে আসবে। | ستظهر شهادتك الأولى هنا عندما تكمل دورة. | 完成课程后，您的第一份证书会显示在这里。
+cert.view | View certificate | সার্টিফিকেট দেখুন | عرض الشهادة | 查看证书
+cert.download | Download or print | ডাউনলোড বা প্রিন্ট করুন | تنزيل أو طباعة | 下载或打印
+cert.download_hint | Choose “Save as PDF” in the print window. Paper: A4, landscape. | প্রিন্ট উইন্ডোতে “Save as PDF” বেছে নিন। কাগজ: A4, আড়াআড়ি। | اختر «حفظ بصيغة PDF» في نافذة الطباعة. الورق: A4 أفقي. | 在打印窗口选择“另存为 PDF”。纸张：A4 横向。
+cert.copy_code | Copy code | কোড কপি করুন | انسخ الرمز | 复制编号
+cert.copy_link | Copy link | লিংক কপি করুন | انسخ الرابط | 复制链接
+cert.copied | Copied | কপি হয়েছে | تم النسخ | 已复制
+cert.share | Share | শেয়ার করুন | مشاركة | 分享
+cert.presented | This is to certify that | এই মর্মে প্রত্যয়ন করা যাচ্ছে যে | تشهد الأكاديمية بأن | 兹证明
+cert.has | has completed the course | নিচের কোর্সটি সম্পন্ন করেছেন | قد أتمّ الدورة | 已完成课程
+cert.director | [Name], Director | [নাম], পরিচালক | [الاسم]، المدير | [姓名]，院长
+cert.instructor | [Name], Instructor | [নাম], প্রশিক্ষক | [الاسم]، المدرب | [姓名]，讲师
+cert.check | Check this certificate at | এই সার্টিফিকেট যাচাই করুন | تحقق من هذه الشهادة على | 核实此证书
+lib.title | My Ebooks and Resources | আমার ইবুক ও রিসোর্স | كتبي ومواردي | 我的电子书与资料
+lib.read | Read | পড়ুন | اقرأ | 阅读
+lib.page | You are on page :page of :total | আপনি :total পৃষ্ঠার মধ্যে :page নম্বরে আছেন | أنت في الصفحة :page من :total | 已读到第 :page 页，共 :total 页
+lib.files | Files | ফাইল | الملفات | 文件
+sims.sessions | :left of :total practice sessions left | :total টির মধ্যে :left টি অনুশীলন সেশন বাকি | بقيت :left من :total جلسة تدريب | 剩余 :left / :total 次练习
+sims.none | You do not have this simulator. | এই সিমুলেটরটি আপনার নেই। | ليس لديك هذا المحاكي. | 您还没有此模拟器。
+sims.see | See plans | প্ল্যান দেখুন | عرض الخطط | 查看套餐
+orders.date | Date | তারিখ | التاريخ | 日期
+orders.item | Item | পণ্য | العنصر | 项目
+orders.number | Order number | অর্ডার নম্বর | رقم الطلب | 订单号
+orders.status | Status | অবস্থা | الحالة | 状态
+orders.paid | Paid | পেমেন্ট হয়েছে | مدفوع | 已付款
+orders.pending | Waiting for payment | পেমেন্টের অপেক্ষায় | بانتظار الدفع | 等待付款
+orders.refunded | Refunded | টাকা ফেরত হয়েছে | مُسترد | 已退款
+orders.receipt | Receipt | রসিদ | الإيصال | 收据
+orders.pay | Pay now | এখন পেমেন্ট করুন | ادفع الآن | 立即付款
+subs.until | Until :date | :date পর্যন্ত | حتى :date | 有效期至 :date
+subs.active | Active | চালু | نشط | 有效
+subs.soon | Ends soon | শিগগির শেষ হবে | ينتهي قريبًا | 即将到期
+subs.ended | Ended | শেষ | منتهٍ | 已到期
+subs.renew | Renew | নবায়ন করুন | جدّد | 续订
+subs.note | We never renew without asking you. | আপনাকে না জানিয়ে আমরা কখনও নবায়ন করি না। | لا نجدد أبدًا دون موافقتك. | 未经您同意，我们绝不会自动续订。
+subs.empty | You have no subscriptions. | আপনার কোনো সাবস্ক্রিপশন নেই। | ليست لديك اشتراكات. | 您没有订阅。
+profile.details | Your details | আপনার তথ্য | بياناتك | 您的资料
+profile.name_hint | This name is printed on your certificates. | এই নাম আপনার সার্টিফিকেটে ছাপা হবে। | يُطبع هذا الاسم على شهاداتك. | 此姓名将印在您的证书上。
+profile.language | Language for emails | ইমেইলের ভাষা | لغة الرسائل | 邮件语言
+profile.save | Save changes | পরিবর্তন সেভ করুন | احفظ التغييرات | 保存更改
+profile.saved | Your details are saved | আপনার তথ্য সেভ হয়েছে | تم حفظ بياناتك | 资料已保存
+profile.saved_body | New certificates will use this name. | নতুন সার্টিফিকেটে এই নাম থাকবে। | ستستخدم الشهادات الجديدة هذا الاسم. | 新证书将使用此姓名。
+profile.password | Change password | পাসওয়ার্ড পরিবর্তন | تغيير كلمة المرور | 修改密码
+profile.old | Current password | বর্তমান পাসওয়ার্ড | كلمة المرور الحالية | 当前密码
+profile.new | New password | নতুন পাসওয়ার্ড | كلمة المرور الجديدة | 新密码
+profile.password_done | Your password is changed | পাসওয়ার্ড পরিবর্তন হয়েছে | تم تغيير كلمة المرور | 密码已修改
+aff.locked | Finish one course to join | যোগ দিতে আগে একটি কোর্স শেষ করুন | أكمل دورة واحدة لتنضم | 完成一门课程后即可加入
+aff.locked_body | Only people who have completed a course can recommend us. This keeps every recommendation honest. | শুধু যাঁরা কোর্স শেষ করেছেন, তাঁরাই আমাদের সুপারিশ করতে পারেন। এতে প্রতিটি সুপারিশ সৎ থাকে। | لا يوصي بنا إلا من أكمل دورة. هكذا تبقى كل توصية صادقة. | 只有完成课程的学员才能推荐我们，这样每个推荐都真实可信。
+aff.closest | Your closest course | আপনার সবচেয়ে এগিয়ে থাকা কোর্স | أقرب دورة إلى الاكتمال | 最接近完成的课程
+aff.join | Join the affiliate program | অ্যাফিলিয়েট প্রোগ্রামে যোগ দিন | انضم إلى برنامج العمولة | 加入推广计划
+aff.join_body | You have completed a course, so you can join. It is free. | আপনি একটি কোর্স শেষ করেছেন, তাই যোগ দিতে পারেন। এটি ফ্রি। | أكملت دورة، لذا يمكنك الانضمام مجانًا. | 您已完成课程，可以免费加入。
+aff.payout | Where should we send your commission? | কমিশন কোথায় পাঠাব? | إلى أين نرسل عمولتك؟ | 佣金发送到哪里？
+aff.account | Account number | অ্যাকাউন্ট নম্বর | رقم الحساب | 账号
+aff.bank | Bank account | ব্যাংক অ্যাকাউন্ট | حساب بنكي | 银行账户
+aff.agree | I will say that I earn a commission, and I will not promise jobs. | আমি জানাব যে আমি কমিশন পাই, এবং চাকরির প্রতিশ্রুতি দেব না। | سأوضح أنني أحصل على عمولة ولن أعِد بوظائف. | 我会说明自己可获得佣金，并且不会承诺就业。
+aff.link | Your link | আপনার লিংক | رابطك | 您的链接
+aff.clicks | Clicks | ক্লিক | النقرات | 点击
+aff.sales | Sales | বিক্রি | المبيعات | 成交
+aff.earned | Earned | আয় | الأرباح | 收入
+aff.waiting | Waiting to be paid | পাওনা | بانتظار الصرف | 待支付
+aff.month | Last 30 days | গত ৩০ দিন | آخر 30 يومًا | 近 30 天
+aff.sample | Sample numbers for the prototype | প্রোটোটাইপের নমুনা সংখ্যা | أرقام تجريبية للنموذج الأولي | 原型示例数据
+aff.recent | Recent sales | সাম্প্রতিক বিক্রি | أحدث المبيعات | 最近成交
+aff.commission | Commission | কমিশন | العمولة | 佣金
+aff.payments | Payment history | পেমেন্টের ইতিহাস | سجل المدفوعات | 付款记录
+aff.confirmed | Confirmed | নিশ্চিত | مؤكدة | 已确认
+aff.hold | In refund period | রিফান্ডের সময় চলছে | ضمن مدة الاسترداد | 退款期内
+aff.sent | Sent to :method | :method-এ পাঠানো হয়েছে | أُرسلت إلى :method | 已发送至 :method
+aff.material | Promotional material | প্রচারের উপকরণ | مواد ترويجية | 推广素材
+aff.material_body | Use these as they are. Please do not add salary or job promises. | এগুলো যেমন আছে তেমনই ব্যবহার করুন। বেতন বা চাকরির প্রতিশ্রুতি যোগ করবেন না। | استخدمها كما هي. لا تضف وعودًا بالرواتب أو الوظائف. | 请原样使用，不要添加薪资或就业承诺。
+aff.item.0 | Square image for Facebook | Facebook-এর জন্য চারকোনা ছবি | صورة مربعة لـ Facebook | Facebook 方形图片
+aff.item.1 | Story image | স্টোরির ছবি | صورة للقصص | 快拍图片
+aff.item.2 | Short text to copy | কপি করার মতো ছোট লেখা | نص قصير للنسخ | 可复制的短文案
+aff.text | I completed a course at Air Intern Academy. If you want to learn ticketing or visa work, have a look. I earn a commission if you enroll with my link. | আমি Air Intern Academy থেকে একটি কোর্স শেষ করেছি। টিকেটিং বা ভিসার কাজ শিখতে চাইলে দেখতে পারেন। আমার লিংক থেকে ভর্তি হলে আমি কমিশন পাই। | أكملت دورة في Air Intern Academy. إن أردت تعلم التذاكر أو التأشيرات فألقِ نظرة. أحصل على عمولة إن سجلت عبر رابطي. | 我在 Air Intern Academy 完成了一门课程。想学票务或签证，可以看看。通过我的链接报名，我会获得佣金。
+ai.title | AI Learning Assistant | AI লার্নিং অ্যাসিস্ট্যান্ট | مساعد التعلم الذكي | AI 学习助手
+ai.lead | Ask about your lessons in your own language. It works with your own API key. | নিজের ভাষায় লেসন নিয়ে প্রশ্ন করুন। এটি আপনার নিজের API key দিয়ে চলে। | اسأل عن دروسك بلغتك. يعمل بمفتاح API الخاص بك. | 用自己的语言提问课程内容。需使用您自己的 API 密钥。
+ai.connect | Connect your assistant | অ্যাসিস্ট্যান্ট চালু করুন | صِل المساعد | 连接助手
+ai.what_key | An API key is a long password from an AI company. You pay that company directly for what you use. | API key হলো AI কোম্পানির দেওয়া একটি লম্বা পাসওয়ার্ড। ব্যবহারের খরচ আপনি সরাসরি তাদের দেন। | مفتاح API كلمة مرور طويلة من شركة ذكاء اصطناعي، وتدفع لها مباشرة مقابل استخدامك. | API 密钥是 AI 公司提供的一串长密码，使用费用由您直接付给该公司。
+ai.provider | Choose a provider | প্রোভাইডার বেছে নিন | اختر المزوّد | 选择服务商
+ai.step.0 | Open the provider’s website and sign in. | প্রোভাইডারের ওয়েবসাইট খুলে সাইন ইন করুন। | افتح موقع المزوّد وسجّل الدخول. | 打开服务商网站并登录。
+ai.step.1 | Find the page called “API keys” and create a new key. | “API keys” নামের পেজে গিয়ে নতুন key তৈরি করুন। | ابحث عن صفحة «API keys» وأنشئ مفتاحًا جديدًا. | 找到 “API keys” 页面，新建密钥。
+ai.step.2 | Set a small monthly limit, then paste the key here. | মাসিক ছোট একটি সীমা দিন, তারপর key এখানে পেস্ট করুন। | حدد سقفًا شهريًا صغيرًا ثم الصق المفتاح هنا. | 设置较小的每月限额，然后把密钥粘贴到这里。
+ai.guide | How to get a key | key পাওয়ার উপায় | كيف تحصل على مفتاح | 如何获取密钥
+ai.key | API key | API key | مفتاح API | API 密钥
+ai.key_note | Prototype: do not paste a real key. Nothing is stored or sent. Type any text to connect, “bad” for a wrong key or “credit” for no credit. | প্রোটোটাইপ: আসল key দেবেন না। কিছুই জমা বা পাঠানো হয় না। যেকোনো লেখা দিলে চালু হবে, “bad” লিখলে ভুল key আর “credit” লিখলে ক্রেডিট শেষ দেখাবে। | نموذج أولي: لا تلصق مفتاحًا حقيقيًا. لا يُحفظ شيء ولا يُرسل. اكتب أي نص للاتصال، أو “bad” لمفتاح خاطئ، أو “credit” لنفاد الرصيد. | 原型：请勿粘贴真实密钥，不会保存或发送任何内容。输入任意文字即可连接；输入 “bad” 显示密钥错误，输入 “credit” 显示余额不足。
+ai.button | Connect | চালু করুন | اتصال | 连接
+ai.checking | Checking the key… | key যাচাই হচ্ছে… | جارٍ فحص المفتاح… | 正在检查密钥…
+ai.empty | Paste the key first. | আগে key পেস্ট করুন। | الصق المفتاح أولاً. | 请先粘贴密钥。
+ai.connected | Connected to :name | :name-এর সাথে যুক্ত | متصل بـ :name | 已连接 :name
+ai.invalid | This key does not work | এই key কাজ করছে না | هذا المفتاح لا يعمل | 此密钥无效
+ai.invalid_body | Copy the whole key again and check that you chose the right provider. | পুরো key আবার কপি করুন এবং সঠিক প্রোভাইডার বেছেছেন কি না দেখুন। | انسخ المفتاح كاملاً من جديد وتأكد من اختيار المزوّد الصحيح. | 请重新复制完整密钥，并确认选择了正确的服务商。
+ai.credit | Your AI account has no credit | আপনার AI অ্যাকাউন্টে ক্রেডিট নেই | لا رصيد في حسابك | 您的 AI 账户余额不足
+ai.credit_body | Add credit on the provider’s website, then try again. Your lessons still work without the assistant. | প্রোভাইডারের ওয়েবসাইটে ক্রেডিট যোগ করে আবার চেষ্টা করুন। অ্যাসিস্ট্যান্ট ছাড়াও লেসন চলবে। | أضف رصيدًا في موقع المزوّد ثم حاول من جديد. دروسك تعمل دون المساعد. | 请在服务商网站充值后重试。没有助手也可以继续学习。
+ai.retry | Try again | আবার চেষ্টা করুন | حاول من جديد | 重试
+ai.change | Use another key | অন্য key দিন | استخدم مفتاحًا آخر | 更换密钥
+ai.remove | Remove key | key মুছুন | احذف المفتاح | 移除密钥
+ai.remove_ask | Remove the key? You can add it again later. | key মুছবেন? পরে আবার যোগ করতে পারবেন। | حذف المفتاح؟ يمكنك إضافته لاحقًا. | 要移除密钥吗？以后可以重新添加。
+ai.keep | Keep it | থাকুক | أبقِه | 保留
+ai.start | What do you want to understand? | কোন বিষয়টি বুঝতে চান? | ما الذي تريد فهمه؟ | 您想弄懂什么？
+ai.ask | Your question | আপনার প্রশ্ন | سؤالك | 您的问题
+ai.placeholder | Ask about this lesson | এই লেসন নিয়ে প্রশ্ন করুন | اسأل عن هذا الدرس | 就本课提问
+ai.send | Send question | প্রশ্ন পাঠান | أرسل السؤال | 发送问题
+ai.thinking | Writing an answer… | উত্তর লেখা হচ্ছে… | يكتب الإجابة… | 正在回答…
+ai.sample | Sample answer | নমুনা উত্তর | إجابة تجريبية | 示例回答
+ai.error | The answer did not arrive. Check your internet and try again. | উত্তর আসেনি। ইন্টারনেট দেখে আবার চেষ্টা করুন। | لم تصل الإجابة. تحقق من الإنترنت وحاول من جديد. | 回答未送达，请检查网络后重试。
+ai.check | AI can be wrong. Check fares and visa rules with the official source. | AI ভুল করতে পারে। ভাড়া ও ভিসার নিয়ম সরকারি উৎসে মিলিয়ে নিন। | قد يخطئ الذكاء الاصطناعي. راجع الأسعار وقواعد التأشيرات في المصدر الرسمي. | AI 可能出错，请以官方信息核对票价和签证规定。
+ai.q.0 | Explain this lesson in simple words | লেসনটি সহজ ভাষায় বুঝিয়ে দিন | اشرح هذا الدرس بكلمات بسيطة | 用简单的话解释本课
+ai.a.0 | A GDS is like one big timetable shared by many airlines. You type a short command, the system shows the flights, and you choose one. In this lesson, focus on reading the line from left to right: flight, class, date, cities, time. | GDS হলো অনেক এয়ারলাইনের একটি বড় সময়সূচির মতো। আপনি ছোট একটি কমান্ড লেখেন, সিস্টেম ফ্লাইট দেখায়, আপনি একটি বেছে নেন। এই লেসনে লাইনটি বাঁ থেকে ডানে পড়ার দিকে মন দিন: ফ্লাইট, ক্লাস, তারিখ, শহর, সময়। | نظام GDS يشبه جدول مواعيد كبيرًا تتشاركه شركات طيران كثيرة. تكتب أمرًا قصيرًا فيعرض الرحلات وتختار واحدة. ركّز في هذا الدرس على قراءة السطر من اليسار إلى اليمين: الرحلة، الدرجة، التاريخ، المدن، الوقت. | GDS 就像许多航空公司共用的一张大时刻表。您输入简短指令，系统显示航班，您再选择。本课重点是从左到右读懂每一行：航班、舱位、日期、城市、时间。
+ai.q.1 | Give me a practice question | আমাকে একটি অনুশীলনের প্রশ্ন দিন | أعطني سؤالاً للتدريب | 给我一道练习题
+ai.a.1 | A customer wants to fly from Dhaka to Dubai on 15 January. Which cities and date do you put in the command? Try it, then compare with the example in your lesson. | একজন গ্রাহক ১৫ জানুয়ারি ঢাকা থেকে দুবাই যেতে চান। কমান্ডে কোন শহর ও তারিখ দেবেন? চেষ্টা করুন, তারপর লেসনের উদাহরণের সাথে মিলিয়ে দেখুন। | يريد عميل السفر من دكا إلى دبي في 15 يناير. ما المدن والتاريخ التي تضعها في الأمر؟ جرّب ثم قارن بالمثال في درسك. | 一位客户想在 1 月 15 日从达卡飞往迪拜。指令中应输入哪些城市和日期？先试一试，再与课程示例对照。
+ai.q.2 | What mistakes do beginners make here? | নতুনরা এখানে কী ভুল করেন? | ما أخطاء المبتدئين هنا؟ | 初学者常犯什么错误？
+ai.a.2 | Three common ones: typing the city name in place of the code, mixing up the letter O and the number 0, and not reading the time zone of the arrival time. | তিনটি সাধারণ ভুল: কোডের জায়গায় শহরের নাম লেখা, অক্ষর O আর সংখ্যা 0 গুলিয়ে ফেলা, আর পৌঁছানোর সময় কোন টাইম জোনে তা না দেখা। | ثلاثة أخطاء شائعة: كتابة اسم المدينة بدل الرمز، والخلط بين الحرف O والرقم 0، وعدم الانتباه إلى المنطقة الزمنية لوقت الوصول. | 三个常见错误：输入城市名而不是代码；混淆字母 O 和数字 0；忽略到达时间所在的时区。
+ai.a.other | This is where the real answer appears. It uses your lesson text, answers in your language and shows which lesson it used. | আসল উত্তর এখানে দেখা যাবে। এটি আপনার লেসনের লেখা ব্যবহার করবে, আপনার ভাষায় উত্তর দেবে এবং কোন লেসন থেকে নিয়েছে তা দেখাবে। | هنا تظهر الإجابة الحقيقية. تستخدم نص درسك وتجيب بلغتك وتوضح الدرس الذي اعتمدت عليه. | 真实回答会显示在这里：基于课程内容、使用您的语言，并注明参考的课程。

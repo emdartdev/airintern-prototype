@@ -1,5 +1,5 @@
 @php
-    $days = collect(range(1, 7))->map(fn ($i) => today()->addDays($i))->reject(fn ($d) => $d->isFriday())->take(5)->mapWithKeys(fn ($d) => [$d->toDateString() => $d->locale(app()->getLocale())->isoFormat('ddd D MMM')])->all();
+    $days = collect(range(1, 7))->map(fn ($i) => today()->addDays($i))->reject(fn ($d) => $d->isFriday())->take(5)->mapWithKeys(fn ($d) => [$d->toDateString() => digits($d->locale(app()->getLocale())->isoFormat('ddd D MMM'))])->all();
 @endphp
 <x-layout :title="__('pages.consultation')" :description="__('info.consult.lead')">
     <div class="wrap grid gap-14 pb-section pt-10 lg:grid-cols-2 lg:gap-24 lg:pt-16">
@@ -10,7 +10,7 @@
             <x-form :button="__('home.consult.cta')" :done-title="__('info.consult.done')" :done-body="__('info.consult.done_body')" :again="false">
                 <x-field name="goal" type="choices" :label="__('info.consult.goal')" :options="__('info.consult.goals')" />
                 <x-field name="day" type="choices" :label="__('info.consult.day')" :options="$days" />
-                <x-field name="time" type="choices" :label="__('info.consult.time').', '.__('catalog.events.tz')" :options="['11' => '11:00', '15' => '15:00', '18' => '18:00', '20' => '20:00']" />
+                <x-field name="time" type="choices" :label="__('info.consult.time').', '.__('catalog.events.tz')" :options="array_map('digits', ['11' => '11:00', '15' => '15:00', '18' => '18:00', '20' => '20:00'])" />
                 <x-field name="name" /><x-field name="phone" type="tel" />
             </x-form></section>
     </div>
