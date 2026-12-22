@@ -30,6 +30,5 @@ return [
         'label' => 'Certificate code', 'button' => 'Check certificate', 'hint' => 'The code is printed under the QR code. Example: AIA-7K2M-94QX',
         'empty' => 'Enter the certificate code first.', 'invalid' => 'This code is not complete. It should look like AIA-XXXX-XXXX.', 'loading' => 'Checking…',
     ],
-    'planned' => ['title' => 'This page comes in the next phase', 'body' => 'You followed a working link. The page itself is designed after you approve phase 1.', 'home' => 'Go to the home page', 'course' => 'See the finished course page'],
-    'error404' => ['title' => 'We cannot find that page', 'body' => 'The link may be old or typed wrong. Try the course list or go back to the home page.', 'courses' => 'See all courses'],
+    'error404' => ['home' => 'Go to the home page', 'title' => 'We cannot find that page', 'body' => 'The link may be old or typed wrong. Try the course list or go back to the home page.', 'courses' => 'See all courses'],
 ];

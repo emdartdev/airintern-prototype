@@ -16,7 +16,7 @@
     @if($description)<meta name="description" content="{{ $description }}">@endif
     <meta name="theme-color" content="#0E1B2C">
     <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-    @if($base)
+    @if($base && Route::has("bn.$base"))
         @foreach($locales as $code => $l)<link rel="alternate" hreflang="{{ $l['html'] }}" href="{{ lroute($base, $params, $code) }}">
         @endforeach
     @endif

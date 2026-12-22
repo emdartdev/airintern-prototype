@@ -21,5 +21,6 @@
                 </div>
             </fieldset>
         @endforeach
+        <a href="{{ route('prototype.index') }}" class="go text-sm">Every screen and state</a>
     </form>
 </details>

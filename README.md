@@ -11,4 +11,7 @@ php artisan serve
 ```
 
 Open http://localhost:8000. Bangla is at `/bn`, Arabic at `/ar`, Chinese at `/zh`.
+Start at `/prototype`: it links every screen and state. `/design-system` shows colors, type and components.
 The "Prototype" button at the bottom of each page switches role, campaign and notices.
+
+Before launch: `design/PLACEHOLDERS.md` and `design/HANDOFF.md`.

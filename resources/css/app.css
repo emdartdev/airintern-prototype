@@ -117,6 +117,12 @@
   .sheet { position: fixed; inset-inline: 0; top: var(--sheet-top); bottom: 0; z-index: 45; background: var(--color-white); box-shadow: 0 -8px 24px rgb(8 18 32 / 0.25); }
 }
 
+/* Type samples on /design-system, each in its own script. */
+.sample-head { font-size: var(--text-h2); font-weight: 800; line-height: 1.35; }
+.type-bn .sample-head { font-family: 'Anek Bangla', sans-serif; }
+.type-ar .sample-head { font-family: 'IBM Plex Sans Arabic', sans-serif; font-weight: 700; }
+.type-zh-Hans .sample-head { font-family: 'Noto Sans SC Variable', sans-serif; }
+
 @media print { .no-print { display: none !important; } }
 
 /* Printable certificate: A4 landscape, 297 x 210 mm. Everything scales with the box. */

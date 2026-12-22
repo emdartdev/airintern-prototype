@@ -236,4 +236,25 @@ class SiteTest extends TestCase
         $this->admin()->post('/admin/courses/visa-processing/curriculum', ['modules' => json_encode($modules)])->assertSessionHasNoErrors();
         $this->get('/courses/visa-processing')->assertSee('Only module')->assertSee('Only lesson');
     }
+
+    /** Every link on /prototype opens in English and Arabic. */
+    #[DataProvider('halves')]
+    public function test_prototype_links_open(string $query, int $half): void
+    {
+        $this->get('/design-system')->assertOk();
+        preg_match_all('/href="([^"]+as=[^"]+)"/', $this->get('/prototype'.$query)->assertOk()->getContent(), $found);
+        $links = array_values(array_unique(array_map('html_entity_decode', $found[1])));
+        $this->assertGreaterThan(120, count($links));
+        foreach ($links as $i => $url) {
+            if ($i % 2 === $half) {
+                $this->followingRedirects()->get($url)->assertOk();
+                $this->assertStringEndsNotWith('/login', str_contains($url, 'login') ? '' : request()->path());
+            }
+        }
+    }
+
+    public static function halves(): array
+    {
+        return [['', 0], ['', 1], ['?lang=ar', 0], ['?lang=ar', 1]];
+    }
 }

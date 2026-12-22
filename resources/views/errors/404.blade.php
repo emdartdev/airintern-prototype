@@ -7,7 +7,7 @@
         <p class="lead">{{ __('ui.error404.body') }}</p>
         <div class="flex flex-wrap gap-3">
             <x-button :href="lroute('courses.index')">{{ __('ui.error404.courses') }}</x-button>
-            <x-button variant="outline" :href="lroute('home')">{{ __('ui.planned.home') }}</x-button>
+            <x-button variant="outline" :href="lroute('home')">{{ __('ui.error404.home') }}</x-button>
         </div>
     </div>
 </x-layout>

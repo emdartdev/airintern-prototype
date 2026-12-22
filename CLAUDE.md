@@ -12,8 +12,11 @@ Website UI and clickable prototype for an online travel and aviation academy in 
 ## Where things live
 - Tokens: `resources/css/tokens.css` only. Then run `npm run tokens` to refresh `design/tokens.json`.
 - Sample content: `resources/prototype/*.php`, read only through `App\Prototype\Content` (`$content` in every view). Prices only in `prices.php`.
-- Words: `lang/{en,bn,ar,zh}`. All four must have the same keys (a test checks this).
+- Words: edit `lang/source/*.txt`, then `composer lang`. Older files (`ui`, `home`, `course`, `courses`, `pages`) are edited in `lang/{en,bn,ar,zh}`. All four must have the same keys (a test checks this).
 - Links: `lroute('name')`, never `route()`. Numbers `num()`, counts `tcount()`, dates `ldate()`.
+- Text in content files: `t4(en, bn, ar, zh)`. Price inside a sentence: `taka()`.
+- Student progress: `App\Prototype\Learner`. Admin changes (session): `AdminStore`; admin lists and forms: `AdminSections`.
+- Every screen: `/prototype` (add new screens to `resources/prototype/screens.php`). Components: `/design-system`. Go-live notes: `design/HANDOFF.md`, `design/PLACEHOLDERS.md`.
 - Navigation: `App\Prototype\Navigation`. Contact links and simulator addresses: `config/academy.php`.
 - Role, campaign and notice state: `App\Prototype\State` (`$state` in views).
 - Icons: Lucide SVGs in `resources/svg/icons`, used with `<x-icon>`. Logo: `<x-logo>` (`reversed` on ink).

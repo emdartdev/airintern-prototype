@@ -30,7 +30,7 @@
 
     {{-- Chat --}}
     <div x-show="view === 'chat'" x-cloak class="flex min-h-0 grow flex-col">
-        <div class="flex min-h-12 items-center gap-2 border-b border-line px-5 text-sm"><x-icon name="circle-check" class="size-4 text-success" /><span class="grow" x-text="@js(__('student.ai.connected', ['name' => '%'])).replace('%', providers[provider])"></span><button type="button" class="min-h-11 text-error underline underline-offset-4" @click="asking = true" x-show="!asking">{{ __('student.ai.remove') }}</button></div>
+        <div class="flex min-h-12 items-center gap-2 border-b border-line px-4 text-sm"><x-icon name="circle-check" class="size-4 text-success" /><span class="grow" x-text="@js(__('student.ai.connected', ['name' => '%'])).replace('%', providers[provider])"></span><button type="button" class="min-h-11 shrink-0 text-error underline underline-offset-4" @click="asking = true" x-show="!asking">{{ __('student.ai.remove') }}</button></div>
         <div x-show="asking" class="border-b border-line bg-error-tint px-5 py-3" role="alert"><p>{{ __('student.ai.remove_ask') }}</p><div class="mt-1 flex gap-6"><button type="button" class="min-h-11 font-bold text-error underline underline-offset-4" @click="reset">{{ __('student.ai.remove') }}</button><button type="button" class="min-h-11 font-bold underline underline-offset-4" @click="asking = false">{{ __('student.ai.keep') }}</button></div></div>
         <div x-ref="log" class="grow overflow-y-auto p-5" aria-live="polite">
             <div x-show="!messages.length"><p class="text-lg font-bold">{{ __('student.ai.start') }}</p></div>

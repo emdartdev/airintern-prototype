@@ -17,6 +17,10 @@ class ShopController extends Controller
             return redirect(lroute('cart'))->with('added', $added['title'] ?? null);
         }
 
+        if ($request->query('state') === 'empty') { // lets /prototype open the empty cart
+            $this->cart->clear();
+        }
+
         return view('pages.cart', ['cart' => $this->cart]);
     }
 
@@ -34,8 +38,12 @@ class ShopController extends Controller
         return redirect(lroute('cart'))->withInput()->with('coupon_error', $problem);
     }
 
-    public function checkout()
+    public function checkout(Request $request)
     {
+        if ($key = $request->query('add')) { // buy now: straight to payment
+            $this->cart->add($key);
+        }
+
         return $this->cart->count() ? view('pages.checkout', ['cart' => $this->cart]) : redirect(lroute('cart'));
     }
 

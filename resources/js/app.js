@@ -215,9 +215,10 @@ Alpine.data('contactButtons', () => ({
                 return r.width && r.left < box.right && r.right > box.left && r.top < box.bottom && r.bottom > box.top;
             });
         };
-        addEventListener('scroll', () => { clearTimeout(timer); timer = setTimeout(check, 80); }, { passive: true });
-        addEventListener('resize', check);
-        check();
+        const soon = () => { clearTimeout(timer); timer = setTimeout(check, 80); };
+        ['scroll', 'resize', 'load', 'click'].forEach((name) => addEventListener(name, soon, { passive: true }));
+        new ResizeObserver(soon).observe(document.body); // content that opens or loads later
+        soon();
     },
 }));
 

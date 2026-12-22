@@ -110,5 +110,9 @@ foreach (array_keys(config('academy.locales')) as $locale) {
         : Route::middleware(SetLocale::class.":$locale")->prefix($locale)->name("$locale.")->group($pages);
 }
 
-// Prototype control bar. Delete together with resources/views/components/prototype.
+// PROTOTYPE ONLY. Delete with PrototypeController, views/prototype and views/components/prototype.
+Route::middleware(SetLocale::class.':en')->group(function () {
+    Route::get('/prototype', [PrototypeController::class, 'index'])->name('prototype.index');
+    Route::get('/design-system', [PrototypeController::class, 'design'])->name('prototype.design');
+});
 Route::post('/prototype/state', [PrototypeController::class, 'update'])->name('prototype.state');
