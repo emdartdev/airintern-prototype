@@ -170,7 +170,7 @@ aff.material_body | Use these as they are. Please do not add salary or job promi
 aff.item.0 | Square image for Facebook | Facebook-এর জন্য চারকোনা ছবি | صورة مربعة لـ Facebook | Facebook 方形图片
 aff.item.1 | Story image | স্টোরির ছবি | صورة للقصص | 快拍图片
 aff.item.2 | Short text to copy | কপি করার মতো ছোট লেখা | نص قصير للنسخ | 可复制的短文案
-aff.text | I completed a course at Air Intern Academy. If you want to learn ticketing or visa work, have a look. I earn a commission if you enroll with my link. | আমি Air Intern Academy থেকে একটি কোর্স শেষ করেছি। টিকেটিং বা ভিসার কাজ শিখতে চাইলে দেখতে পারেন। আমার লিংক থেকে ভর্তি হলে আমি কমিশন পাই। | أكملت دورة في Air Intern Academy. إن أردت تعلم التذاكر أو التأشيرات فألقِ نظرة. أحصل على عمولة إن سجلت عبر رابطي. | 我在 Air Intern Academy 完成了一门课程。想学票务或签证，可以看看。通过我的链接报名，我会获得佣金。
+aff.text | I completed a course at Tiketo Academy. If you want to learn ticketing or visa work, have a look. I earn a commission if you enroll with my link. | আমি Tiketo Academy থেকে একটি কোর্স শেষ করেছি। টিকেটিং বা ভিসার কাজ শিখতে চাইলে দেখতে পারেন। আমার লিংক থেকে ভর্তি হলে আমি কমিশন পাই। | أكملت دورة في Tiketo Academy. إن أردت تعلم التذاكر أو التأشيرات فألقِ نظرة. أحصل على عمولة إن سجلت عبر رابطي. | 我在 Tiketo Academy 完成了一门课程。想学票务或签证，可以看看。通过我的链接报名，我会获得佣金。
 ai.title | AI Learning Assistant | AI লার্নিং অ্যাসিস্ট্যান্ট | مساعد التعلم الذكي | AI 学习助手
 ai.lead | Ask about your lessons in your own language. It works with your own API key. | নিজের ভাষায় লেসন নিয়ে প্রশ্ন করুন। এটি আপনার নিজের API key দিয়ে চলে। | اسأل عن دروسك بلغتك. يعمل بمفتاح API الخاص بك. | 用自己的语言提问课程内容。需使用您自己的 API 密钥。
 ai.connect | Connect your assistant | অ্যাসিস্ট্যান্ট চালু করুন | صِل المساعد | 连接助手
@@ -210,3 +210,74 @@ ai.a.1 | A customer wants to fly from Dhaka to Dubai on 15 January. Which cities
 ai.q.2 | What mistakes do beginners make here? | নতুনরা এখানে কী ভুল করেন? | ما أخطاء المبتدئين هنا؟ | 初学者常犯什么错误？
 ai.a.2 | Three common ones: typing the city name in place of the code, mixing up the letter O and the number 0, and not reading the time zone of the arrival time. | তিনটি সাধারণ ভুল: কোডের জায়গায় শহরের নাম লেখা, অক্ষর O আর সংখ্যা 0 গুলিয়ে ফেলা, আর পৌঁছানোর সময় কোন টাইম জোনে তা না দেখা। | ثلاثة أخطاء شائعة: كتابة اسم المدينة بدل الرمز، والخلط بين الحرف O والرقم 0، وعدم الانتباه إلى المنطقة الزمنية لوقت الوصول. | 三个常见错误：输入城市名而不是代码；混淆字母 O 和数字 0；忽略到达时间所在的时区。
 ai.a.other | This is where the real answer appears. It uses your lesson text, answers in your language and shows which lesson it used. | আসল উত্তর এখানে দেখা যাবে। এটি আপনার লেসনের লেখা ব্যবহার করবে, আপনার ভাষায় উত্তর দেবে এবং কোন লেসন থেকে নিয়েছে তা দেখাবে। | هنا تظهر الإجابة الحقيقية. تستخدم نص درسك وتجيب بلغتك وتوضح الدرس الذي اعتمدت عليه. | 真实回答会显示在这里：基于课程内容、使用您的语言，并注明参考的课程。
+nav.notices | Notices | নোটিশ | الإشعارات | 通知
+nav.live | Live classes and recordings | লাইভ ক্লাস ও রেকর্ডিং | الحصص المباشرة والتسجيلات | 直播课与回放
+nav.licences | Licences and devices | লাইসেন্স ও ডিভাইস | التراخيص والأجهزة | 许可与设备
+note.new | New | নতুন | جديد | 新
+note.new_count | {1} :n new notice|[2,*] :n new notices | {1} :nটি নতুন নোটিশ|[2,*] :nটি নতুন নোটিশ | {1} إشعار جديد واحد|{2} إشعاران جديدان|[3,10] :n إشعارات جديدة|[11,*] :n إشعارًا جديدًا | [1,*] :n 条新通知
+note.all | All notices | সব নোটিশ | كل الإشعارات | 全部通知
+note.none | No notices yet | এখনও কোনো নোটিশ নেই | لا إشعارات بعد | 暂无通知
+note.none_body | News about your courses will appear here. | আপনার কোর্সের খবর এখানে আসবে। | ستظهر أخبار دوراتك هنا. | 课程消息会显示在这里。
+note.everyone | All students | সব শিক্ষার্থী | كل الطلاب | 全体学员
+note.open_course | Open the course | কোর্স খুলুন | افتح الدورة | 打开课程
+note.open_link | Open the link | লিংক খুলুন | افتح الرابط | 打开链接
+note.kind.module | New module | নতুন মডিউল | وحدة جديدة | 新模块
+note.kind.lesson | Lesson | লেসন | درس | 课时
+note.kind.live | Live class | লাইভ ক্লাস | حصة مباشرة | 直播课
+note.kind.info | Announcement | বিজ্ঞপ্তি | إعلان | 公告
+live.upcoming | Upcoming | সামনে যা আছে | القادمة | 即将开始
+live.recordings | Recordings | রেকর্ডিং | التسجيلات | 回放
+live.none | No live classes planned | কোনো লাইভ ক্লাস ঠিক হয়নি | لا حصص مباشرة مجدولة | 暂无直播课
+live.none_rec | Recordings appear here after each live class. | প্রতিটি লাইভ ক্লাসের পর রেকর্ডিং এখানে আসবে। | تظهر التسجيلات هنا بعد كل حصة مباشرة. | 每次直播课后，回放会显示在这里。
+live.join | Join class | ক্লাসে যোগ দিন | انضم إلى الحصة | 进入课堂
+live.watch | Watch recording | রেকর্ডিং দেখুন | شاهد التسجيل | 观看回放
+live.no_link | The join link will appear here before the class. | ক্লাসের আগে যোগ দেওয়ার লিংক এখানে আসবে। | سيظهر رابط الدخول هنا قبل الحصة. | 课前会在此显示加入链接。
+live.venue | In person at our office | আমাদের অফিসে সরাসরি | حضوري في مكتبنا | 在我们办公室线下举行
+live.type.course | Course class | কোর্সের ক্লাস | حصة دورة | 课程直播
+live.type.class | Master class | মাস্টার ক্লাস | دورة مكثفة | 大师课
+live.type.event | Webinar or seminar | ওয়েবিনার বা সেমিনার | ندوة | 讲座
+live.before | Before you join | যোগ দেওয়ার আগে | قبل الانضمام | 加入之前
+live.rule.0 | Use this name in the meeting, so the instructor can let you in: | মিটিংয়ে এই নামটি দিন, তাহলে প্রশিক্ষক আপনাকে ঢুকতে দেবেন: | استخدم هذا الاسم في الاجتماع ليسمح لك المدرب بالدخول: | 请在会议中使用此姓名，讲师才能让您进入：
+live.rule.1 | This link is only for you. Do not share it. | এই লিংক শুধু আপনার জন্য। কাউকে দেবেন না। | هذا الرابط لك وحدك. لا تشاركه. | 此链接仅供您本人使用，请勿分享。
+live.rule.2 | Recording the class is not allowed. The recording will be in your account. | ক্লাস রেকর্ড করা নিষেধ। রেকর্ডিং আপনার অ্যাকাউন্টেই পাবেন। | تسجيل الحصة غير مسموح. ستجد التسجيل في حسابك. | 禁止录制课堂，回放会放在您的账户中。
+live.open | Open :name | :name খুলুন | افتح :name | 打开 :name
+live.app_note | Opens in a new tab. | নতুন ট্যাবে খুলবে। | يفتح في علامة تبويب جديدة. | 将在新标签页打开。
+lic.lead | Each product is licensed to you only. Your name, email and mobile number are inside it. | প্রতিটি পণ্যের লাইসেন্স শুধু আপনার নামে। এর ভেতরে আপনার নাম, ইমেইল ও মোবাইল নম্বর থাকে। | كل منتج مرخص لك وحدك، وفيه اسمك وبريدك ورقم هاتفك. | 每件产品仅授权给您本人，其中包含您的姓名、邮箱和手机号。
+lic.owner | Licensed to | লাইসেন্স যাঁর নামে | مرخص لـ | 授权给
+lic.products | Your licences | আপনার লাইসেন্স | تراخيصك | 您的许可
+lic.id | Licence | লাইসেন্স | الترخيص | 许可编号
+lic.devices | Your devices | আপনার ডিভাইস | أجهزتك | 您的设备
+lic.devices_body | You can stay signed in on up to :n devices at once. | একসাথে সর্বোচ্চ :nটি ডিভাইসে লগ ইন থাকতে পারবেন। | يمكنك البقاء مسجلاً على :n أجهزة كحد أقصى في الوقت نفسه. | 最多可同时在 :n 台设备上登录。
+lic.this | This device | এই ডিভাইস | هذا الجهاز | 本设备
+lic.remove | Sign out this device | এই ডিভাইস থেকে লগ আউট | سجّل خروج هذا الجهاز | 退出此设备
+lic.removed | Signed out | লগ আউট হয়েছে | تم تسجيل الخروج | 已退出
+lic.rules | What is not allowed | যা করা যাবে না | ما لا يُسمح به | 禁止事项
+lic.rule.0 | Downloading, recording or taking screenshots of videos and ebooks | ভিডিও বা ইবুক ডাউনলোড, রেকর্ড বা স্ক্রিনশট নেওয়া | تنزيل الفيديوهات والكتب أو تسجيلها أو التقاط صور لها | 下载、录制或截取视频和电子书
+lic.rule.1 | Sharing your account, join links or files | অ্যাকাউন্ট, ক্লাসের লিংক বা ফাইল অন্যকে দেওয়া | مشاركة حسابك أو روابط الدخول أو الملفات | 分享账户、课堂链接或文件
+lic.rule.2 | Removing the name and number marks | নাম ও নম্বরের চিহ্ন মুছে ফেলা | إزالة علامات الاسم والرقم | 去除姓名和号码标记
+read.licence | This copy is licensed to | এই কপির লাইসেন্স যাঁর নামে | هذه النسخة مرخصة لـ | 本副本授权给
+read.licence_body | For your own reading only. Do not copy, share or sell it. | শুধু নিজের পড়ার জন্য। কপি, শেয়ার বা বিক্রি করবেন না। | للقراءة الشخصية فقط. لا تنسخها ولا تشاركها ولا تبعها. | 仅供本人阅读，请勿复制、分享或出售。
+read.contents | In this book | এই বইয়ে যা আছে | في هذا الكتاب | 本书内容
+read.page | Page :page of :total | :total পৃষ্ঠার মধ্যে :page | صفحة :page من :total | 第 :page 页，共 :total 页
+read.prev | Previous page | আগের পৃষ্ঠা | الصفحة السابقة | 上一页
+read.next | Next page | পরের পৃষ্ঠা | الصفحة التالية | 下一页
+read.sample | [Sample] The prototype holds a few pages only. | [নমুনা] প্রোটোটাইপে শুধু কয়েকটি পৃষ্ঠা আছে। | [نموذج] يحتوي النموذج الأولي على صفحات قليلة فقط. | [示例] 原型仅包含几页。
+read.stamp | Your name, email and mobile number are written inside this file. | এই ফাইলের ভেতরে আপনার নাম, ইমেইল ও মোবাইল নম্বর লেখা থাকে। | اسمك وبريدك ورقم هاتفك مكتوبة داخل هذا الملف. | 此文件内写有您的姓名、邮箱和手机号。
+guard.title | Stop. Copying is not allowed. | থামুন। কপি করা নিষেধ। | توقف. النسخ غير مسموح. | 请停止。禁止复制。
+guard.act.screenshot | We noticed a screenshot attempt. | স্ক্রিনশট নেওয়ার চেষ্টা ধরা পড়েছে। | لاحظنا محاولة لالتقاط صورة للشاشة. | 检测到截屏操作。
+guard.act.record | We noticed a screen recording attempt. | স্ক্রিন রেকর্ড করার চেষ্টা ধরা পড়েছে। | لاحظنا محاولة لتسجيل الشاشة. | 检测到录屏操作。
+guard.act.print | We noticed a print attempt. | প্রিন্ট করার চেষ্টা ধরা পড়েছে। | لاحظنا محاولة طباعة. | 检测到打印操作。
+guard.act.save | We noticed a download attempt. | ডাউনলোড করার চেষ্টা ধরা পড়েছে। | لاحظنا محاولة تنزيل. | 检测到下载操作。
+guard.act.copy | We noticed a copy attempt. | কপি করার চেষ্টা ধরা পড়েছে। | لاحظنا محاولة نسخ. | 检测到复制操作。
+guard.act.inspect | We noticed an attempt to open the page tools. | পেজের ভেতরের টুল খোলার চেষ্টা ধরা পড়েছে। | لاحظنا محاولة لفتح أدوات الصفحة. | 检测到打开页面工具的操作。
+guard.trace | This content carries your details in many places, also where you cannot see them easily. If a copy is shared, those details show who shared it. | এই কনটেন্টের অনেক জায়গায় আপনার তথ্য আছে, কিছু আছে যা সহজে চোখে পড়ে না। কপি ছড়ালে সেই তথ্য থেকেই বোঝা যাবে কে ছড়িয়েছেন। | يحمل هذا المحتوى بياناتك في مواضع كثيرة، بعضها لا يُرى بسهولة. إذا انتشرت نسخة، فستُظهر هذه البيانات من نشرها. | 此内容多处带有您的信息，有些不易察觉。若副本外传，这些信息会显示是谁分享的。
+guard.law | Course and ebook piracy is a crime. We take it seriously and will take legal action under copyright and cyber law. | কোর্স ও ইবুক পাইরেসি অপরাধ। এ ব্যাপারে আমরা খুব সচেতন এবং কপিরাইট ও সাইবার আইনে ব্যবস্থা নেব। আইনি জটিলতায় পড়বেন না, পাইরেসি করবেন না। | قرصنة الدورات والكتب جريمة. نتعامل معها بجدية وسنتخذ إجراءات قانونية بموجب قانون حقوق النشر والجرائم الإلكترونية. | 盗版课程和电子书是违法行为。我们会依据版权法和网络法追究法律责任。
+guard.logged | This attempt is saved with your account. | এই চেষ্টাটি আপনার অ্যাকাউন্টে নথিভুক্ত হয়েছে। | تم حفظ هذه المحاولة في حسابك. | 此次操作已记录在您的账户中。
+guard.ok | I understand, continue | বুঝেছি, চালিয়ে যান | فهمت، متابعة | 我明白了，继续
+guard.hidden | Hidden while you are away. Click here to continue. | আপনি অন্য জায়গায় থাকায় লুকানো আছে। চালিয়ে যেতে এখানে ক্লিক করুন। | مخفي أثناء غيابك. انقر هنا للمتابعة. | 您离开时内容已隐藏，点击此处继续。
+player.protected | Protected video. Your details move across it. | সুরক্ষিত ভিডিও। আপনার তথ্য এর ওপর ঘুরতে থাকে। | فيديو محمي. تتحرك بياناتك فوقه. | 受保护的视频，您的信息会在画面上移动。
+player.live | This lesson is a live class | এই লেসনটি লাইভ ক্লাস | هذا الدرس حصة مباشرة | 本课为直播课
+player.outside | This recording opens on another site. | এই রেকর্ডিং অন্য সাইটে খুলবে। | يفتح هذا التسجيل في موقع آخر. | 此回放将在其他网站打开。
+live.type.ebook | Ebook | ইবুক | كتاب إلكتروني | 电子书
+live.type.resource | Resource | রিসোর্স | مورد | 资料
+live.any_time | See your notices for the time | সময় জানতে নোটিশ দেখুন | راجع الإشعارات لمعرفة الموعد | 时间请看通知

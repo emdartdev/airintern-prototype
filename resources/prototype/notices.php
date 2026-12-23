@@ -1,7 +1,9 @@
 <?php
 
 /*
-| style: info | offer | urgent      type: bar | popup
+| style: info | offer | urgent      type: bar | popup      format: text | image
+| An image notice still needs its text: screen readers read it, and it shows if the image fails.
+| image_bn is for Bangla visitors; the others see image.
 | Text is stored per language here because the admin will edit it.
 */
 
@@ -33,5 +35,17 @@ return [
             'zh' => '这是一条示例通知。周日至周四的所有直播课均于孟加拉国时间晚上 8 点开始，上课链接不变。',
         ],
         'link' => ['en' => 'Ask a question', 'bn' => 'প্রশ্ন করুন', 'ar' => 'اطرح سؤالاً', 'zh' => '我要提问'],
+    ],
+    [
+        'id' => 3, 'type' => 'popup', 'format' => 'image', 'style' => 'offer', 'enabled' => true, 'closable' => true, 'image' => 'demo/offer-en.webp', 'image_bn' => 'demo/offer-bn.webp',
+        'starts_at' => '2026-12-01 00:00', 'ends_at' => '2027-01-31 23:59:59', 'route' => 'all-access',
+        'title' => ['en' => 'Year-end offer', 'bn' => 'বছর শেষের অফার', 'ar' => 'عرض نهاية العام', 'zh' => '年终优惠'],
+        'text' => [
+            'en' => 'Every course with one payment. Offer ends on 31 January.',
+            'bn' => 'এক পেমেন্টে সব কোর্স। অফার ৩১ জানুয়ারি পর্যন্ত।',
+            'ar' => 'كل الدورات بدفعة واحدة. ينتهي العرض في 31 يناير.',
+            'zh' => '一次付款，学习全部课程。优惠至 1 月 31 日。',
+        ],
+        'link' => ['en' => 'See the offer', 'bn' => 'অফারটি দেখুন', 'ar' => 'شاهد العرض', 'zh' => '查看优惠'],
     ],
 ];

@@ -20,6 +20,7 @@ return array (
     'show' => '显示课程',
     'none' => '没有符合条件的课程',
     'none_body' => '请去掉一个筛选条件或换个词搜索，也可以直接咨询我们。',
+    'sort_more' => '更多筛选',
   ),
   'filter' => 
   array (
@@ -201,4 +202,14 @@ return array (
     1 => '[示例评价] 有一份作业需要重做，之后我才真正弄懂。',
   ),
   'start_any' => '随时开始',
+  'demo' => 
+  array (
+    'watch' => '观看介绍视频',
+    'label' => '介绍视频',
+    'sample' => '[示例] 介绍视频在此播放。请在管理后台添加 YouTube、Vimeo 或 MP4 链接。',
+  ),
+  'licence' => 
+  array (
+    'note' => '仅授权一人使用，内容中会显示您的姓名、邮箱和手机号。',
+  ),
 );

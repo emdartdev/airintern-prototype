@@ -49,8 +49,28 @@ class Content
         $prices = $this->file('prices')[$file] ?? [];
 
         return $this->published(collect($this->file($file))->map(fn (array $item, string $slug) => [
-            'price' => $prices[$slug] ?? null, ...self::localize($item), 'slug' => $slug,
+            'price' => $prices[$slug] ?? null, ...self::localize($item), 'slug' => $slug, ...$this->media($file, $slug, $item),
         ]));
+    }
+
+    /** Thumbnail and demo video. Both have a sample until the admin adds the real one. */
+    private function media(string $section, string $slug, array $item): array
+    {
+        [$art, $tone, $sample] = $this->file('art')[$section][$slug] ?? ['ticket', 'sign', false];
+
+        return [
+            'thumb' => ['image' => $item['image'] ?? null, 'art' => $art, 'tone' => $tone, 'code' => $item['code'] ?? null],
+            'demo' => ($item['demo_url'] ?? null) || $sample ? ['embed' => embed($item['demo_url'] ?? null), 'poster' => $item['demo_image'] ?? null] : null,
+        ];
+    }
+
+    /** Notices for signed-in students: for everyone, or for a course they have. Newest first. */
+    public function studentNotices(array $courses): Collection
+    {
+        return collect($this->file('student-notices'))
+            ->filter(fn ($n) => $n['enabled'] && $n['in'] <= 0 && (! $n['course'] || in_array($n['course'], $courses, true)))
+            ->map(fn ($n, $id) => [...self::localize($n), 'id' => (string) $id, 'date' => today()->addDays($n['in']), 'course' => $n['course'] ? $this->course($n['course']) : null])
+            ->sortByDesc('date');
     }
 
     /** @return Collection<string, array> */
@@ -66,6 +86,7 @@ class Content
             'lessons' => $this->lessonCount($slug) ?? $course['lessons'],
             'title' => isset($course['title']) ? self::localize($course['title']) : __("courses.$slug.title"),
             'summary' => isset($course['summary']) ? self::localize($course['summary']) : __("courses.$slug.summary"),
+            ...$this->media('courses', $slug, $course),
             'url' => lroute($course['category'] === 'track' ? 'tracks.show' : 'courses.show', $slug),
         ]);
     }
@@ -91,7 +112,7 @@ class Content
         $detail = $this->detail($slug);
         if ($detail && $saved = session("admin.modules.$slug")) {
             $detail['modules'] = array_map(fn ($m) => [
-                'title' => $m['title'], 'assignment' => $m['assignment'], 'lessons' => array_map(fn ($l) => [$l['title'], $l['free']], $m['lessons']),
+                'title' => $m['title'], 'assignment' => $m['assignment'], 'lessons' => array_map(fn ($l) => [$l['title'], $l['free'], $l['video'] ?? null, $l['meet'] ?? null, $l['at'] ?? null], $m['lessons']),
             ], self::localize($saved));
         }
 
@@ -237,6 +258,7 @@ class Content
             'ebook' => $this->ebooks()->get($slug),
             'resource' => $this->resources()->get($slug),
             'mc' => $this->masterClasses()->get($slug),
+            'event' => $this->events()->get($slug),
             'bundle' => isset($this->prices('ebook-bundle')[$slug]) ? ['title' => __('catalog.ebooks.bundle').': '.__("catalog.ebooks.plan.$slug"), 'price' => $this->prices('ebook-bundle')[$slug]] : null,
             'access' => isset($this->prices('all-access')[$slug]) ? ['title' => 'All-Access: '.__("home.campaign.plans.$slug"), 'price' => $this->prices('all-access')[$slug]] : null,
             'sim' => isset($this->prices('simulators')[$slug][$plan]) ? ['title' => __('catalog.sims.item', ['name' => ucfirst($slug), 'plan' => __("catalog.sims.plan.$plan")]), 'price' => $this->prices('simulators')[$slug][$plan], 'code' => $this->file('simulators')[$slug]['code']] : null,
@@ -288,6 +310,12 @@ class Content
         ];
     }
 
+    /** Ids of notices this visitor closed. */
+    public static function closedNotices(): array
+    {
+        return explode('.', (string) request()->cookie('tka_closed_notices'));
+    }
+
     /** First notice of a type ("bar" or "popup") that should show right now. */
     public function notice(string $type): ?array
     {
@@ -295,9 +323,11 @@ class Content
             return null;
         }
 
-        $closed = explode('.', (string) request()->cookie('aia_closed_notices'));
+        $closed = self::closedNotices();
+        $format = app(State::class)->get('notices') === 'popup' ? 'text' : 'image';
 
         $notice = collect($this->file('notices'))->first(fn (array $n) => $n['type'] === $type
+            && ($type === 'bar' || ($n['format'] ?? 'text') === $format) // PROTOTYPE ONLY: the bar picks which popup to show
             && $n['enabled']
             && now()->between(CarbonImmutable::parse($n['starts_at'], 'Asia/Dhaka'), CarbonImmutable::parse($n['ends_at'], 'Asia/Dhaka'))
             && ! ($n['closable'] && in_array((string) $n['id'], $closed, true)));

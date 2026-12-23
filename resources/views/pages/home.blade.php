@@ -130,7 +130,7 @@
             </ol>
             <div class="mt-14 grid items-center gap-8 lg:grid-cols-[1.5fr_1fr] lg:gap-16">
                 <figure>
-                    <x-certificate :name="__('home.certificate.student')" :course="$sabre" code="AIA-7K2M-94QX" :completed="ldate('2026-11-30')" :issued="ldate('2026-12-03')" />
+                    <x-certificate :name="__('home.certificate.student')" :course="$sabre" code="TKA-7K2M-94QX" :completed="ldate('2026-11-30')" :issued="ldate('2026-12-03')" />
                     <figcaption class="mt-3 text-sm text-slate">{{ __('home.certificate.sample') }}</figcaption>
                 </figure>
                 <div>

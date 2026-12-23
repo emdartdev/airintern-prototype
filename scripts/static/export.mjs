@@ -29,7 +29,10 @@ function read(url, role) {
     const query = new URLSearchParams(u.search);
     role = roles.includes(query.get('as')) ? query.get('as') : role;
     query.delete('as');
-    if (query.get('notices') === 'bar') query.delete('notices');
+    if (query.get('notices') === 'image') query.delete('notices');
+    const country = { BD: '/bn', SA: '/ar' }[query.get('country')] ?? '';
+    if (country) path = country + (path === '/' ? '' : path);
+    query.delete('country'); // the server would redirect to this language
     if (query.get('campaign') === 'on') query.delete('campaign');
     [...query].forEach(([k, v]) => v === '' && query.delete(k));
     // Buying looks the same for everyone who is signed in.
@@ -103,7 +106,7 @@ for (const lang of langs) {
         add(read(`${site}${lang}/`, role));
         if (role !== 'guest') add(read(`${site}${lang}/${role === 'admin' ? 'admin' : 'student'}`, role));
     }
-    ['/verify/AIA-0000-0000', '/cart', '/cart?state=empty', '/student/orders?as=student', '/maintenance'].forEach((p) => add(read(`${site}${lang}${p}`, 'guest')));
+    ['/verify/TKA-0000-0000', '/cart', '/cart?state=empty', '/student/orders?as=student', '/maintenance'].forEach((p) => add(read(`${site}${lang}${p}`, 'guest')));
     add(read(`${site}/prototype${lang ? `?lang=${lang.slice(1)}` : ''}`, 'guest'));
 }
 
@@ -120,7 +123,7 @@ await Promise.all(ports.flatMap((port) => [port, port]).map(async (port) => {
     }
 }));
 
-for (const name of ['build', 'brand', 'favicon.svg']) cpSync(join('public', name), join(out, name), { recursive: true });
+for (const name of ['build', 'brand', 'demo', 'favicon.svg']) cpSync(join('public', name), join(out, name), { recursive: true });
 for (const name of readdirSync(join(out, 'build/assets')).filter((f) => f.endsWith('.css'))) { // fonts sit under the site folder
     const file = join(out, 'build/assets', name);
     writeFileSync(file, readFileSync(file, 'utf8').replace(/url\((["']?)\/build\//g, `url($1${base}/build/`));
@@ -130,7 +133,7 @@ writeFileSync(join(out, '.nojekyll'), '');
 writeFileSync(join(out, 'robots.txt'), 'User-agent: *\nDisallow: /\n');
 // GitHub Pages shows this for unknown addresses. A certificate code that does not exist gets the "not found" result.
 const res = await get(ports[0], '/this-page-does-not-exist', new Map());
-writeFileSync(join(out, '404.html'), (await res.text()).replace(/<head>/, `<head><script>(function(){var b=${JSON.stringify(base)},p=location.pathname,m=p.match(/(.*\\/verify)\\/(AIA-\\w{4}-\\w{4})\\/?$/);if(m&&m[2]!=='AIA-0000-0000')location.replace(m[1]+'/AIA-0000-0000/?code='+m[2]);else if(p.includes('/q/'))location.replace(p.split('/q/')[0]+'/')})()</script>`));
+writeFileSync(join(out, '404.html'), (await res.text()).replace(/<head>/, `<head><script>(function(){var b=${JSON.stringify(base)},p=location.pathname,m=p.match(/(.*\\/verify)\\/(TKA-\\w{4}-\\w{4})\\/?$/);if(m&&m[2]!=='TKA-0000-0000')location.replace(m[1]+'/TKA-0000-0000/?code='+m[2]);else if(p.includes('/q/'))location.replace(p.split('/q/')[0]+'/')})()</script>`));
 
 console.log(done, 'pages,', problems.length, 'problems');
 problems.slice(0, 30).forEach((p) => console.log(' ', p));

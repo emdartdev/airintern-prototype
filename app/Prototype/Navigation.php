@@ -51,8 +51,8 @@ class Navigation
     public static function student(): array
     {
         $icons = [
-            'dashboard' => 'layout-dashboard', 'learning' => 'monitor-play', 'assignments' => 'clipboard-check', 'certificates' => 'award',
-            'assistant' => 'sparkles', 'library' => 'book-open', 'simulators' => 'terminal', 'orders' => 'file-text',
+            'dashboard' => 'layout-dashboard', 'notices' => 'bell', 'learning' => 'monitor-play', 'live' => 'video', 'assignments' => 'clipboard-check', 'certificates' => 'award',
+            'assistant' => 'sparkles', 'library' => 'book-open', 'licences' => 'key-round', 'simulators' => 'terminal', 'orders' => 'file-text',
             'subscriptions' => 'calendar', 'affiliate' => 'share-2', 'profile' => 'user',
         ];
 

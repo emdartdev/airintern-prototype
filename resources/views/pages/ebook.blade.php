@@ -7,6 +7,8 @@
             <p class="mt-5 flex flex-wrap gap-x-6 text-slate"><span>{{ tcount('catalog.ebooks.pages', $ebook['pages']) }}</span><span>{{ __('catalog.ebooks.format') }}</span></p>
             <div class="mt-6 flex flex-wrap items-center gap-4"><x-price :amount="$ebook['price']" class="text-4xl" /><x-button :href="lroute('cart', ['add' => 'ebook:'.$ebook['slug']])">{{ __('catalog.add') }}</x-button><x-button variant="outline" href="#sample">{{ __('catalog.ebooks.preview') }}</x-button></div>
             <p class="mt-4"><a href="{{ lroute('ebooks.index') }}#bundle" class="inline-flex min-h-11 items-center font-bold text-runway underline underline-offset-4">{{ __('catalog.ebooks.bundle') }}: {{ __('catalog.from') }}&nbsp;<x-price :amount="min($bundle)" /></a></p>
+            <p class="mt-2 flex items-start gap-2 text-sm text-slate"><x-icon name="shield-check" class="size-5 shrink-0" />{{ __('catalog.licence.note') }}</p>
+            <x-demo :item="$ebook" class="mt-8 max-w-xl overflow-hidden rounded-lg" />
             <h2 class="mt-10 text-h3!">{{ __('catalog.ebooks.inside') }}</h2>
             <ul class="mt-4 grid gap-3 text-lg">@foreach($ebook['inside'] as $line)<li class="flex gap-3"><x-icon name="check" class="mt-1 text-success" />{{ $line }}</li>@endforeach</ul>
         </div>

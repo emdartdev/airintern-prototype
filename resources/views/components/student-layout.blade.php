@@ -1,5 +1,5 @@
 {{-- Student area: side menu on desktop, a fold-out menu on phones. --}}
-@props(['title', 'lead' => null, 'current' => null])
+@props(['title', 'lead' => null, 'current' => null, 'popup' => false])
 @php
     $links = \App\Prototype\Navigation::student();
     $current ??= route_base();
@@ -17,4 +17,6 @@
             {{ $slot }}
         </div>
     </div>
+    @php($pop = $popup ? app(\App\Prototype\Learner::class)->notices()->first(fn ($n) => $n['popup'] && $n['new'] && ! in_array($n['id'], \App\Prototype\Content::closedNotices(), true)) : null)
+    @if($pop)<dialog data-autoopen="{{ $pop['id'] }}" aria-label="{{ $pop['title'] }}" class="m-auto max-h-[calc(100dvh-2rem)] w-[min(36rem,calc(100vw-2rem))] rounded-lg bg-white p-0 text-ink shadow-float" x-data="notice(@js($pop['id']))" @close="close"><x-student-notice :notice="$pop" large class="border-0!" /><div class="px-5 pb-5"><button type="button" class="btn btn-primary w-full" data-close>{{ __('ui.close') }}</button></div></dialog>@endif
 </x-layout>

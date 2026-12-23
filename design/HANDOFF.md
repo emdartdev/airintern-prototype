@@ -28,6 +28,21 @@ Delete before launch: `views/components/prototype`, `views/prototype`, `Prototyp
 - **Certificates:** codes must be hard to guess. `x-qr` already makes a real QR that opens the verify page.
 - **Simulators:** separate sites on subdomains; needs single sign-on.
 
+### Copy protection
+A web page cannot stop every screenshot or recording. Use all four layers:
+1. **DRM video host** for paid lessons and recordings (Widevine, FairPlay and PlayReady, for example VdoCipher, Mux or Bunny Stream with DRM). Recordings then come out black on most phones and many computers. YouTube links are for demo videos only: anyone with the link can watch and share them.
+2. **Marks.** `<x-watermark>` shows the buyer on the page. Also let the video host burn the same text into the stream, and stamp name, email, mobile number and licence number into every ebook and file on the server when it is downloaded.
+3. **Access.** Signed video and file URLs that end within minutes, one licence per person, the device limit in `config/academy.php`, and no second stream at the same time. Create a separate Zoom registrant for each student instead of one shared link.
+4. **Evidence.** `POST /student/guard` gets each attempt. Store user, licence, device, IP address and time, tell people about it in the privacy policy, and lock an account after repeated attempts.
+
+The Flutter app can block screenshots on Android (`FLAG_SECURE`) and detect recording on iPhone, so consider showing paid videos in the app only. The warning text and the terms need a lawyer in Bangladesh.
+
+### Language by country
+`ChooseLanguage` reads the header named in `COUNTRY_HEADER`. Cloudflare sends `CF-IPCountry` for free. Without a CDN, set the header in Nginx with a GeoIP database. Do not let visitors send this header themselves, and do not cache the redirect. The static demo uses the browser's time zone instead.
+
+### Uploads
+Images are checked (JPG, PNG, WebP, 4 MB) and get a random name in `public/uploads`. In production, use a storage disk, resize to WebP, and delete replaced files.
+
 ## 2. Suggested data models
 
 Text shown in four languages: a JSON column (`{"en": "", "bn": "", "ar": "", "zh": ""}`), with English as fallback. `Content::localize()` already works this way.
@@ -105,7 +120,9 @@ Read `design/tokens.json`. It is made from `resources/css/tokens.css` by `npm ru
 | `form` states | `Form` with idle, busy, done, failed |
 | `status`, `work-status` | Small `Container` with icon and text |
 | `progress` | `LinearProgressIndicator` with a 95% mark drawn on top |
-| `course-row` | `ListTile` with the code tile as `leading` |
+| `course-card` | `Card` with a 16:9 image, in a `GridView` on tablets |
+| `watermark` | `AnimatedPositioned` texts in a `Stack` above the player |
+| `course-row` | `ListTile` with the thumbnail as `leading` |
 | `code-tile` | `Container` in B612 Mono inside `Directionality.ltr` |
 | `plan-choice` | `RadioListTile` list and one button |
 | `student-nav` | Bottom bar with Dashboard, Learning, Certificates, More |

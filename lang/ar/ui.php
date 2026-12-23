@@ -12,8 +12,8 @@ return [
     'footer' => [
         'learn' => 'تعلّم', 'academy' => 'الأكاديمية', 'help' => 'المساعدة', 'contact' => 'تواصل معنا', 'follow' => 'تابعنا',
         'intro' => 'تدريب عبر الإنترنت على مهارات وكالات السفر والطيران وتقنية المعلومات، من بنغلاديش.',
-        'trademark' => 'Sabre وAmadeus وGalileo علامات تجارية لأصحابها. Air Intern Academy جهة تدريب مستقلة.',
-        'copyright' => '© :year Air Intern Academy',
+        'trademark' => 'Sabre وAmadeus وGalileo علامات تجارية لأصحابها. Tiketo Academy جهة تدريب مستقلة.',
+        'copyright' => '© :year Tiketo Academy',
     ],
     'contact' => ['label' => 'تحدث معنا', 'whatsapp' => 'تحدث معنا عبر WhatsApp', 'messenger' => 'تحدث معنا عبر Messenger'],
     'notice' => ['label' => 'إشعار', 'close' => 'إغلاق الإشعار'],
@@ -27,8 +27,8 @@ return [
     'courses_count' => '{1} دورة واحدة|{2} دورتان|[3,10] :n دورات|[11,*] :n دورة',
     'photo' => 'مطلوب صورة: :what', 'photo_size' => 'المقاس: :size', 'video' => 'مطلوب فيديو: :what',
     'verify' => [
-        'label' => 'رمز الشهادة', 'button' => 'تحقق من الشهادة', 'hint' => 'الرمز مطبوع أسفل رمز QR. مثال: AIA-7K2M-94QX',
-        'empty' => 'أدخل رمز الشهادة أولاً.', 'invalid' => 'الرمز غير مكتمل. يجب أن يكون بهذا الشكل: AIA-XXXX-XXXX', 'loading' => 'جارٍ التحقق…',
+        'label' => 'رمز الشهادة', 'button' => 'تحقق من الشهادة', 'hint' => 'الرمز مطبوع أسفل رمز QR. مثال: TKA-7K2M-94QX',
+        'empty' => 'أدخل رمز الشهادة أولاً.', 'invalid' => 'الرمز غير مكتمل. يجب أن يكون بهذا الشكل: TKA-XXXX-XXXX', 'loading' => 'جارٍ التحقق…',
     ],
     'error404' => ['home' => 'اذهب إلى الصفحة الرئيسية', 'title' => 'لم نجد هذه الصفحة', 'body' => 'قد يكون الرابط قديمًا أو مكتوبًا بشكل خاطئ. تصفّح قائمة الدورات أو عد إلى الصفحة الرئيسية.', 'courses' => 'شاهد كل الدورات'],
 ];

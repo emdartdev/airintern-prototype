@@ -18,6 +18,9 @@ return array (
     'affiliate' => 'Affiliate',
     'profile' => 'Profile',
     'logout' => 'Log out',
+    'notices' => 'Notices',
+    'live' => 'Live classes and recordings',
+    'licences' => 'Licences and devices',
   ),
   'dash' => 
   array (
@@ -68,6 +71,9 @@ return array (
     'no_assignment' => 'This module has no assignment.',
     'minutes' => '{1} :n minute|[2,*] :n minutes',
     'finished' => 'You have watched every lesson',
+    'protected' => 'Protected video. Your details move across it.',
+    'live' => 'This lesson is a live class',
+    'outside' => 'This recording opens on another site.',
   ),
   'work' => 
   array (
@@ -222,7 +228,7 @@ return array (
       1 => 'Story image',
       2 => 'Short text to copy',
     ),
-    'text' => 'I completed a course at Air Intern Academy. If you want to learn ticketing or visa work, have a look. I earn a commission if you enroll with my link.',
+    'text' => 'I completed a course at Tiketo Academy. If you want to learn ticketing or visa work, have a look. I earn a commission if you enroll with my link.',
   ),
   'ai' => 
   array (
@@ -274,5 +280,100 @@ return array (
       2 => 'Three common ones: typing the city name in place of the code, mixing up the letter O and the number 0, and not reading the time zone of the arrival time.',
       'other' => 'This is where the real answer appears. It uses your lesson text, answers in your language and shows which lesson it used.',
     ),
+  ),
+  'note' => 
+  array (
+    'new' => 'New',
+    'new_count' => '{1} :n new notice|[2,*] :n new notices',
+    'all' => 'All notices',
+    'none' => 'No notices yet',
+    'none_body' => 'News about your courses will appear here.',
+    'everyone' => 'All students',
+    'open_course' => 'Open the course',
+    'open_link' => 'Open the link',
+    'kind' => 
+    array (
+      'module' => 'New module',
+      'lesson' => 'Lesson',
+      'live' => 'Live class',
+      'info' => 'Announcement',
+    ),
+  ),
+  'live' => 
+  array (
+    'upcoming' => 'Upcoming',
+    'recordings' => 'Recordings',
+    'none' => 'No live classes planned',
+    'none_rec' => 'Recordings appear here after each live class.',
+    'join' => 'Join class',
+    'watch' => 'Watch recording',
+    'no_link' => 'The join link will appear here before the class.',
+    'venue' => 'In person at our office',
+    'type' => 
+    array (
+      'course' => 'Course class',
+      'class' => 'Master class',
+      'event' => 'Webinar or seminar',
+      'ebook' => 'Ebook',
+      'resource' => 'Resource',
+    ),
+    'before' => 'Before you join',
+    'rule' => 
+    array (
+      0 => 'Use this name in the meeting, so the instructor can let you in:',
+      1 => 'This link is only for you. Do not share it.',
+      2 => 'Recording the class is not allowed. The recording will be in your account.',
+    ),
+    'open' => 'Open :name',
+    'app_note' => 'Opens in a new tab.',
+    'any_time' => 'See your notices for the time',
+  ),
+  'lic' => 
+  array (
+    'lead' => 'Each product is licensed to you only. Your name, email and mobile number are inside it.',
+    'owner' => 'Licensed to',
+    'products' => 'Your licences',
+    'id' => 'Licence',
+    'devices' => 'Your devices',
+    'devices_body' => 'You can stay signed in on up to :n devices at once.',
+    'this' => 'This device',
+    'remove' => 'Sign out this device',
+    'removed' => 'Signed out',
+    'rules' => 'What is not allowed',
+    'rule' => 
+    array (
+      0 => 'Downloading, recording or taking screenshots of videos and ebooks',
+      1 => 'Sharing your account, join links or files',
+      2 => 'Removing the name and number marks',
+    ),
+  ),
+  'read' => 
+  array (
+    'licence' => 'This copy is licensed to',
+    'licence_body' => 'For your own reading only. Do not copy, share or sell it.',
+    'contents' => 'In this book',
+    'page' => 'Page :page of :total',
+    'prev' => 'Previous page',
+    'next' => 'Next page',
+    'sample' => '[Sample] The prototype holds a few pages only.',
+    'stamp' => 'Your name, email and mobile number are written inside this file.',
+  ),
+  'guard' => 
+  array (
+    'title' => 'Stop. Copying is not allowed.',
+    'act' => 
+    array (
+      'screenshot' => 'We noticed a screenshot attempt.',
+      'record' => 'We noticed a screen recording attempt.',
+      'print' => 'We noticed a print attempt.',
+      'save' => 'We noticed a download attempt.',
+      'copy' => 'We noticed a copy attempt.',
+      'inspect' => 'We noticed an attempt to open the page tools.',
+    ),
+    'trace' => 'This content carries your details in many places, also where you cannot see them easily. If a copy is shared, those details show who shared it.',
+    'law' => 'Course and ebook piracy is a crime. We take it seriously and will take legal action under copyright and cyber law.',
+    'logged' => 'This attempt is saved with your account.',
+    'ok' => 'I understand, continue',
+    'hidden' => 'Hidden while you are away. Click here to continue.',
   ),
 );

@@ -13,7 +13,7 @@ use Illuminate\Support\Str;
 class AdminStore
 {
     /** Sections whose rows are files the public site also reads. */
-    public const PUBLIC = ['notices', 'campaigns', 'courses', 'master-classes', 'events', 'ebooks', 'resources', 'team', 'stories', 'blog', 'certificates'];
+    public const PUBLIC = ['notices', 'student-notices', 'campaigns', 'courses', 'master-classes', 'events', 'ebooks', 'resources', 'team', 'stories', 'blog', 'certificates'];
 
     /** Applies this session's changes to the rows of one section. */
     public static function overlay(string $section, array $rows): array

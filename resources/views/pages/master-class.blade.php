@@ -1,13 +1,13 @@
 <x-layout :title="$class['title']" :description="$class['summary']">
     <section class="on-ink py-12 lg:py-16">
-        <div class="wrap grid items-end gap-8 lg:grid-cols-[1fr_22rem]">
+        <div class="wrap grid items-end gap-8 lg:grid-cols-[1fr_26rem]">
             <div><a href="{{ lroute('master-classes.index') }}" class="go"><x-icon name="arrow-right" flip class="size-5 rotate-180" />{{ __('pages.master-classes.index') }}</a>
                 <h1 class="mt-3 text-h2! lg:text-6xl!">{{ $class['title'] }}</h1><p class="lead mt-4 text-ink-muted">{{ $class['summary'] }}</p></div>
-            <div class="rounded-lg bg-white p-6 text-ink [--focus:var(--color-runway)]">
+            <div class="overflow-hidden rounded-lg bg-white text-ink [--focus:var(--color-runway)]">@if($class['demo'])<x-demo :item="$class" />@else<x-thumb :thumb="$class['thumb']" eager />@endif<div class="p-6">
                 <p class="text-xl font-bold">{{ ldate($class['date']) }}</p>
                 <p>{{ digits($class['date']->isoFormat('HH:mm')) }}, {{ tcount('catalog.mc.hours', $class['hours']) }}<span class="block text-sm text-slate">{{ __('catalog.events.tz') }}</span></p>
                 <p class="mt-3 flex items-baseline justify-between"><x-price :amount="$class['price']" class="text-3xl" /><span @class(['font-bold text-warning' => $class['seats'] < 5])>{{ tcount('catalog.events.seats', $class['seats']) }}</span></p>
-                <x-button :href="lroute('cart', ['add' => 'mc:'.$class['slug']])" class="mt-4 w-full">{{ __('catalog.mc.reserve') }}</x-button>
+                <x-button :href="lroute('cart', ['add' => 'mc:'.$class['slug']])" class="mt-4 w-full">{{ __('catalog.mc.reserve') }}</x-button></div>
             </div>
         </div>
     </section>

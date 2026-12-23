@@ -78,3 +78,37 @@ if (! function_exists('digits')) {
         return app()->getLocale() === 'bn' ? strtr($text, ['০', '১', '২', '৩', '৪', '৫', '৬', '৭', '৮', '৯']) : $text;
     }
 }
+
+if (! function_exists('embed')) {
+    /**
+     * Turns a pasted video address into something a page can play.
+     * YouTube, Vimeo and Google Drive become a frame, MP4 a video tag. Anything else returns null.
+     *
+     * @return array{kind: string, src: string}|null
+     */
+    function embed(?string $url): ?array
+    {
+        return match (true) {
+            ! $url => null,
+            (bool) preg_match('~^https://(?:www\.|m\.)?(?:youtube\.com/(?:watch\?(?:.*&)?v=|embed/|shorts/|live/)|youtu\.be/)([\w-]{11})~', $url, $m) => ['kind' => 'frame', 'src' => "https://www.youtube-nocookie.com/embed/$m[1]?rel=0&autoplay=1"],
+            (bool) preg_match('~^https://(?:www\.|player\.)?vimeo\.com/(?:video/)?(\d+)~', $url, $m) => ['kind' => 'frame', 'src' => "https://player.vimeo.com/video/$m[1]?autoplay=1"],
+            (bool) preg_match('~^https://drive\.google\.com/file/d/([\w-]+)~', $url, $m) => ['kind' => 'frame', 'src' => "https://drive.google.com/file/d/$m[1]/preview"],
+            (bool) preg_match('~^https://[^\s"<>]+\.(mp4|webm)(\?[^\s"<>]*)?$~i', $url) => ['kind' => 'file', 'src' => $url],
+            default => null,
+        };
+    }
+}
+
+if (! function_exists('meeting_name')) {
+    /** "Zoom", "Google Meet" or null, from a meeting link. */
+    function meeting_name(?string $url): ?string
+    {
+        $host = (string) parse_url((string) $url, PHP_URL_HOST);
+
+        return match (true) {
+            (bool) preg_match('/(^|\.)zoom\.us$/', $host) => 'Zoom',
+            $host === 'meet.google.com' => 'Google Meet',
+            default => null,
+        };
+    }
+}

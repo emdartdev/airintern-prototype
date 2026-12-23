@@ -21,6 +21,8 @@ class PrototypeParams
             config([
                 'academy.contact' => [...config('academy.contact'), ...$settings['contact']],
                 'academy.simulators' => $settings['simulators'],
+                'academy.protect' => $settings['protect'],
+                'academy.auto_language' => $settings['auto'],
             ]);
         }
 

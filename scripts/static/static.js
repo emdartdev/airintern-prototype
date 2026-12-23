@@ -1,6 +1,18 @@
 /* PROTOTYPE ONLY. Stands in for the server in the static demo. Nothing is sent anywhere. */
 (() => {
     const { base, role, lang, path, add } = window.demo;
+
+    // The real site picks the language from the country of the IP address. A static host cannot, so the demo uses the time zone.
+    try {
+        const inside = document.referrer.startsWith(location.origin + base);
+        const zone = Intl.DateTimeFormat().resolvedOptions().timeZone;
+        const first = /^Asia\/(Dhaka|Dacca)$/.test(zone) ? '/bn' : /^(Asia\/(Riyadh|Dubai|Qatar|Kuwait|Muscat|Bahrain|Amman|Beirut|Baghdad|Damascus|Aden|Gaza|Hebron)|Africa\/(Cairo|Khartoum|Tripoli|Tunis|Algiers|Casablanca|Nouakchott))$/.test(zone) ? '/ar' : /^Asia\/(Shanghai|Urumqi|Taipei|Hong_Kong|Macau)$/.test(zone) ? '/zh' : '';
+        if (inside) localStorage.setItem('tka_language', lang || 'en');
+        else if (!lang && role === 'guest' && !location.search && !/^\/(prototype|design-system)/.test(path)) {
+            const want = localStorage.getItem('tka_language') ?? (first || '/en');
+            if (['/bn', '/ar', '/zh'].includes(want)) { location.replace(`${base}${want}${path === '/' ? '/' : `${path}/`}`); return; }
+        }
+    } catch { /* storage is off */ }
     const say = {
         '': 'Online demo: changes are not saved here.', '/bn': 'অনলাইন ডেমো: এখানে পরিবর্তন সেভ হয় না।',
         '/ar': 'عرض تجريبي: لا تُحفظ التغييرات هنا.', '/zh': '在线演示：此处不会保存更改。',
@@ -52,8 +64,9 @@
             const as = data.get('role');
             if (as) return goOr(address(path, {}, as), address(as === 'admin' ? `${lang}/admin` : as === 'guest' ? `${lang}/` : `${lang}/student`, {}, as));
             const query = {};
+            if (data.get('notices')) document.cookie = 'tka_closed_notices=; path=/; max-age=0';
             if (data.get('campaign') === 'off') query.campaign = 'off';
-            if (['popup', 'off'].includes(data.get('notices'))) query.notices = data.get('notices');
+            if (['popup', 'bar', 'off'].includes(data.get('notices'))) query.notices = data.get('notices');
             return go(address(`${lang}/`, query, 'guest'));
         }
         if (to.endsWith('/logout')) return go(address(`${lang}/`, {}, 'guest'));
@@ -85,8 +98,8 @@
     if (waiting) { sessionStorage.removeItem('demo-toast'); toast(waiting); }
 
     const code = new URLSearchParams(location.search).get('code');
-    if (code && /^AIA-[A-Z0-9]{4}-[A-Z0-9]{4}$/.test(code)) {
+    if (code && /^TKA-[A-Z0-9]{4}-[A-Z0-9]{4}$/.test(code)) {
         const walk = document.createTreeWalker(document.querySelector('main'), NodeFilter.SHOW_TEXT);
-        while (walk.nextNode()) walk.currentNode.nodeValue = walk.currentNode.nodeValue.replace('AIA-0000-0000', code);
+        while (walk.nextNode()) walk.currentNode.nodeValue = walk.currentNode.nodeValue.replace('TKA-0000-0000', code);
     }
 })();

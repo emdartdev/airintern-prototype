@@ -29,6 +29,6 @@ return [
         ['Do I get access to the real Sabre system?', 'No. You practise with exercises and, when it launches, the Sabre simulator. The real system is only given to agencies by Sabre.'],
         ['What if I miss a live class?', 'The recording appears in your course after the class. Watching it counts towards your certificate.'],
         ['Will this course get me a job?', 'We cannot promise a job. The course teaches the skills that reservation and ticketing desks ask for, and gives you a certificate that employers can check.'],
-        ['Is this an official Sabre certificate?', 'No. The certificate is from Air Intern Academy, an independent training provider.'],
+        ['Is this an official Sabre certificate?', 'No. The certificate is from Tiketo Academy, an independent training provider.'],
     ],
 ];

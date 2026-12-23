@@ -5,7 +5,7 @@
 return array (
   'services' => 
   array (
-    'lead' => 'Air Intern Academy also works for travel agencies. Choose a service, tell us what you need, and we send a quote.',
+    'lead' => 'Tiketo Academy also works for travel agencies. Choose a service, tell us what you need, and we send a quote.',
     'get' => 'What you get',
     'how' => 'How we work',
     'step' => 
@@ -69,7 +69,7 @@ return array (
   array (
     'title' => 'Verify a certificate',
     'valid' => 'This certificate is real',
-    'valid_body' => 'Air Intern Academy issued it to the person named below.',
+    'valid_body' => 'Tiketo Academy issued it to the person named below.',
     'missing' => 'We have no certificate with this code',
     'missing_body' => 'Check each letter and number again. The letter O and the number 0 are easy to mix up. If the code is correct, this certificate is not from us.',
     'revoked' => 'This certificate was cancelled',

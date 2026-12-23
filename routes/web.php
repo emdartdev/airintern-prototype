@@ -75,7 +75,14 @@ $pages = function () {
         Route::get('/assignments', 'assignments')->name('assignments');
         Route::get('/assignments/{assignment}', 'assignment')->name('assignment');
         Route::post('/assignments/{assignment}', 'submit')->name('assignment.submit');
+        Route::get('/notices', 'notices')->name('notices');
+        Route::get('/live', 'live')->name('live');
+        Route::get('/live/{type}/{item}', 'join')->whereIn('type', ['course', 'class', 'event', 'ebook', 'resource'])->name('join');
+        Route::get('/recordings/{type}/{item}', 'recording')->whereIn('type', ['course', 'class', 'event', 'ebook', 'resource'])->name('recording');
         Route::get('/library', 'library')->name('library');
+        Route::get('/library/{ebook}/{page?}', 'reader')->whereNumber('page')->name('reader');
+        Route::get('/licences', 'licences')->name('licences');
+        Route::post('/guard', 'guard')->middleware('throttle:30,1')->name('guard');
         Route::get('/simulators', 'simulators')->name('simulators');
         Route::get('/assistant', 'assistant')->name('assistant');
         Route::get('/certificates', 'certificates')->name('certificates');

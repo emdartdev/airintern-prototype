@@ -2,7 +2,7 @@
 <footer class="border-t border-ink-line on-ink no-print">
     <div class="wrap grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-[1.6fr_1fr_1fr_1fr] lg:gap-8">
         <div>
-            <x-logo reversed class="h-11" />
+            <x-logo reversed class="h-20" />
             <p class="mt-5 max-w-sm text-ink-muted">{{ __('ui.footer.intro') }}</p>
             <h2 class="mt-7 text-lg!">{{ __('ui.footer.contact') }}</h2>
             <ul class="mt-2 grid gap-2 text-ink-muted">

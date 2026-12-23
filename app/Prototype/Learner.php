@@ -29,6 +29,40 @@ class Learner
         return __('ui.account.sample');
     }
 
+    /** Who bought it. These details are printed on videos, ebooks and files. */
+    public function buyer(): array
+    {
+        return ['name' => $this->name(), ...$this->file()['buyer']];
+    }
+
+    /**
+     * Live classes the student may join and recordings they may watch, from courses, master classes and webinars.
+     * Key "type.slug", used in the join and recording addresses.
+     */
+    public function sessions(): Collection
+    {
+        $at = fn (int $days, string $time) => \Carbon\CarbonImmutable::parse(today()->addDays($days)->format('Y-m-d').' '.$time, 'Asia/Dhaka');
+        $linked = fn (array $item) => ($item['meeting_url'] ?? null) || ($item['recording_url'] ?? null);
+        $courses = $this->enrolments()->reject(fn ($e) => $e['certificate'])->pluck('course')->filter(fn ($c) => ($c['live_time'] ?? null) || $linked($c))
+            ->map(fn ($c) => [...$c, 'type' => 'course', 'in' => $c['live_in'] ?? 0, 'date' => ($c['live_time'] ?? null) ? $at($c['live_in'] ?? 0, $c['live_time']) : null, 'minutes' => 90]);
+        $classes = $this->content->masterClasses()->only($this->file()['classes'])->map(fn ($c) => [...$c, 'type' => 'class', 'minutes' => $c['hours'] * 60, 'url' => lroute('master-classes.show', $c['slug'])]);
+        $events = $this->content->events()->only($this->file()['events'])->map(fn ($e) => [...$e, 'type' => 'event', 'online' => $e['type'] === 'online', 'url' => lroute('events.show', $e['slug'])]);
+
+        $extra = fn (string $type, Collection $items) => $items->filter($linked)->map(fn ($i) => [...$i, 'type' => $type, 'in' => 0, 'date' => null]);
+
+        return $courses->concat($classes)->concat($events->map(fn ($e) => [...$e, 'type' => 'event']))
+            ->concat($extra('ebook', $this->content->ebooks()->only(array_keys($this->file()['ebooks']))))
+            ->concat($extra('resource', $this->content->resources()->only($this->file()['resources'])))
+            ->map(fn ($s) => ['meeting_url' => null, 'recording_url' => null, 'recording' => false, ...$s])->keyBy(fn ($s) => $s['type'].'.'.$s['slug']);
+    }
+
+    public function notices(): Collection
+    {
+        $read = session('learner.read', []);
+
+        return $this->content->studentNotices($this->enrolments()->keys()->all())->map(fn ($n) => [...$n, 'new' => ! in_array($n['id'], $read, true)]);
+    }
+
     /** @return Collection<string, array> */
     public function enrolments(?string $role = null): Collection
     {
@@ -73,9 +107,9 @@ class Learner
         $n = 0;
         $list = [];
         foreach ($this->content->courseDetail($slug)['modules'] as $m => $module) {
-            foreach ($module['lessons'] as [$title]) {
+            foreach ($module['lessons'] as $lesson) {
                 $n++;
-                $list[$n] = ['n' => $n, 'title' => $title, 'module' => $m, 'module_title' => $module['title'], 'minutes' => 6 + $n * 7 % 11];
+                $list[$n] = ['n' => $n, 'title' => $lesson[0], 'module' => $m, 'module_title' => $module['title'], 'minutes' => 6 + $n * 7 % 11, 'video' => $lesson[2] ?? null, 'meet' => $lesson[3] ?? null, 'at' => $lesson[4] ?? null];
             }
         }
 

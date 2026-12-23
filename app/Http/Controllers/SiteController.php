@@ -29,7 +29,7 @@ class SiteController extends Controller
         $certificate = $code ? $this->content->certificate($code) : null;
         $status = match (true) {
             $code === '' => null,
-            ! preg_match('/^AIA-[A-Z0-9]{4}-[A-Z0-9]{4}$/', $code) => 'invalid',
+            ! preg_match('/^TKA-[A-Z0-9]{4}-[A-Z0-9]{4}$/', $code) => 'invalid',
             ! $certificate => 'missing',
             default => $certificate['status'],
         };

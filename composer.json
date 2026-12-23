@@ -1,8 +1,8 @@
 {
     "$schema": "https://getcomposer.org/schema.json",
-    "name": "air-intern-academy/website",
+    "name": "tiketo-academy/website",
     "type": "project",
-    "description": "Air Intern Academy website and prototype",
+    "description": "Tiketo Academy website and prototype",
     "keywords": [
         "laravel",
         "framework"

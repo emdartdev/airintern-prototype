@@ -2,10 +2,13 @@
 
 namespace App\Http\Controllers;
 
+use App\Prototype\AdminStore;
 use App\Prototype\Content;
 use App\Prototype\Learner;
 use App\Prototype\State;
 use Illuminate\Http\Request;
+use Illuminate\Support\Str;
+use Illuminate\Validation\Rule;
 
 class StudentController extends Controller
 {
@@ -18,6 +21,13 @@ class StudentController extends Controller
         return $this->learner->enrolment((string) request()->route('course')) ?? abort(404);
     }
 
+    /** Sends the student to their licences when the admin has blocked this product. */
+    private function licensed(string $item): void
+    {
+        $blocked = app(AdminStore::class)->rows('licences')->contains(fn ($l) => isset($l['own']) && $l['item'] === $item && $l['status'] === 'blocked');
+        abort_if($blocked, redirect(lroute('student.licences')));
+    }
+
     public function dashboard()
     {
         $enrolments = $this->learner->enrolments();
@@ -26,8 +36,9 @@ class StudentController extends Controller
             'enrolments' => $enrolments,
             'current' => $enrolments->first(fn ($e) => ! $e['certificate']) ?? $enrolments->first(),
             'position' => $this->learner->data('position'),
+            'notices' => $this->learner->notices(),
+            'sessions' => $this->learner->sessions()->filter(fn ($s) => ($s['date'] || $s['meeting_url']) && $s['in'] >= 0)->sortBy(fn ($s) => $s['date'] ?? '9999')->take(3),
             'deadlines' => $this->learner->assignments()->whereIn('status', ['todo', 'changes'])->whereNotNull('due')->sortBy('due')->take(3),
-            'events' => $this->content->events()->filter(fn ($e) => $e['in'] >= 0)->take(2),
         ]);
     }
 
@@ -41,6 +52,7 @@ class StudentController extends Controller
         $enrolment = $this->enrolment();
         $n = (int) (request()->route('lesson') ?? $enrolment['next']['n']);
         $lesson = $enrolment['lessons'][$n] ?? abort(404);
+        $this->licensed('course:'.$enrolment['slug']);
 
         return view('student.player', [
             'enrolment' => $enrolment, 'lesson' => $lesson,
@@ -96,6 +108,77 @@ class StudentController extends Controller
             'ebooks' => $this->content->ebooks()->only(array_keys($this->learner->data('ebooks'))), 'pages' => $this->learner->data('ebooks'),
             'resources' => $this->content->resources()->only($this->learner->data('resources')),
         ]);
+    }
+
+    public function notices()
+    {
+        $notices = request('state') === 'empty' ? collect() : $this->learner->notices();
+        session(['learner.read' => array_values(array_unique([...session('learner.read', []), ...$notices->pluck('id')]))]);
+
+        return view('student.notices', ['notices' => $notices]);
+    }
+
+    public function live()
+    {
+        $sessions = $this->learner->sessions();
+
+        return view('student.live', [
+            'upcoming' => $sessions->filter(fn ($s) => ($s['date'] || $s['meeting_url']) && $s['in'] >= 0)->sortBy(fn ($s) => $s['date'] ?? '9999'),
+            'recordings' => $sessions->filter(fn ($s) => $s['recording_url'] || $s['recording']),
+        ]);
+    }
+
+    /** Only the owner of the licence reaches these. The meeting link is not printed anywhere else. */
+    private function owned(): array
+    {
+        $type = request()->route('type');
+        $session = $this->learner->sessions()->get($type.'.'.request()->route('item')) ?? abort(404);
+        $this->licensed((['class' => 'mc'][$type] ?? $type).':'.$session['slug']);
+
+        return $session;
+    }
+
+    public function join()
+    {
+        return view('student.join', ['session' => $this->owned()]);
+    }
+
+    public function recording()
+    {
+        $session = $this->owned();
+        abort_unless($session['recording_url'] || $session['recording'], 404);
+
+        return view('student.recording', ['session' => $session]);
+    }
+
+    public function reader()
+    {
+        $slug = (string) request()->route('ebook');
+        $ebook = $this->content->ebooks()->only(array_keys($this->learner->data('ebooks')))->get($slug) ?? abort(404);
+        $this->licensed("ebook:$slug");
+        $sheets = [['licence', null], ['contents', null], ...array_map(fn ($p) => ['text', $p], $ebook['preview'])];
+        $page = (int) (request()->route('page') ?? 1);
+        abort_unless(isset($sheets[$page - 1]), 404);
+
+        return view('student.reader', ['ebook' => $ebook, 'page' => $page, 'last' => count($sheets), 'sheet' => $sheets[$page - 1]]);
+    }
+
+    public function licences(AdminStore $store)
+    {
+        return view('student.licences', [
+            'licences' => $store->rows('licences')->filter(fn ($l) => isset($l['own']))->map(fn ($l) => [...$l, 'product' => $this->content->product($l['item'])]),
+            'devices' => $this->learner->data('devices'),
+        ]);
+    }
+
+    /** A copying attempt seen by the page. In production also store the user, device and IP address, and lock after repeated attempts. */
+    public function guard(Request $request, AdminStore $store)
+    {
+        $data = $request->validate(['type' => ['required', Rule::in(['screenshot', 'record', 'print', 'save', 'copy', 'inspect'])], 'item' => ['required', 'string', 'max:100']]);
+        abort_unless($this->content->product($data['item']), 422);
+        $store->create('security', ['name' => AdminStore::fromLang('ui.account.sample'), 'item' => $data['item'], 'guard' => $data['type'], 'days' => 0, 'status' => 'new'], 'n'.Str::lower(Str::random(8)));
+
+        return response()->noContent();
     }
 
     public function simulators()

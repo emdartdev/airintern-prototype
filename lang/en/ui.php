@@ -12,8 +12,8 @@ return [
     'footer' => [
         'learn' => 'Learn', 'academy' => 'Academy', 'help' => 'Help', 'contact' => 'Contact', 'follow' => 'Follow us',
         'intro' => 'Online training in travel agency, aviation and IT skills, taught from Bangladesh.',
-        'trademark' => 'Sabre, Amadeus and Galileo are trademarks of their respective owners. Air Intern Academy is an independent training provider.',
-        'copyright' => '© :year Air Intern Academy',
+        'trademark' => 'Sabre, Amadeus and Galileo are trademarks of their respective owners. Tiketo Academy is an independent training provider.',
+        'copyright' => '© :year Tiketo Academy',
     ],
     'contact' => ['label' => 'Chat with us', 'whatsapp' => 'Chat on WhatsApp', 'messenger' => 'Chat on Messenger'],
     'notice' => ['label' => 'Notice', 'close' => 'Close notice'],
@@ -27,8 +27,8 @@ return [
     'courses_count' => '{1} :n course|[2,*] :n courses',
     'photo' => 'Photo needed: :what', 'photo_size' => 'Size: :size', 'video' => 'Video needed: :what',
     'verify' => [
-        'label' => 'Certificate code', 'button' => 'Check certificate', 'hint' => 'The code is printed under the QR code. Example: AIA-7K2M-94QX',
-        'empty' => 'Enter the certificate code first.', 'invalid' => 'This code is not complete. It should look like AIA-XXXX-XXXX.', 'loading' => 'Checking…',
+        'label' => 'Certificate code', 'button' => 'Check certificate', 'hint' => 'The code is printed under the QR code. Example: TKA-7K2M-94QX',
+        'empty' => 'Enter the certificate code first.', 'invalid' => 'This code is not complete. It should look like TKA-XXXX-XXXX.', 'loading' => 'Checking…',
     ],
     'error404' => ['home' => 'Go to the home page', 'title' => 'We cannot find that page', 'body' => 'The link may be old or typed wrong. Try the course list or go back to the home page.', 'courses' => 'See all courses'],
 ];

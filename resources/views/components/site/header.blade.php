@@ -9,7 +9,7 @@
 @endphp
 <header class="on-ink no-print sticky top-0 z-30">
     <div class="wrap flex h-16 items-center gap-1 xl:h-18">
-        <a href="{{ lroute('home') }}" class="me-auto flex h-11 items-center xl:me-4"><x-logo reversed class="h-8 xl:h-9" /></a>
+        <a href="{{ lroute('home') }}" class="me-auto flex h-11 items-center xl:me-4"><x-logo reversed class="h-11 xl:h-12" /></a>
 
         <nav aria-label="{{ __('ui.nav.main') }}" class="me-auto hidden items-center xl:flex">
             @foreach($nav as $link)
@@ -44,7 +44,7 @@
 {{-- Mobile and tablet menu --}}
 <dialog id="mobile-menu" aria-label="{{ __('ui.nav.menu') }}" class="on-ink ms-auto me-0 h-dvh max-h-none w-full max-w-md overflow-y-auto p-0">
     <div class="flex h-16 items-center justify-between px-gutter">
-        <x-logo reversed class="h-8" />
+        <x-logo reversed class="h-11" />
         <button type="button" data-close class="-me-3 grid size-11 place-items-center" aria-label="{{ __('ui.nav.close_menu') }}"><x-icon name="x" class="size-6" /></button>
     </div>
     <div class="grid gap-6 px-gutter pb-12 pt-2">

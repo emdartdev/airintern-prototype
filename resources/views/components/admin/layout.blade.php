@@ -4,7 +4,7 @@
 <x-layout :title="$title.' | '.__('admin.area')" bare>
     <header class="on-ink sticky top-0 z-30">
         <div class="flex h-14 items-center gap-1 px-4 lg:px-6">
-            <a href="{{ lroute('admin.overview') }}" class="me-auto flex h-11 items-center gap-3"><x-logo reversed class="h-7" /><span class="border-s border-ink-line ps-3 font-bold">{{ __('admin.area') }}</span></a>
+            <a href="{{ lroute('admin.overview') }}" class="me-auto flex h-11 items-center gap-3"><x-logo reversed class="h-10" /><span class="border-s border-ink-line ps-3 font-bold">{{ __('admin.area') }}</span></a>
             <div class="max-sm:hidden"><x-site.menu :label="$languages[app()->getLocale()]['label']" align="end" :name="__('ui.nav.language')"><x-site.languages class="flex min-h-11 items-center rounded-sm px-3 hover:bg-runway-tint aria-[current]:font-bold aria-[current]:text-runway" /></x-site.menu></div>
             <a href="{{ lroute('home') }}" class="flex h-11 items-center gap-2 rounded-sm px-2.5 font-semibold hover:bg-ink-soft"><x-icon name="external-link" class="size-4" /><span class="max-sm:sr-only">{{ __('admin.site') }}</span></a>
         </div>

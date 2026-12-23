@@ -20,11 +20,12 @@ Alpine.data('countdown', (endsAt) => ({
 }));
 
 /** Closing a notice is remembered in a cookie so the server can leave it out. */
+const closedNotices = () => document.cookie.match(/tka_closed_notices=([^;]*)/)?.[1] ?? '';
 Alpine.data('notice', (id) => ({
-    open: true,
+    open: !closedNotices().split('.').includes(id),
     close() {
-        const saved = document.cookie.match(/aia_closed_notices=([^;]*)/)?.[1] ?? '';
-        document.cookie = `aia_closed_notices=${[saved, id].filter(Boolean).join('.')};path=/;max-age=2592000;samesite=lax`;
+        const saved = closedNotices();
+        document.cookie = `tka_closed_notices=${[saved, id].filter(Boolean).join('.')};path=/;max-age=2592000;samesite=lax`;
         this.open = false;
     },
 }));
@@ -34,11 +35,11 @@ Alpine.data('verifyForm', (base, messages) => ({
     code: '', error: '', busy: false,
     submit() {
         const raw = this.code.toUpperCase().replace(/[^A-Z0-9]/g, '');
-        const match = raw.match(/^AIA([A-Z0-9]{4})([A-Z0-9]{4})$/);
+        const match = raw.match(/^TKA([A-Z0-9]{4})([A-Z0-9]{4})$/);
         this.error = raw ? (match ? '' : messages.invalid) : messages.empty;
         if (this.error) return this.$refs.input.focus();
         this.busy = true;
-        location.href = `${base}/AIA-${match[1]}-${match[2]}`;
+        location.href = `${base}/TKA-${match[1]}-${match[2]}`;
     },
 }));
 
@@ -230,13 +231,86 @@ Alpine.data('curriculum', (start) => {
     const plain = new Intl.NumberFormat(document.documentElement.lang === 'bn' ? 'bn-BD' : 'en-US');
     return {
         lang: 'en', busy: false, text, count: (n) => plain.format(n),
-        modules: start.map((m) => ({ ...m, key: ++key, lessons: m.lessons.map((l) => ({ ...l, key: ++key })) })),
+        modules: start.map((m) => ({ ...m, key: ++key, lessons: m.lessons.map((l) => ({ video: '', meet: '', at: '', open: false, ...l, key: ++key })) })),
         focusLast(root) { this.$nextTick(() => [...root.querySelectorAll('input.field')].at(-1)?.focus()); },
-        addLesson(m) { m.lessons.push({ title: text(), free: false, key: ++key }); this.focusLast(this.$root.querySelector(`[data-module="${m.key}"] ul`)); },
+        addLesson(m) { m.lessons.push({ title: text(), free: false, video: '', meet: '', at: '', open: false, key: ++key }); this.focusLast(this.$root.querySelector(`[data-module="${m.key}"] ul`)); },
         addModule() { this.modules.push({ title: text(), assignment: null, lessons: [], key: ++key }); this.focusLast(this.$root.querySelector('ol')); },
         move(list, i, by, button) { const [item] = list.splice(i, 1); list.splice(i + by, 0, item); this.$nextTick(() => button.focus()); },
     };
 });
+
+/** Admin: choose an image and see it before saving. */
+Alpine.data('picture', (start) => ({
+    src: start, gone: false, bad: false,
+    pick() {
+        const file = this.$refs.file.files[0];
+        if (!file) return;
+        this.bad = !/^image\/(jpeg|png|webp)$/.test(file.type) || file.size > 4194304;
+        if (this.bad) { this.$refs.file.value = ''; return; }
+        this.src = URL.createObjectURL(file);
+        this.gone = false;
+    },
+    clear() { this.$refs.file.value = ''; this.src = ''; this.gone = true; this.bad = false; },
+}));
+
+/** Tells the guard on this page that someone tried to copy. */
+const caught = (type) => dispatchEvent(new CustomEvent('guard-hit', { detail: type }));
+
+/** The buyer's details jump between six areas of the video, never two in the same one. */
+Alpine.data('watermark', (seconds) => ({
+    place: ['', '', ''],
+    init() {
+        this.jump();
+        this.timer = setInterval(() => {
+            const gone = [0, 1, 2].some((i) => { const m = this.$refs[`m${i}`]; return !m?.isConnected || !m.textContent.trim() || getComputedStyle(m).display === 'none' || getComputedStyle(m).visibility === 'hidden'; });
+            if (gone && this.$el.offsetWidth) return caught('inspect'); // someone removed a mark
+            this.jump();
+        }, seconds * 1000);
+    },
+    destroy() { clearInterval(this.timer); },
+    jump() {
+        const zones = [0, 1, 2, 3, 4, 5].sort(() => Math.random() - 0.5);
+        this.place = this.place.map((_, i) => `left:${(zones[i] % 2) * 50 + 2 + Math.random() * 14}%;top:${Math.floor(zones[i] / 2) * 30 + 6 + Math.random() * 18}%`);
+    },
+}));
+
+/** Copy protection. Hides .protected content, warns and saves the attempt. */
+Alpine.data('guard', ({ url, item, token, acts }) => ({
+    acts, type: 'copy', away: false, last: 0,
+    init() {
+        const inside = (e) => e.target.closest?.('.protected');
+        const stop = (e, type) => { e.preventDefault(); this.hit(type); };
+        addEventListener('keydown', (e) => {
+            const key = e.key.toLowerCase(), ctrl = e.ctrlKey || e.metaKey;
+            if (key === 'printscreen' || (e.metaKey && e.shiftKey && ['s', '3', '4', '5'].includes(key))) stop(e, 'screenshot');
+            else if (ctrl && key === 'p') stop(e, 'print');
+            else if (ctrl && !e.shiftKey && key === 's') stop(e, 'save');
+            else if (key === 'f12' || (ctrl && key === 'u') || (ctrl && e.shiftKey && ['i', 'j', 'c'].includes(key))) stop(e, 'inspect');
+        }, true);
+        addEventListener('keyup', (e) => { // Windows sends only this one for Print Screen
+            if (e.key !== 'PrintScreen') return;
+            navigator.clipboard?.writeText('').catch(() => {});
+            this.hit('screenshot');
+        }, true);
+        ['contextmenu', 'dragstart', 'copy'].forEach((name) => addEventListener(name, (e) => inside(e) && stop(e, name === 'copy' ? 'copy' : 'save')));
+        addEventListener('beforeprint', () => this.hit('print'));
+        addEventListener('guard-hit', (e) => this.hit(e.detail));
+        if (navigator.mediaDevices?.getDisplayMedia) navigator.mediaDevices.getDisplayMedia = () => { this.hit('record'); return Promise.reject(new DOMException('Not allowed', 'NotAllowedError')); };
+        addEventListener('blur', () => setTimeout(() => { if (!document.hasFocus() && document.activeElement?.tagName !== 'IFRAME') this.leave(); }, 100));
+        document.addEventListener('visibilitychange', () => document.hidden && this.leave());
+    },
+    leave() { this.away = true; this.hide(); },
+    hide() { document.body.classList.add('is-guarded'); dispatchEvent(new CustomEvent('guard-stop')); },
+    release() { this.away = false; document.body.classList.remove('is-guarded'); },
+    hit(type) {
+        if (this.$refs.box.open || Date.now() - this.last < 800) return; // one key press can fire twice
+        this.last = Date.now();
+        this.type = type;
+        this.hide();
+        this.$refs.box.showModal();
+        if (!window.demo) fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-CSRF-TOKEN': token, Accept: 'application/json' }, body: JSON.stringify({ type, item }) }).catch(() => {});
+    },
+}));
 
 /** Split-flap effect: each code turns once when the page opens. */
 function turnFlaps() {
@@ -277,6 +351,6 @@ document.addEventListener('click', (event) => {
     if (opener) document.getElementById(opener.dataset.dialog)?.showModal();
     if (event.target.closest('[data-close]') || event.target.matches('dialog')) event.target.closest('dialog')?.close();
 });
-document.querySelectorAll('dialog[data-autoopen]').forEach((dialog) => dialog.showModal());
+document.querySelectorAll('dialog[data-autoopen]').forEach((dialog) => closedNotices().split('.').includes(dialog.dataset.autoopen) || dialog.showModal());
 
 Alpine.start();

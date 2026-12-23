@@ -5,8 +5,9 @@
             <a href="{{ lroute('events.index') }}" class="go"><x-icon name="arrow-right" flip class="size-5 rotate-180" />{{ __('pages.events.index') }}</a>
             <h1 class="mt-3 text-h2!">{{ $event['title'] }}</h1>
             <p class="lead mt-4 text-slate">{{ $event['summary'] }}</p>
-            @if($past && $event['recording'])
-                <div class="on-ink mt-8 grid aspect-video place-items-center rounded-lg bg-ink-deep p-6 text-center"><div><x-icon name="play" class="mx-auto size-12 text-sign" /><p class="mt-3">{{ __('ui.video', ['what' => $event['title']]) }}</p><p class="text-sm text-ink-muted"><bdi dir="ltr">1280 × 720 px</bdi></p></div></div>
+            @if($past && $event['recording'] && ! $event['demo'])<x-demo :item="[...$event, 'demo' => ['embed' => embed($event['recording_url'] ?? null), 'poster' => null]]" :label="__('catalog.events.watch')" class="mt-8 overflow-hidden rounded-lg" />
+            @elseif($event['demo'])<x-demo :item="$event" class="mt-8 overflow-hidden rounded-lg" />
+            @else<x-thumb :thumb="$event['thumb']" class="mt-8 rounded-lg" eager />
             @endif
             <dl class="mt-8 flex flex-wrap gap-x-12 gap-y-4 border-y-2 border-ink py-5">
                 <div><dt class="text-sm text-slate">{{ __('catalog.events.'.$event['type']) }}</dt><dd class="text-lg font-bold">{{ ldate($event['date']) }}</dd></div>

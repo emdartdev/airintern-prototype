@@ -44,10 +44,7 @@
         {{-- Purchase panel: beside the content on desktop, after the header on a phone --}}
         <aside class="mt-8 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:mt-10" aria-label="{{ __('course.buy.title') }}">
             <div class="overflow-hidden rounded-lg bg-white shadow-float lg:sticky lg:top-24">
-                <button type="button" data-dialog="preview" class="on-ink group relative grid aspect-video w-full place-items-center bg-ink-deep p-4 -outline-offset-4!">
-                    <span class="absolute start-3 top-3 text-sm text-ink-muted">{{ __('ui.video', ['what' => __('course.video.placeholder')]) }}<bdi dir="ltr" class="block text-start rtl:text-end">1280 × 720 px</bdi></span>
-                    <span class="mt-8 flex items-center gap-3 rounded-md bg-white px-4 py-2.5 font-bold text-ink group-hover:bg-sign"><x-icon name="play" />{{ __('course.preview') }}</span>
-                </button>
+                @if($course['demo'])<x-demo :item="$course" />@else<x-thumb :thumb="$course['thumb']" eager />@endif
                 <div class="p-6">
                     @if($owned)
                         <p class="flex items-center gap-2 font-bold text-success"><x-icon name="circle-check" />{{ $role === 'student' ? __('course.cta.enrolled') : __('course.cta.finished') }}</p>
@@ -58,7 +55,7 @@
                     @endif
                     <x-buy-action :course="$course" class="mt-4 w-full" />
                     @unless($owned)
-                        <p class="mt-3 text-sm text-slate">{{ __('course.buy.pay') }}</p>
+                        <p class="mt-3 text-sm text-slate">{{ __('course.buy.pay') }}</p><p class="mt-3 flex items-start gap-2 text-sm text-slate"><x-icon name="shield-check" class="size-5 shrink-0" />{{ __('catalog.licence.note') }}</p>
                     @endunless
                     <h2 class="mt-6 text-base!">{{ __('course.buy.includes') }}</h2>
                     <ul class="mt-2 grid gap-2">
@@ -168,7 +165,7 @@
 
             <section class="mt-16">
                 <h2 class="{{ $h2 }}">{{ __('course.related') }}</h2>
-                <ul class="mt-5">@foreach($related as $item)<x-course-row :course="$item" />@endforeach</ul>
+                <ul class="mt-5 grid gap-6 sm:grid-cols-2">@foreach($related->take(2) as $item)<x-course-card :course="$item" />@endforeach</ul>
             </section>
         </div>
     </div>

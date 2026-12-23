@@ -3,7 +3,7 @@
 /* Short live classes. PLACEHOLDERS: topics and hours. 'in' is days from today, so the samples never go out of date. */
 
 return [
-    'reissue-refund-day' => ['code' => 'RRD', 'in' => 9, 'time' => '10:00', 'hours' => 5, 'seats' => 14, 'team' => 'instructor-1',
+    'reissue-refund-day' => ['code' => 'RRD', 'meeting_url' => 'https://zoom.us/j/0000000000', 'in' => 9, 'time' => '10:00', 'hours' => 5, 'seats' => 14, 'team' => 'instructor-1',
         'title' => t4('Reissue and refund in one day', 'এক দিনে রিইস্যু ও রিফান্ড', 'إعادة الإصدار والاسترداد في يوم واحد', '一天学会改签与退票'),
         'summary' => t4('Calculate penalties and fare differences by hand, then in the system.', 'জরিমানা ও ভাড়ার পার্থক্য আগে হাতে, পরে সিস্টেমে হিসাব করুন।', 'احسب الغرامات وفروق الأسعار يدويًا ثم في النظام.', '先手动计算罚金和差价，再在系统中操作。'),
         'know' => t4('You can already issue a ticket in one GDS.', 'আপনি একটি GDS-এ টিকিট ইস্যু করতে পারেন।', 'تستطيع إصدار تذكرة في أحد أنظمة GDS.', '您已能在一种 GDS 中出票。'),

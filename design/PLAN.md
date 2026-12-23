@@ -49,6 +49,14 @@ Definition of done for a page: four languages, looked at in a browser at 360 and
 - [x] All widths, all languages, keyboard, contrast, slow phone
 - [x] `design/HANDOFF.md`, placeholder list
 
+## Update: Tiketo Academy (23 December 2026)
+- New name and logo everywhere. Certificate codes start with TKA.
+- Course directory as cards with thumbnails. Thumbnails and demo videos on courses, master classes, webinars, ebooks and resources, uploaded or linked in the admin.
+- Image notices next to text notices (bar or popup), with a separate image for Bangla. Student notices with image, course filter and a popup on the dashboard.
+- Zoom, Google Meet and recording links per product and per lesson; students find them under "Live classes and recordings".
+- Copy protection: moving name, email and number on videos, marks on every ebook page, warning dialog, attempt log, licences and devices.
+- Language by country on the first visit.
+
 ## Decisions
 - The owner sent a logo during phase 1, so it replaces the planned text wordmark. Header and footer use the light version on ink. The brief's palette is unchanged; the logo navy `#12296F` appears only in the logo.
 - Colors added for contrast: `runway-light` for links on ink, `slate` for secondary text, `field` for input borders.
@@ -66,6 +74,9 @@ Definition of done for a page: four languages, looked at in a browser at 360 and
 - Admin lists are tables from 1280px and blocks below that, so nothing scrolls sideways.
 - Watching the recording of a live class counts toward the 95% (owner, 23 December 2026).
 - All-Access includes courses added during the access period (owner, 23 December 2026).
+- The country decides the language only when the address has no language in it, so shared links never change. The visitor's own choice is remembered.
+- The student popup opens on the dashboard only, so it never covers a lesson.
+- The guard warns only for actions it can really see. Phone cameras and most screen recorders cannot be seen by a web page.
 - Certificate rules in the course editor show the form only. The rule used is `Learner::PASS`.
 - `/prototype` and `/design-system` are in English because visitors never see them.
 

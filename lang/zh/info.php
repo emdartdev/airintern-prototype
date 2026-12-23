@@ -5,7 +5,7 @@
 return array (
   'services' => 
   array (
-    'lead' => 'Air Intern Academy 也为旅行社提供服务。选择服务并告诉我们需求，我们会发送报价。',
+    'lead' => 'Tiketo Academy 也为旅行社提供服务。选择服务并告诉我们需求，我们会发送报价。',
     'get' => '您将获得',
     'how' => '合作流程',
     'step' => 
@@ -69,7 +69,7 @@ return array (
   array (
     'title' => '验证证书',
     'valid' => '该证书真实有效',
-    'valid_body' => '由 Air Intern Academy 颁发给以下人员。',
+    'valid_body' => '由 Tiketo Academy 颁发给以下人员。',
     'missing' => '没有找到此编号的证书',
     'missing_body' => '请逐一核对字母和数字，字母 O 和数字 0 容易混淆。如果编号无误，则该证书并非由我们颁发。',
     'revoked' => '该证书已被撤销',

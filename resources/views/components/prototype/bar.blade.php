@@ -5,7 +5,7 @@
 @php($labels = [
     'role' => ['Role', ['guest' => 'Guest', 'student' => 'Student in progress', 'completed' => 'Completed a course', 'affiliate' => 'Active affiliate', 'admin' => 'Admin']],
     'campaign' => ['Campaign', ['on' => 'On', 'off' => 'Off']],
-    'notices' => ['Notices', ['bar' => 'On', 'popup' => 'On, with popup', 'off' => 'Off']],
+    'notices' => ['Notices', ['image' => 'On, image popup', 'popup' => 'On, text popup', 'bar' => 'Bar only', 'off' => 'Off']],
 ])
 <details lang="en" dir="ltr" class="float no-print left-4 rtl:left-auto rtl:right-4 max-w-[calc(100vw-2rem)] rounded-md border-2 border-dashed border-ink bg-white text-ink shadow-float open:z-50">
     <summary class="flex min-h-11 items-center gap-2 px-3 text-sm font-bold"><x-icon name="sliders-horizontal" class="size-4" />Prototype</summary>

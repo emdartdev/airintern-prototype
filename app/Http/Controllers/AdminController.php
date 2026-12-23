@@ -95,7 +95,7 @@ class AdminController extends Controller
         abort_unless($section['create'], 404);
         $data = $this->input($section);
         $id = match ($section['name']) {
-            'certificates' => 'AIA-'.strtr(strtoupper(Str::random(4)).'-'.strtoupper(Str::random(4)), 'IO01', 'JP23'),
+            'certificates' => 'TKA-'.strtr(strtoupper(Str::random(4)).'-'.strtoupper(Str::random(4)), 'IO01', 'JP23'),
             'coupons' => strtoupper($data['code']),
             default => null,
         };
@@ -150,13 +150,14 @@ class AdminController extends Controller
         $link = match (true) {
             ! $public || ($section['name'] === 'courses' && ($this->store->find('courses', $id)['added'] ?? false)) => null,
             in_array($public, ['courses.show', 'master-classes.show', 'events.show', 'ebooks.show', 'blog.show', 'stories.show', 'team.show', 'verify'], true) => lroute($public, $id),
+            $section['name'] === 'student-notices' => lroute($public, ['as' => 'student']),
             default => lroute($public),
         };
         if ($section['name'] === 'notices') { // show the change even if this browser closed the notice before
-            $redirect->withoutCookie('aia_closed_notices');
+            $redirect->withoutCookie('tka_closed_notices');
             $row = $this->store->find('notices', $id);
             if ($row['enabled'] && $row['type'] === 'popup') {
-                session(['prototype.notices' => 'popup']);
+                session(['prototype.notices' => ($row['format'] ?? 'text') === 'image' ? 'image' : 'popup']);
             } elseif ($row['enabled'] && session('prototype.notices') === 'off') {
                 session(['prototype.notices' => 'bar']);
             }
@@ -168,8 +169,10 @@ class AdminController extends Controller
     /** Validates the form and turns it into the shape of the content files. */
     private function input(array $section): array
     {
+        $id = request()->route('id');
         $fields = $section['name'] === 'notices' ? [
-            'type' => ['select', ['bar' => 1, 'popup' => 1], true], 'style' => ['select', ['info' => 1, 'offer' => 1, 'urgent' => 1], true], 'title' => ['t4', null, request('type') === 'popup'], 'text' => ['t4long', null, true],
+            'format' => ['select', ['text' => 1, 'image' => 1], true], 'image' => ['image', null, request('format') === 'image' && ! ($id && ($this->store->find('notices', $id)['image'] ?? null))], 'image_bn' => ['image'],
+            'type' => ['select', ['bar' => 1, 'popup' => 1], true], 'style' => ['select', ['info' => 1, 'offer' => 1, 'urgent' => 1], true], 'title' => ['t4', null, request('type') === 'popup' && request('format') !== 'image'], 'text' => ['t4long', null, true],
             'link' => ['t4'], 'route' => ['text'], 'starts_at' => ['datetime', null, true], 'ends_at' => ['datetime', null, true], 'enabled' => ['toggle'], 'closable' => ['toggle'],
         ] : $section['fields'];
         $rules = [];
@@ -178,6 +181,9 @@ class AdminController extends Controller
             $options = value($field[1] ?? null);
             $rules[in_array($field[0], ['t4', 't4long', 'lines', 'agenda'], true) ? "$key.en" : $key] = match ($field[0]) {
                 'number' => [$need, 'numeric', 'min:0'], 'email' => [$need, 'email'], 'select' => [$need, Rule::in(array_keys($options))],
+                'image' => [$need, 'image', 'mimes:jpg,jpeg,png,webp', 'max:4096'], 'url' => [$need, 'url:https', 'max:500'],
+                'demo' => [$need, 'url:https', 'max:500', fn ($k, $v, $fail) => embed($v) || $fail(__('admin.err.demo'))],
+                'meeting' => [$need, 'url:https', 'max:500', fn ($k, $v, $fail) => meeting_name($v) || $fail(__('admin.err.meeting'))],
                 'day', 'date', 'datetime' => [$need, 'date', ...($key === 'ends_at' ? ['after:starts_at'] : [])], default => [$need, 'string', 'max:20000'],
             };
             if (str_starts_with($field[0], 't4') || in_array($field[0], ['lines', 'agenda'], true)) {
@@ -190,7 +196,7 @@ class AdminController extends Controller
             }
         }
         $data = request()->validate($rules, [
-            'required' => __('forms.err.required'), 'email' => __('forms.err.email'), 'numeric' => __('admin.err.number'), 'min' => __('admin.err.number'), 'in' => __('forms.err.pick'), 'after' => __('admin.notice.end_first'),
+            'required' => __('forms.err.required'), 'email' => __('forms.err.email'), 'numeric' => __('admin.err.number'), 'min' => __('admin.err.number'), 'in' => __('forms.err.pick'), 'after' => __('admin.notice.end_first'), 'url' => __('admin.err.url'), 'image' => __('admin.err.image'), 'mimes' => __('admin.err.image'), 'max' => __('admin.err.max'), 'uploaded' => __('admin.err.image'),
         ]);
 
         return collect($fields)->mapWithKeys(fn ($field, $key) => [$key => match ($field[0]) {
@@ -198,11 +204,24 @@ class AdminController extends Controller
             'lines', 'agenda' => $this->lines($data[$key] ?? [], $field[0] === 'agenda'),
             'body' => $this->blocks($data[$key] ?? ''),
             'number' => (int) ($data[$key] ?? 0),
-            'day' => (int) today()->diffInDays(CarbonImmutable::parse($data[$key]), false),
+            'image' => $this->image($key, $id !== null),
+            'day' => empty($data[$key]) ? null : (int) today()->diffInDays(CarbonImmutable::parse($data[$key]), false),
             'datetime' => str_replace('T', ' ', $data[$key]).(strlen($data[$key]) === 16 ? ':00' : ''),
             'toggle' => request()->boolean($key),
             default => $data[$key] ?? null,
-        }])->all();
+        }])->reject(fn ($value) => $value === self::KEEP)->all();
+    }
+
+    private const KEEP = "\0keep";
+
+    /** Saves an uploaded image in public/uploads under a random name. In production use a storage disk. */
+    private function image(string $key, bool $editing): ?string
+    {
+        if ($file = request()->file($key)) {
+            return 'uploads/'.$file->move(public_path('uploads'), $file->hashName())->getFilename();
+        }
+
+        return $editing && ! request()->boolean("{$key}_remove") ? self::KEEP : null;
     }
 
     private function lines(array $texts, bool $agenda): array
@@ -237,11 +256,12 @@ class AdminController extends Controller
         $modules = validator(['modules' => json_decode((string) $request->input('modules'), true)], [
             'modules' => ['required', 'array', 'max:60'], 'modules.*.title' => $text, 'modules.*.title.*' => ['nullable', 'string', 'max:300'], 'modules.*.assignment' => ['nullable', 'array'], 'modules.*.assignment.*' => ['nullable', 'string', 'max:300'],
             'modules.*.lessons' => ['array', 'max:100'], 'modules.*.lessons.*.title' => $text, 'modules.*.lessons.*.title.*' => ['nullable', 'string', 'max:300'], 'modules.*.lessons.*.free' => ['boolean'],
-        ])->validate()['modules'];
+            'modules.*.lessons.*.video' => ['nullable', 'url:https', 'max:500'], 'modules.*.lessons.*.meet' => ['nullable', 'url:https', 'max:500'], 'modules.*.lessons.*.at' => ['nullable', 'date'],
+        ], ['url' => __('admin.err.url')])->validate()['modules'];
         $clean = fn (array $t) => array_filter($t) + ['en' => array_values(array_filter($t))[0] ?? '–'];
         session(["admin.modules.{$course['id']}" => array_map(fn ($m) => [
             'title' => $clean($m['title']), 'assignment' => empty($m['assignment']) ? null : $clean($m['assignment']),
-            'lessons' => array_map(fn ($l) => ['title' => $clean($l['title']), 'free' => (bool) ($l['free'] ?? false)], $m['lessons'] ?? []),
+            'lessons' => array_map(fn ($l) => ['title' => $clean($l['title']), 'free' => (bool) ($l['free'] ?? false), 'video' => $l['video'] ?? null, 'meet' => $l['meet'] ?? null, 'at' => $l['at'] ?? null], $m['lessons'] ?? []),
         ], $modules)]);
 
         return redirect(lroute('admin.edit', ['courses', $course['id'], 'tab' => 'curriculum']))->with('done', __('admin.saved'))->with('see', isset($course['added']) ? null : lroute('courses.show', $course['id']).'#curriculum');
@@ -260,7 +280,7 @@ class AdminController extends Controller
 
     public function settings()
     {
-        return view('admin.settings', ['contact' => config('academy.contact'), 'simulators' => config('academy.simulators'), 'hidden' => session('admin.settings.hidden', [])]);
+        return view('admin.settings', ['contact' => config('academy.contact'), 'simulators' => config('academy.simulators'), 'hidden' => session('admin.settings.hidden', []), 'protect' => config('academy.protect'), 'auto' => config('academy.auto_language')]);
     }
 
     public function saveSettings(Request $request)
@@ -268,10 +288,10 @@ class AdminController extends Controller
         $url = ['required', 'url:https'];
         $data = $request->validate([
             'contact.phone' => ['required', 'string', 'max:100'], 'contact.email' => ['required', 'string', 'max:200'], 'contact.address' => ['required', 'string', 'max:300'], 'contact.whatsapp' => $url, 'contact.messenger' => $url,
-            'simulators.*.url' => $url, 'languages' => ['array'], 'languages.*' => [Rule::in(array_keys(config('academy.locales')))],
-        ], ['required' => __('forms.err.required'), 'url' => __('admin.err.url')]);
+            'simulators.*.url' => $url, 'protect.devices' => ['required', 'integer', 'between:1,5'], 'protect.seconds' => ['required', 'integer', 'between:2,30'], 'languages' => ['array'], 'languages.*' => [Rule::in(array_keys(config('academy.locales')))],
+        ], ['required' => __('forms.err.required'), 'url' => __('admin.err.url'), 'integer' => __('admin.err.number'), 'between' => __('admin.err.between')]);
         session(['admin.settings' => [
-            'contact' => $data['contact'],
+            'contact' => $data['contact'], 'protect' => array_map('intval', $data['protect']), 'auto' => $request->boolean('auto'),
             'simulators' => collect($data['simulators'])->map(fn ($s, $k) => [...$s, 'live' => $request->boolean("simulators.$k.live")])->all(),
             'hidden' => array_values(array_diff(array_keys(config('academy.locales')), ['en', ...($data['languages'] ?? [])])),
         ]]);
@@ -283,6 +303,6 @@ class AdminController extends Controller
     {
         session()->forget(['admin', 'learner']);
 
-        return redirect(lroute('admin.overview'))->withoutCookie('aia_closed_notices');
+        return redirect(lroute('admin.overview'))->withoutCookie('tka_closed_notices');
     }
 }

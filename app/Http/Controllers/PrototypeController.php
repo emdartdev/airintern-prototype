@@ -52,6 +52,6 @@ class PrototypeController extends Controller
         }
 
         // Choosing a notice state again brings closed notices back.
-        return isset($data['notices']) ? back()->withoutCookie('aia_closed_notices') : back();
+        return isset($data['notices']) ? back()->withoutCookie('tka_closed_notices') : back();
     }
 }

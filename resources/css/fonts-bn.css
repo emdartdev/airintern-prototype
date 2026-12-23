@@ -1,3 +1,8 @@
-@font-face { font-family: 'Anek Bangla'; font-weight: 700 800; font-display: swap; src: url('@fontsource/anek-bangla/files/anek-bangla-bengali-700-normal.woff2') format('woff2'); }
-@font-face { font-family: 'Hind Siliguri'; font-weight: 400; font-display: swap; src: url('@fontsource/hind-siliguri/files/hind-siliguri-bengali-400-normal.woff2') format('woff2'); }
-@font-face { font-family: 'Hind Siliguri'; font-weight: 700; font-display: swap; src: url('@fontsource/hind-siliguri/files/hind-siliguri-bengali-700-normal.woff2') format('woff2'); }
+/* Bangla pages use Hind Siliguri for everything, Latin words included. */
+@font-face { font-family: 'Hind Siliguri'; font-weight: 400; font-display: swap; unicode-range: U+0951-0952, U+0964-0965, U+0980-09FE, U+1CD0-1CFA, U+200C-200D, U+20B9, U+25CC; src: url('@fontsource/hind-siliguri/files/hind-siliguri-bengali-400-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Hind Siliguri'; font-weight: 700; font-display: swap; unicode-range: U+0951-0952, U+0964-0965, U+0980-09FE, U+1CD0-1CFA, U+200C-200D, U+20B9, U+25CC; src: url('@fontsource/hind-siliguri/files/hind-siliguri-bengali-700-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Hind Siliguri'; font-weight: 400; font-display: swap; unicode-range: U+0000-00FF, U+2000-200B, U+200E-206F, U+20AC, U+2122, U+2191-2193, U+2212; src: url('@fontsource/hind-siliguri/files/hind-siliguri-latin-400-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Hind Siliguri'; font-weight: 700; font-display: swap; unicode-range: U+0000-00FF, U+2000-200B, U+200E-206F, U+20AC, U+2122, U+2191-2193, U+2212; src: url('@fontsource/hind-siliguri/files/hind-siliguri-latin-700-normal.woff2') format('woff2'); }
+/* The numeral 1 in Hind Siliguri is hard to read, so the ten digits come from Noto Sans Bengali (OFL). 2 KB each. */
+@font-face { font-family: 'Bangla Digits'; font-weight: 400; font-display: swap; unicode-range: U+09E6-09EF; src: url('../fonts/bangla-digits-400.woff2') format('woff2'); }
+@font-face { font-family: 'Bangla Digits'; font-weight: 700; font-display: swap; unicode-range: U+09E6-09EF; src: url('../fonts/bangla-digits-700.woff2') format('woff2'); }

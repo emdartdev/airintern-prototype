@@ -249,3 +249,66 @@ course.after_create | Create the course first. Then you can add modules and less
 course.assignments | Assignments | অ্যাসাইনমেন্ট | الواجبات | 作业
 course.assignments_body | One assignment per module. Turn it on inside the module. | প্রতি মডিউলে একটি অ্যাসাইনমেন্ট। মডিউলের ভেতরে এটি চালু করুন। | واجب واحد لكل وحدة. فعّله داخل الوحدة. | 每个模块一份作业，在模块内开启。
 over.chart_day | Day | দিন | اليوم | 日期
+g.protect | Copy protection | কপি সুরক্ষা | حماية المحتوى | 版权保护
+s.student-notices | Student notices | শিক্ষার্থী নোটিশ | إشعارات الطلاب | 学员通知
+s.licences | Licences | লাইসেন্স | التراخيص | 许可
+s.security | Copying attempts | কপি করার চেষ্টা | محاولات النسخ | 复制行为记录
+new.student-notices | New student notice | নতুন শিক্ষার্থী নোটিশ | إشعار جديد للطلاب | 新建学员通知
+f.notice_format | Text or image | লেখা না ছবি | نص أم صورة | 文字或图片
+f.image | Thumbnail image | থাম্বনেল ছবি | صورة مصغرة | 缩略图
+f.image_bn | Image for Bangla visitors | বাংলা ভিজিটরদের জন্য ছবি | صورة لزوار البنغالية | 孟加拉语访客的图片
+f.notice_image | Notice image | নোটিশের ছবি | صورة الإشعار | 通知图片
+f.demo_url | Demo video link | ডেমো ভিডিওর লিংক | رابط الفيديو التعريفي | 介绍视频链接
+f.demo_image | Demo video thumbnail | ডেমো ভিডিওর থাম্বনেল | صورة الفيديو التعريفي | 介绍视频封面
+f.meeting_url | Zoom or Google Meet link | Zoom বা Google Meet লিংক | رابط Zoom أو Google Meet | Zoom 或 Google Meet 链接
+f.recording_url | Recording link | রেকর্ডিংয়ের লিংক | رابط التسجيل | 回放链接
+f.live_in | Next live class, date | পরের লাইভ ক্লাসের তারিখ | تاريخ الحصة المباشرة القادمة | 下次直播课日期
+f.live_time | Next live class, time | পরের লাইভ ক্লাসের সময় | وقت الحصة المباشرة القادمة | 下次直播课时间
+f.for_course | Only for students of | শুধু যে কোর্সের শিক্ষার্থীরা দেখবে | لطلاب هذه الدورة فقط | 仅限此课程学员
+f.show_from | Show from | যেদিন থেকে দেখাবে | يظهر من | 开始显示日期
+f.link_url | Button link | বাটনের লিংক | رابط الزر | 按钮链接
+f.popup | Also open as a popup after log in | লগ ইনের পর পপআপ হিসেবেও দেখাবে | يفتح أيضًا كنافذة بعد تسجيل الدخول | 登录后同时弹窗显示
+f.guard | What happened | কী হয়েছে | ما حدث | 行为
+f.devices | Devices | ডিভাইস | الأجهزة | 设备
+h.image | JPG, PNG or WebP, up to 4 MB. Best size 1280 × 720 px. | JPG, PNG বা WebP, সর্বোচ্চ ৪ MB। সবচেয়ে ভালো মাপ ১২৮০ × ৭২০ px। | JPG أو PNG أو WebP حتى 4 م.ب. أفضل مقاس 1280 × 720 بكسل. | JPG、PNG 或 WebP，最大 4 MB。推荐尺寸 1280 × 720 像素。
+h.notice_popup | Popup: 1080 × 1080 px works best. | পপআপের জন্য ১০৮০ × ১০৮০ px সবচেয়ে ভালো। | للنافذة: 1080 × 1080 بكسل هو الأفضل. | 弹窗推荐 1080 × 1080 像素。
+h.notice_bar | Bar: 1600 × 160 px. Keep the words in the middle, because phones cut the sides. | বারের জন্য ১৬০০ × ১৬০ px। লেখা মাঝখানে রাখুন, ফোনে দুই পাশ কাটা পড়ে। | للشريط: 1600 × 160 بكسل. ضع الكلمات في الوسط لأن الهواتف تقص الجانبين. | 横幅推荐 1600 × 160 像素。文字请放中间，手机会裁掉两侧。
+h.demo | YouTube, Vimeo or MP4. Visitors can watch it before they buy. | YouTube, Vimeo বা MP4। কেনার আগেই সবাই দেখতে পারবে। | YouTube أو Vimeo أو MP4. يمكن للزوار مشاهدته قبل الشراء. | YouTube、Vimeo 或 MP4，访客购买前即可观看。
+h.meeting | Only buyers see this link, in their student area. | শুধু যাঁরা কিনেছেন, তাঁরাই স্টুডেন্ট পোর্টালে এই লিংক পাবেন। | يظهر هذا الرابط للمشترين فقط في حسابهم. | 仅购买者可在学员中心看到此链接。
+h.recording | Only buyers can watch. Use a protected video service for paid classes, not YouTube. | শুধু যাঁরা কিনেছেন, তাঁরা দেখবেন। পেইড ক্লাসে YouTube নয়, সুরক্ষিত ভিডিও সার্ভিস ব্যবহার করুন। | للمشترين فقط. استخدم خدمة فيديو محمية للحصص المدفوعة، لا YouTube. | 仅购买者可观看。付费课程请使用受保护的视频服务，不要用 YouTube。
+img.choose | Choose image | ছবি বেছে নিন | اختر صورة | 选择图片
+img.change | Change image | ছবি বদলান | غيّر الصورة | 更换图片
+img.remove | Remove image | ছবি সরান | أزل الصورة | 移除图片
+img.none | No image yet | এখনও ছবি নেই | لا صورة بعد | 暂无图片
+err.image | Choose a JPG, PNG or WebP image up to 4 MB. | ৪ MB-এর মধ্যে JPG, PNG বা WebP ছবি দিন। | اختر صورة JPG أو PNG أو WebP حتى 4 م.ب. | 请选择不超过 4 MB 的 JPG、PNG 或 WebP 图片。
+err.max | This is too long or too large. | এটি বেশি লম্বা বা বড়। | هذا أطول أو أكبر من المسموح. | 内容过长或文件过大。
+err.demo | Use a YouTube, Vimeo or MP4 link. | YouTube, Vimeo বা MP4 লিংক দিন। | استخدم رابط YouTube أو Vimeo أو MP4. | 请使用 YouTube、Vimeo 或 MP4 链接。
+err.meeting | Use a Zoom or Google Meet link. | Zoom বা Google Meet লিংক দিন। | استخدم رابط Zoom أو Google Meet. | 请使用 Zoom 或 Google Meet 链接。
+err.between | This number is outside the allowed range. | সংখ্যাটি অনুমোদিত সীমার বাইরে। | هذا الرقم خارج النطاق المسموح. | 数字超出允许范围。
+o.format.text | Text | লেখা | نص | 文字
+o.format.image | Image | ছবি | صورة | 图片
+o.kind.module | New module | নতুন মডিউল | وحدة جديدة | 新模块
+o.kind.lesson | Lesson | লেসন | درس | 课时
+o.kind.live | Live class | লাইভ ক্লাস | حصة مباشرة | 直播课
+o.kind.info | Announcement | বিজ্ঞপ্তি | إعلان | 公告
+o.guard.screenshot | Screenshot | স্ক্রিনশট | لقطة شاشة | 截屏
+o.guard.record | Screen recording | স্ক্রিন রেকর্ড | تسجيل الشاشة | 录屏
+o.guard.print | Print | প্রিন্ট | طباعة | 打印
+o.guard.save | Download | ডাউনলোড | تنزيل | 下载
+o.guard.copy | Copy | কপি | نسخ | 复制
+o.guard.inspect | Page tools | পেজের টুল | أدوات الصفحة | 页面工具
+o.status.warned | Warned | সতর্ক করা হয়েছে | تم التحذير | 已警告
+do.warn | Send warning | সতর্কবার্তা পাঠান | أرسل تحذيرًا | 发送警告
+do.block | Block access | অ্যাক্সেস বন্ধ করুন | أوقف الوصول | 停用访问
+do.block_ask | Block access? The student cannot open this product until you allow it again. | অ্যাক্সেস বন্ধ করবেন? আবার চালু না করা পর্যন্ত শিক্ষার্থী এই পণ্য খুলতে পারবেন না। | هل توقف الوصول؟ لن يتمكن الطالب من فتح هذا المنتج حتى تسمح به مجددًا. | 停用访问？在您重新允许之前，学员无法打开此产品。
+do.unblock | Allow again | আবার চালু করুন | اسمح مجددًا | 重新允许
+notice.text_for_image | Describe the image in words | ছবিতে যা আছে, লিখুন | صف الصورة بالكلمات | 用文字描述图片
+notice.alt_hint | People who cannot see the image hear this text. | যাঁরা ছবি দেখতে পান না, তাঁরা এই লেখা শুনবেন। | يسمع هذا النص من لا يستطيع رؤية الصورة. | 看不到图片的人会听到这段文字。
+course.links | Class links | ক্লাসের লিংক | روابط الحصة | 课堂链接
+course.video_link | Recorded class link | রেকর্ডেড ক্লাসের লিংক | رابط الحصة المسجلة | 录播课链接
+course.meet_link | Zoom or Google Meet link | Zoom বা Google Meet লিংক | رابط Zoom أو Google Meet | Zoom 或 Google Meet 链接
+course.live_at | Live class starts | লাইভ ক্লাস শুরু | بداية الحصة المباشرة | 直播开始时间
+set.auto | Open the site in the language of the visitor’s country | ভিজিটরের দেশ অনুযায়ী ভাষা দেখাবে | افتح الموقع بلغة بلد الزائر | 按访客所在国家显示语言
+set.auto_hint | Bangladesh opens in Bangla, Arab countries in Arabic, China in Chinese, all others in English. Visitors can still change it. | বাংলাদেশে বাংলা, আরব দেশে আরবি, চীনে চীনা, বাকি সব দেশে ইংরেজি। ভিজিটর চাইলে ভাষা বদলাতে পারবেন। | بنغلاديش بالبنغالية، والدول العربية بالعربية، والصين بالصينية، وبقية الدول بالإنجليزية. يمكن للزائر تغييرها. | 孟加拉国显示孟加拉语，阿拉伯国家显示阿拉伯语，中国显示中文，其他国家显示英语。访客仍可更改。
+set.devices | Devices per student | একজনের জন্য ডিভাইস | الأجهزة لكل طالب | 每位学员的设备数
+set.seconds | The name moves every, in seconds | নাম কত সেকেন্ড পরপর সরবে | يتحرك الاسم كل، بالثواني | 姓名移动间隔（秒）

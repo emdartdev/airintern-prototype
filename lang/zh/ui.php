@@ -12,8 +12,8 @@ return [
     'footer' => [
         'learn' => '学习', 'academy' => '学院', 'help' => '帮助', 'contact' => '联系我们', 'follow' => '关注我们',
         'intro' => '来自孟加拉国的在线培训，教授旅行社、航空业务和 IT 技能。',
-        'trademark' => 'Sabre、Amadeus 和 Galileo 是其各自所有者的商标。Air Intern Academy 是独立的培训机构。',
-        'copyright' => '© :year Air Intern Academy',
+        'trademark' => 'Sabre、Amadeus 和 Galileo 是其各自所有者的商标。Tiketo Academy 是独立的培训机构。',
+        'copyright' => '© :year Tiketo Academy',
     ],
     'contact' => ['label' => '在线咨询', 'whatsapp' => '通过 WhatsApp 咨询', 'messenger' => '通过 Messenger 咨询'],
     'notice' => ['label' => '通知', 'close' => '关闭通知'],
@@ -27,8 +27,8 @@ return [
     'courses_count' => '{1} :n 门课程|[2,*] :n 门课程',
     'photo' => '此处需要照片：:what', 'photo_size' => '尺寸：:size', 'video' => '此处需要视频：:what',
     'verify' => [
-        'label' => '证书编号', 'button' => '验证证书', 'hint' => '编号印在二维码下方。例如：AIA-7K2M-94QX',
-        'empty' => '请先输入证书编号。', 'invalid' => '编号不完整，格式应为 AIA-XXXX-XXXX。', 'loading' => '正在验证…',
+        'label' => '证书编号', 'button' => '验证证书', 'hint' => '编号印在二维码下方。例如：TKA-7K2M-94QX',
+        'empty' => '请先输入证书编号。', 'invalid' => '编号不完整，格式应为 TKA-XXXX-XXXX。', 'loading' => '正在验证…',
     ],
     'error404' => ['home' => '返回首页', 'title' => '找不到该页面', 'body' => '链接可能已过期或输入有误。请查看课程列表，或返回首页。', 'courses' => '查看全部课程'],
 ];

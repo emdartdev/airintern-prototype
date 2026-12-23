@@ -20,6 +20,7 @@ return array (
     'show' => 'Show courses',
     'none' => 'No course matches these filters',
     'none_body' => 'Remove a filter or search with another word. You can also ask us which course fits you.',
+    'sort_more' => 'More filters',
   ),
   'filter' => 
   array (
@@ -201,4 +202,14 @@ return array (
     1 => '[Sample review] I had to redo one assignment. After that I understood it properly.',
   ),
   'start_any' => 'Start any day',
+  'demo' => 
+  array (
+    'watch' => 'Watch the demo',
+    'label' => 'Demo video',
+    'sample' => '[Sample] The demo video plays here. Add its YouTube, Vimeo or MP4 link in the admin area.',
+  ),
+  'licence' => 
+  array (
+    'note' => 'Licensed to one person. Your name, email and mobile number appear inside it.',
+  ),
 );

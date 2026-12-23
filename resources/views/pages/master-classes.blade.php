@@ -3,11 +3,12 @@
     <ol class="wrap mt-10 pb-section">
         @foreach($classes as $class)
             <li class="border-t-2 border-ink last:border-b-2">
-                <a href="{{ lroute('master-classes.show', $class['slug']) }}" class="group grid gap-x-10 gap-y-4 py-8 sm:grid-cols-[auto_1fr] lg:grid-cols-[auto_1fr_auto] lg:items-center">
+                <a href="{{ lroute('master-classes.show', $class['slug']) }}" class="group grid gap-x-10 gap-y-4 py-8 sm:grid-cols-[auto_1fr] lg:grid-cols-[20rem_auto_1fr_auto] lg:items-center">
+                    <x-thumb :thumb="$class['thumb']" :code="false" class="rounded-md sm:col-span-2 lg:col-span-1" :eager="$loop->first" />
                     <x-date-block :date="$class['date']" />
                     <span><span class="block text-2xl font-extrabold leading-tight group-hover:text-runway group-hover:underline lg:text-3xl">{{ $class['title'] }}</span><span class="mt-2 block">{{ $class['summary'] }}</span>
                         <span class="mt-3 flex flex-wrap gap-x-6 text-slate"><span>{{ digits($class['date']->isoFormat('HH:mm')) }}, {{ tcount('catalog.mc.hours', $class['hours']) }}</span><span>{{ __('ui.format.live') }}</span><span @class(['font-bold text-warning' => $class['seats'] < 5])>{{ tcount('catalog.events.seats', $class['seats']) }}</span></span></span>
-                    <x-price :amount="$class['price']" class="text-3xl sm:col-start-2 lg:col-start-3" />
+                    <x-price :amount="$class['price']" class="text-3xl sm:col-start-2 lg:col-start-4" />
                 </a>
             </li>
         @endforeach

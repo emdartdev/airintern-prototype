@@ -9,7 +9,8 @@
         @else
             <div class="mt-8 grid gap-6 lg:grid-cols-2">
                 @foreach($events as $event)
-                    <article class="flex flex-col rounded-lg border border-line bg-white">
+                    <article class="flex flex-col overflow-hidden rounded-lg border border-line bg-white">
+                        <x-thumb :thumb="$event['thumb']" />
                         <div class="flex gap-5 p-6"><x-date-block :date="$event['date']" />
                             <div><p class="flex flex-wrap gap-x-4 text-sm text-slate"><span class="flex items-center gap-1.5"><x-icon :name="$event['type'] === 'online' ? 'monitor' : 'map-pin'" class="size-4" />{{ __('catalog.events.'.$event['type']) }}</span><span>{{ digits($event['date']->isoFormat('HH:mm')) }}, {{ __('catalog.events.tz') }}</span></p>
                                 <h2 class="mt-2 text-xl!">{{ $event['title'] }}</h2><p class="mt-2 text-slate">{{ $event['summary'] }}</p></div></div>

@@ -107,6 +107,28 @@
   .float { position: fixed; bottom: calc(var(--float-bottom, 1rem) + env(safe-area-inset-bottom)); z-index: 40; }
 }
 
+/* Thumbnails: an uploaded image, or a drawing coloured by its tone. */
+@layer components { .thumb { position: relative; display: block; aspect-ratio: 16 / 9; overflow: hidden; background: var(--t-bg, var(--color-line)); direction: ltr; } }
+.thumb > :is(img, svg) { display: block; width: 100%; height: 100%; object-fit: cover; }
+.thumb-code { position: absolute; inset-inline-start: 0; bottom: 0; background: var(--color-ink); color: var(--color-sign); font-weight: 700; padding: 0.2em 0.6em; font-size: clamp(0.75rem, 9cqw, 1.125rem); border-start-end-radius: var(--radius-sm); }
+.tone-navy{--t-bg:#12296F;--t-a:#fff;--t-b:#5E8EE0;--t-c:#FFC72C;--t-d:#12296F}
+.tone-blue{--t-bg:#5E8EE0;--t-a:#fff;--t-b:#A9C8F5;--t-c:#FFC72C;--t-d:#12296F}
+.tone-sign{--t-bg:#FFC72C;--t-a:#12296F;--t-b:#fff;--t-c:#5E8EE0;--t-d:#A9C8F5}
+.tone-pale{--t-bg:#D6E4FA;--t-a:#12296F;--t-b:#8EB4F2;--t-c:#FFC72C;--t-d:#fff}
+.tone-ink{--t-bg:#0E1B2C;--t-a:#1B2D44;--t-b:#5E8EE0;--t-c:#FFC72C;--t-d:#B4C1D0}
+.tone-term-blue{--t-bg:#5E8EE0;--t-a:#12296F;--t-b:#5E8EE0;--t-c:#FFC72C;--t-d:#A9C8F5}
+.tone-term-sign{--t-bg:#FFC72C;--t-a:#0E1B2C;--t-b:#5E8EE0;--t-c:#FFC72C;--t-d:#B4C1D0}
+
+/* Copy protection. */
+.protected { user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+.protected > * { transition: filter var(--duration-fast); }
+.is-guarded .protected > * { filter: blur(28px); }
+.watermark { position: absolute; inset: 0; z-index: 5; overflow: hidden; pointer-events: none; direction: ltr; }
+.mark { position: absolute; white-space: nowrap; font-weight: 700; font-size: clamp(0.75rem, 1.6vw, 1.0625rem); color: rgb(255 255 255 / 0.62); text-shadow: 0 1px 2px rgb(0 0 0 / 0.7); }
+.mark-page { color: rgb(14 27 44 / 0.17); text-shadow: none; font-size: 1.0625rem; transform: rotate(-14deg); }
+.print-only { display: none; }
+@media print { body:has(.protected) > * { display: none !important; } body:has(.protected)::after { content: '© Tiketo Academy'; } }
+
 /* In the admin the prototype tool sits at the end side, clear of the menu and the save bar. */
 .is-admin .float { left: auto; right: 1rem; }
 [dir='rtl'] .is-admin .float { left: 1rem; right: auto; }
@@ -119,7 +141,7 @@
 
 /* Type samples on /design-system, each in its own script. */
 .sample-head { font-size: var(--text-h2); font-weight: 800; line-height: 1.35; }
-.type-bn .sample-head { font-family: 'Anek Bangla', sans-serif; }
+.type-bn .sample-head { font-family: 'Bangla Digits', 'Hind Siliguri', sans-serif; font-weight: 700; }
 .type-ar .sample-head { font-family: 'IBM Plex Sans Arabic', sans-serif; font-weight: 700; }
 .type-zh-Hans .sample-head { font-family: 'Noto Sans SC Variable', sans-serif; }
 
@@ -131,7 +153,7 @@
   .cert { display: grid; grid-template-columns: 1fr 27cqw; aspect-ratio: 297 / 210; background: var(--color-white); color: var(--color-ink); border: 1px solid var(--color-line); box-shadow: var(--shadow-float); font-size: 1.55cqw; line-height: 1.35; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
   .cert-main { display: flex; flex-direction: column; justify-content: space-between; padding: 5cqw; border-top: 1.6cqw solid var(--color-ink); }
   .cert-main > header { display: flex; align-items: center; justify-content: space-between; font-size: 1.9cqw; font-weight: 700; }
-  .cert-logo { height: 5.4cqw !important; }
+  .cert-logo { height: 8.4cqw !important; }
   .cert-small { color: var(--color-slate); font-size: 1.7cqw; }
   .cert-name { font-size: 6cqw; line-height: 1.15; margin-block: 0.8cqw 2.4cqw; }
   .cert-course { font-family: var(--font-head); font-weight: 800; font-size: 3.2cqw; line-height: 1.2; margin-top: 0.6cqw; }

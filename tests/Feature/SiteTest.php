@@ -12,6 +12,17 @@ use Tests\TestCase;
 
 class SiteTest extends TestCase
 {
+    /** Files uploaded by a test are removed again. */
+    protected function tearDown(): void
+    {
+        foreach (glob(public_path('uploads/*')) as $file) {
+            if (filemtime($file) >= $_SERVER['REQUEST_TIME']) {
+                unlink($file);
+            }
+        }
+        parent::tearDown();
+    }
+
     public static function locales(): array
     {
         return [['en'], ['bn'], ['ar'], ['zh']];
@@ -21,7 +32,7 @@ class SiteTest extends TestCase
     #[DataProvider('locales')]
     public function test_pages_open(string $locale): void
     {
-        $sample = ['course' => 'visa-processing', 'service' => 'web-development', 'class' => 'group-booking', 'event' => 'visa-mistakes', 'ebook' => 'travel-english', 'person' => 'instructor-1', 'story' => 'visa-files', 'category' => 'gds', 'article' => 'what-is-a-pnr', 'status' => 'failed', 'code' => 'AIA-7K2M-94QX', 'lesson' => 2, 'assignment' => 'visa-processing-1', 'section' => 'notices', 'id' => '1'];
+        $sample = ['course' => 'visa-processing', 'service' => 'web-development', 'class' => 'group-booking', 'event' => 'visa-mistakes', 'ebook' => 'travel-english', 'person' => 'instructor-1', 'story' => 'visa-files', 'category' => 'gds', 'article' => 'what-is-a-pnr', 'status' => 'failed', 'code' => 'TKA-7K2M-94QX', 'lesson' => 2, 'assignment' => 'visa-processing-1', 'section' => 'notices', 'id' => '1', 'type' => 'course', 'item' => 'sabre-master-class'];
         $this->withSession(['cart' => ['course:sabre-master-class', 'sim:sabre:standard'], 'prototype' => ['role' => str_contains($locale, 'x') ? 'guest' : 'completed']]);
         $count = 0;
 
@@ -31,7 +42,10 @@ class SiteTest extends TestCase
             if (! $name || $prefix !== $locale || ! in_array('GET', $route->methods()) || str_starts_with($route->getActionName(), 'Closure') || str_starts_with($name, 'storage')) {
                 continue;
             }
-            $html = $this->get(route($name, [...Arr::only($sample, $route->parameterNames()), ...(str_ends_with($name, 'tracks.show') ? ['course' => 'air-ticketing-visa-specialization'] : []), ...(str_contains($name, 'admin.') ? ['as' => 'admin'] : [])]))->assertOk()->getContent();
+            $change = match (true) { // these need something the sample student owns
+                str_ends_with($name, 'student.recording') => ['type' => 'event', 'item' => 'sabre-or-amadeus'], str_ends_with($name, 'student.reader') => ['ebook' => 'gds-command-handbook'], default => [],
+            };
+            $html = $this->get(route($name, [...Arr::only($sample, $route->parameterNames()), ...$change, ...(str_ends_with($name, 'tracks.show') ? ['course' => 'air-ticketing-visa-specialization'] : []), ...(str_contains($name, 'admin.') ? ['as' => 'admin'] : []), ...(str_contains($name, 'student.') ? ['as' => preg_match('/(join|reader|recording)$/', $name) ? 'student' : 'completed'] : [])]))->assertOk()->getContent();
             $this->assertDoesNotMatchRegularExpression('/>\s*(ui|home|course|courses|pages|catalog|info|shop|forms|student|admin)\.[a-z_.-]+\s*</', $html, $name);
             $count++;
         }
@@ -61,15 +75,15 @@ class SiteTest extends TestCase
 
     public function test_notice_and_campaign_disappear_when_off(): void
     {
-        $this->get('/')->assertSee('Year-end offer')->assertSee('Every course, one payment');
+        $this->get('/')->assertSee('Year-end offer:')->assertSee('Every course, one payment');
         $this->withSession(['prototype' => ['notices' => 'off', 'campaign' => 'off']])->get('/')
-            ->assertDontSee('Year-end offer')->assertDontSee('Every course, one payment');
+            ->assertDontSee('Year-end offer:')->assertDontSee('Every course, one payment');
     }
 
     public function test_campaign_shows_ended_state_after_its_date(): void
     {
         $this->travelTo('2027-02-01 00:01');
-        $this->get('/')->assertSee('The All-Access offer has ended')->assertDontSee('Year-end offer');
+        $this->get('/')->assertSee('The All-Access offer has ended')->assertDontSee('Year-end offer:');
     }
 
     public function test_every_course_has_a_full_page_in_every_language(): void
@@ -83,9 +97,9 @@ class SiteTest extends TestCase
 
     public function test_certificate_results(): void
     {
-        $this->get('/verify/AIA-7K2M-94QX')->assertSee('This certificate is real');
-        $this->get('/verify/AIA-9RVK-22DN')->assertSee('was cancelled');
-        $this->get('/verify/AIA-0000-0000')->assertSee('no certificate with this code');
+        $this->get('/verify/TKA-7K2M-94QX')->assertSee('This certificate is real');
+        $this->get('/verify/TKA-9RVK-22DN')->assertSee('was cancelled');
+        $this->get('/verify/TKA-0000-0000')->assertSee('no certificate with this code');
         $this->get('/verify/hello')->assertSee('not a certificate code');
     }
 
@@ -167,19 +181,19 @@ class SiteTest extends TestCase
 
     public function test_admin_notice_reaches_the_public_site(): void
     {
-        $data = ['type' => 'bar', 'style' => 'urgent', 'text' => ['en' => 'Office closed on Friday', 'bn' => 'শুক্রবার অফিস বন্ধ'], 'starts_at' => '2026-01-01T00:00', 'ends_at' => '2099-01-01T00:00', 'enabled' => 1, 'closable' => 1];
+        $data = ['format' => 'text', 'type' => 'bar', 'style' => 'urgent', 'text' => ['en' => 'Office closed on Friday', 'bn' => 'শুক্রবার অফিস বন্ধ'], 'starts_at' => '2026-01-01T00:00', 'ends_at' => '2099-01-01T00:00', 'enabled' => 1, 'closable' => 1];
         $this->admin()->post('/admin/notices', [...$data, 'text' => ['en' => '']])->assertSessionHasErrors('text.en');
         $this->post('/admin/notices', [...$data, 'ends_at' => '2025-01-01T00:00'])->assertSessionHasErrors('ends_at');
         $this->post('/admin/notices', $data)->assertSessionHasNoErrors()->assertRedirect('/admin/notices');
-        $this->get('/')->assertSee('Office closed on Friday')->assertDontSee('Year-end offer');
+        $this->get('/')->assertSee('Office closed on Friday')->assertDontSee('Year-end offer:');
         $this->get('/bn')->assertSee('শুক্রবার অফিস বন্ধ');
         $this->get('/zh')->assertSee('Office closed on Friday');
-        $this->put('/admin/notices/3', [...$data, 'text' => ['en' => 'Open again']]);
+        $this->put('/admin/notices/4', [...$data, 'text' => ['en' => 'Open again']]);
         $this->get('/')->assertSee('Open again');
-        $this->post('/admin/notices/3/off');
-        $this->get('/')->assertDontSee('Open again')->assertSee('Year-end offer');
+        $this->post('/admin/notices/4/off');
+        $this->get('/')->assertDontSee('Open again')->assertSee('Year-end offer:');
         $this->delete('/admin/notices/1');
-        $this->get('/')->assertDontSee('Year-end offer');
+        $this->get('/')->assertDontSee('Year-end offer:');
     }
 
     /** Saving each form unchanged is valid and keeps the public pages working. */
@@ -199,13 +213,14 @@ class SiteTest extends TestCase
                     $options = value($f[1] ?? null);
                     $data[$key] = match ($f[0]) {
                         't4', 't4long', 'lines' => ['en' => 'Test text'], 'agenda' => ['en' => "10:00 One\n11:00 Two"], 'body' => "## Head\nOne\n\nTwo",
-                        'select' => array_key_first($options), 'number' => 5, 'toggle' => 1, 'day', 'date' => today()->addDay()->toDateString(), 'time' => '10:00', 'email' => 'a@b.co',
+                        'select' => array_key_first($options), 'number' => 5, 'toggle' => 1, 'day', 'date' => today()->addDay()->toDateString(), 'time' => '10:00', 'email' => 'a@b.co', 'image' => \Illuminate\Http\UploadedFile::fake()->image('t.png'), 'url' => 'https://example.com/x', 'demo' => 'https://youtu.be/abcdefghijk', 'meeting' => 'https://zoom.us/j/1',
                         'datetime' => $key === 'starts_at' ? '2026-01-01T00:00' : '2099-01-01T00:00', default => 'TEST',
                     };
                 }
                 $this->{$step === 'store' ? 'post' : 'put'}("/admin/$name".($step === 'store' ? '' : '/'.$row['id']), $data)->assertSessionHasNoErrors()->assertRedirect("/admin/$name");
                 if ($see = session('see')) {
                     $this->get($see)->assertOk();
+                    $this->get('/admin?as=admin')->assertOk();
                 }
             }
         }
@@ -227,14 +242,68 @@ class SiteTest extends TestCase
 
     public function test_admin_decisions_reach_student_and_verify_page(): void
     {
-        $this->admin()->post('/admin/certificates/AIA-7K2M-94QX/revoke')->assertRedirect();
-        $this->get('/verify/AIA-7K2M-94QX')->assertSee(__('info.verify.revoked'));
+        $this->admin()->post('/admin/certificates/TKA-7K2M-94QX/revoke')->assertRedirect();
+        $this->get('/verify/TKA-7K2M-94QX')->assertSee(__('info.verify.revoked'));
         $this->post('/admin/reviews/sabre-master-class-3/decision', ['decision' => 'changes'])->assertSessionHasErrors('feedback');
         $this->post('/admin/reviews/sabre-master-class-3/decision', ['decision' => 'changes', 'feedback' => 'Fix the tax line'])->assertRedirect('/admin/reviews');
         $this->get('/student/assignments/sabre-master-class-3?as=student')->assertSee('Fix the tax line');
         $modules = [['title' => ['en' => 'Only module'], 'assignment' => null, 'lessons' => [['title' => ['en' => 'Only lesson'], 'free' => true]]]];
         $this->admin()->post('/admin/courses/visa-processing/curriculum', ['modules' => json_encode($modules)])->assertSessionHasNoErrors();
         $this->get('/courses/visa-processing')->assertSee('Only module')->assertSee('Only lesson');
+    }
+
+    public function test_language_follows_the_country_until_the_visitor_chooses(): void
+    {
+        $this->get('/courses?country=BD')->assertRedirect('/bn/courses')->assertCookie('tka_language', 'bn');
+        $this->get('/?country=SA')->assertRedirect('/ar');
+        $this->get('/?country=GB')->assertOk();
+        $this->withHeaders(['CF-IPCountry' => 'BD'])->get('/ebooks')->assertRedirect('/bn/ebooks');
+        $this->get('/ar/ebooks')->assertOk(); // a shared link keeps its language
+        $this->get('/prototype')->assertOk();
+        $this->withHeaders(['CF-IPCountry' => 'BD', 'referer' => url('/bn/ebooks')])->get('/ebooks')->assertOk()->assertCookie('tka_language', 'en');
+        $this->withCookie('tka_language', 'en')->withHeaders(['CF-IPCountry' => 'BD', 'referer' => ''])->get('/ebooks')->assertOk();
+    }
+
+    public function test_image_notice_and_uploaded_thumbnail(): void
+    {
+        $this->get('/')->assertSee('demo/offer-en.webp');
+        $this->get('/bn')->assertSee('demo/offer-bn.webp');
+        $data = ['format' => 'image', 'type' => 'popup', 'style' => 'info', 'text' => ['en' => 'New batch poster'], 'starts_at' => '2026-01-01T00:00', 'ends_at' => '2099-01-01T00:00', 'enabled' => 1];
+        $this->admin()->post('/admin/notices', $data)->assertSessionHasErrors('image');
+        $this->post('/admin/notices', [...$data, 'image' => \Illuminate\Http\UploadedFile::fake()->create('x.svg', 5, 'image/svg+xml')])->assertSessionHasErrors('image');
+        $this->post('/admin/notices', [...$data, 'image' => \Illuminate\Http\UploadedFile::fake()->image('poster.png')])->assertSessionHasNoErrors();
+        $this->get('/')->assertSee('New batch poster')->assertSee('uploads/');
+    }
+
+    public function test_links_and_recordings_reach_buyers_only(): void
+    {
+        foreach (['/courses/sabre-master-class', '/master-classes/reissue-refund-day', '/webinars-seminars/first-job-in-ticketing'] as $url) {
+            $this->get($url)->assertOk()->assertDontSee('zoom.us')->assertDontSee('meet.google.com');
+        }
+        $this->get('/student/live/course/sabre-master-class')->assertRedirect('/login');
+        $this->get('/student/live/course/sabre-master-class?as=student')->assertSee('zoom.us');
+        $this->get('/student/live/class/group-booking')->assertNotFound();
+        $this->get('/student/library/visa-file-guide/3')->assertSee('student@example.com')->assertSee('01700000000');
+        $this->get('/student/library/travel-english')->assertNotFound();
+        $this->get('/student/live/ebook/visa-file-guide')->assertNotFound(); // no link yet
+        $this->withSession(['admin' => ['ebooks' => ['changed' => ['visa-file-guide' => ['meeting_url' => 'https://zoom.us/j/77']]]]])->get('/student/live/ebook/visa-file-guide?as=student')->assertSee('zoom.us/j/77');
+    }
+
+    public function test_copying_attempt_is_saved_and_access_can_be_blocked(): void
+    {
+        $this->withSession(['prototype' => ['role' => 'student']])->postJson('/student/guard', ['type' => 'screenshot', 'item' => 'course:visa-processing'])->assertNoContent();
+        $this->postJson('/student/guard', ['type' => 'other', 'item' => 'x'])->assertUnprocessable();
+        $this->admin()->get('/admin/security')->assertSee('Sample student');
+        $this->post('/admin/licences/L-4F7Q-VSA/block')->assertRedirect();
+        $this->get('/student/learning/visa-processing?as=student')->assertRedirect('/student/licences');
+    }
+
+    public function test_student_notice_goes_to_students_of_that_course(): void
+    {
+        $this->admin()->post('/admin/student-notices', ['title' => ['en' => 'Lesson nine is open'], 'text' => ['en' => 'Watch it today'], 'kind' => 'lesson', 'course' => 'travel-accounting', 'in' => today()->toDateString(), 'enabled' => 1])->assertSessionHasNoErrors();
+        $this->get('/student/notices?as=completed')->assertSee('Lesson nine is open');
+        $this->get('/student/notices?as=student')->assertDontSee('Lesson nine is open');
+        $this->get('/?as=guest')->assertDontSee('Lesson nine is open');
     }
 
     /** Every link on /prototype opens in English and Arabic. */

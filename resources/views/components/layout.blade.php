@@ -12,7 +12,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>{{ $title ? "$title | Air Intern Academy" : 'Air Intern Academy' }}</title>
+    <title>{{ $title ? "$title | Tiketo Academy" : 'Tiketo Academy' }}</title>
     @if($description)<meta name="description" content="{{ $description }}">@endif
     <meta name="theme-color" content="#0E1B2C">
     <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -20,7 +20,7 @@
         @foreach($locales as $code => $l)<link rel="alternate" hreflang="{{ $l['html'] }}" href="{{ lroute($base, $params, $code) }}">
         @endforeach
     @endif
-    <link rel="preload" as="font" type="font/woff2" crossorigin href="{{ Vite::asset('node_modules/@fontsource-variable/overpass/files/overpass-latin-wght-normal.woff2') }}">
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="{{ Vite::asset($locale === 'bn' ? 'node_modules/@fontsource/hind-siliguri/files/hind-siliguri-bengali-700-normal.woff2' : 'node_modules/@fontsource-variable/overpass/files/overpass-latin-wght-normal.woff2') }}">
     @vite(array_filter([$locale === 'en' ? null : "resources/css/fonts-$locale.css", 'resources/css/app.css', 'resources/js/app.js']))
 </head>
 <body @class(['has-buybar' => $buybar, 'is-admin' => $bare])>

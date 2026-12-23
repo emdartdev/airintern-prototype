@@ -8,8 +8,8 @@
 */
 
 $finished = [
-    'sabre-master-class' => ['watched' => 24, 'work' => ['approved', 'approved', 'approved', 'approved'], 'certificate' => 'AIA-7K2M-94QX'],
-    'visa-processing' => ['watched' => 12, 'work' => ['approved', 'approved', 'approved'], 'certificate' => 'AIA-3TPW-8HLC'],
+    'sabre-master-class' => ['watched' => 24, 'work' => ['approved', 'approved', 'approved', 'approved'], 'certificate' => 'TKA-7K2M-94QX'],
+    'visa-processing' => ['watched' => 12, 'work' => ['approved', 'approved', 'approved'], 'certificate' => 'TKA-3TPW-8HLC'],
     'travel-accounting' => ['watched' => 3, 'work' => ['approved', 'todo', 'todo'], 'due' => [1 => 5, 2 => 19]],
 ];
 
@@ -22,16 +22,20 @@ return [
         'completed' => $finished,
         'affiliate' => $finished,
     ],
+    'buyer' => ['email' => 'student@example.com', 'phone' => '01700000000'], // printed on videos, ebooks and files
+    'classes' => ['reissue-refund-day'], // master classes bought
+    'events' => ['first-job-in-ticketing', 'sabre-or-amadeus'], // webinars joined
+    'devices' => [['name' => 'Chrome, Windows', 'days' => 0], ['name' => 'Chrome, Android', 'days' => 2]],
     'position' => 252, // seconds into the current video
     'ebooks' => ['gds-command-handbook' => 34, 'visa-file-guide' => 1], // page reached
     'resources' => ['sales-tracker', 'sabre-sheet', 'visa-checklist'],
     'simulators' => ['sabre' => ['plan' => 'standard', 'left' => 62, 'total' => 100, 'in' => 6]],
     'orders' => [
-        ['number' => 'AIA-10482', 'days' => 3, 'item' => 'sim:sabre:standard', 'status' => 'paid', 'method' => 'bKash'],
-        ['number' => 'AIA-10477', 'days' => 4, 'item' => 'ebook:travel-english', 'status' => 'pending', 'method' => 'Nagad'],
-        ['number' => 'AIA-10311', 'days' => 40, 'item' => 'bundle:yearly', 'status' => 'paid', 'method' => 'bKash'],
-        ['number' => 'AIA-10290', 'days' => 46, 'item' => 'resource:group-deadlines', 'status' => 'refunded', 'method' => 'Card'],
-        ['number' => 'AIA-10204', 'days' => 62, 'item' => 'course:sabre-master-class', 'status' => 'paid', 'method' => 'bKash'],
+        ['number' => 'TKA-10482', 'days' => 3, 'item' => 'sim:sabre:standard', 'status' => 'paid', 'method' => 'bKash'],
+        ['number' => 'TKA-10477', 'days' => 4, 'item' => 'ebook:travel-english', 'status' => 'pending', 'method' => 'Nagad'],
+        ['number' => 'TKA-10311', 'days' => 40, 'item' => 'bundle:yearly', 'status' => 'paid', 'method' => 'bKash'],
+        ['number' => 'TKA-10290', 'days' => 46, 'item' => 'resource:group-deadlines', 'status' => 'refunded', 'method' => 'Card'],
+        ['number' => 'TKA-10204', 'days' => 62, 'item' => 'course:sabre-master-class', 'status' => 'paid', 'method' => 'bKash'],
     ],
     'subscriptions' => [
         ['item' => 'sim:sabre:standard', 'in' => 6],

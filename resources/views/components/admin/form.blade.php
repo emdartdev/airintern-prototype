@@ -1,6 +1,6 @@
 {{-- Admin form that really posts. Shows server errors, language tabs and a loading state. --}}
 @props(['action', 'method' => 'POST', 'button' => null, 'languages' => true, 'cancel' => null])
-<form method="post" action="{{ $action }}" novalidate x-data="{ lang: 'en', busy: false }" @submit="busy = true" @pageshow.window="busy = false" {{ $attributes->class('max-w-3xl') }}>
+<form method="post" enctype="multipart/form-data" action="{{ $action }}" novalidate x-data="{ lang: 'en', busy: false }" @submit="busy = true" @pageshow.window="busy = false" {{ $attributes->class('max-w-3xl') }}>
     @csrf @method($method)
     @if($errors->any())<p role="alert" class="mb-5 flex items-center gap-2 rounded-md bg-error-tint px-4 py-3 font-bold text-error"><x-icon name="triangle-alert" />{{ __('admin.errors') }}</p>@endif
     @if($languages)<x-admin.languages class="mb-5" />@endif

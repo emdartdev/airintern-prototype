@@ -1,4 +1,4 @@
-# Air Intern Academy
+# Tiketo Academy
 
 Clickable website prototype. Needs PHP 8.3 or newer, Composer and Node 22 or newer. No database.
 

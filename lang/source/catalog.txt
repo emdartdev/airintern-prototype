@@ -133,3 +133,8 @@ review.0 | [Sample review] The lessons are short and the examples come from real
 review.1 | [Sample review] I had to redo one assignment. After that I understood it properly. | [নমুনা রিভিউ] একটি অ্যাসাইনমেন্ট আবার করতে হয়েছে। এরপর বিষয়টি ভালোভাবে বুঝেছি। | [تقييم تجريبي] اضطررت لإعادة أحد الواجبات، ثم فهمت الموضوع جيدًا. | [示例评价] 有一份作业需要重做，之后我才真正弄懂。
 start_any | Start any day | যেকোনো দিন শুরু করা যায় | ابدأ في أي يوم | 随时开始
 sims.item | :name simulator, :plan plan | :name সিমুলেটর, :plan প্ল্যান | محاكي :name، خطة :plan | :name 模拟器，:plan 套餐
+demo.watch | Watch the demo | ডেমো ভিডিও দেখুন | شاهد الفيديو التعريفي | 观看介绍视频
+demo.label | Demo video | ডেমো ভিডিও | فيديو تعريفي | 介绍视频
+demo.sample | [Sample] The demo video plays here. Add its YouTube, Vimeo or MP4 link in the admin area. | [নমুনা] ডেমো ভিডিও এখানে চলবে। অ্যাডমিন থেকে YouTube, Vimeo বা MP4 লিংক যোগ করুন। | [نموذج] يعمل الفيديو التعريفي هنا. أضف رابط YouTube أو Vimeo أو MP4 من لوحة الإدارة. | [示例] 介绍视频在此播放。请在管理后台添加 YouTube、Vimeo 或 MP4 链接。
+licence.note | Licensed to one person. Your name, email and mobile number appear inside it. | লাইসেন্স একজনের জন্য। এর ভেতরে আপনার নাম, ইমেইল ও মোবাইল নম্বর থাকবে। | ترخيص لشخص واحد. يظهر اسمك وبريدك ورقم هاتفك داخله. | 仅授权一人使用，内容中会显示您的姓名、邮箱和手机号。
+courses.sort_more | More filters | আরও ফিল্টার | مزيد من الفلاتر | 更多筛选

@@ -1,7 +1,7 @@
 @php($roles = ['guest' => 'Guest', 'student' => 'Student', 'completed' => 'Completed', 'affiliate' => 'Affiliate', 'admin' => 'Admin'])
 <x-layout title="Every screen" bare>
     <main id="main" tabindex="-1" class="outline-none">
-        <header class="on-ink"><div class="wrap pt-6 pb-10"><a href="{{ lroute('home') }}" class="inline-flex min-h-11 items-center"><x-logo reversed class="h-9" /></a>
+        <header class="on-ink"><div class="wrap pt-6 pb-10"><a href="{{ lroute('home') }}" class="inline-flex min-h-11 items-center"><x-logo reversed class="h-14" /></a>
             <h1 class="mt-8 text-h2!">Every screen and state</h1>
             <p class="lead mt-3 text-ink-muted">Each link switches to the right role by itself. Forms, cart and admin changes are kept in this browser session only.</p>
             <nav aria-label="Language of the links" class="mt-6 flex flex-wrap items-center gap-2"><span class="me-2">Open screens in</span>@foreach(config('academy.locales') as $code => $l)<a href="{{ route('prototype.index', $code === 'en' ? [] : ['lang' => $code]) }}" lang="{{ $l['html'] }}" @if($code === $lang) aria-current="true" @endif class="flex min-h-11 items-center rounded-md border border-ink-line px-4 aria-[current]:border-sign aria-[current]:font-bold aria-[current]:text-sign">{{ $l['label'] }}</a>@endforeach</nav>

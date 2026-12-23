@@ -6,7 +6,7 @@
 */
 
 return [
-    'name' => 'Air Intern Academy',
+    'name' => 'Tiketo Academy',
 
     // Only set by scripts/static/export.mjs: the address of the static demo.
     'static_url' => env('STATIC_URL'),
@@ -18,6 +18,19 @@ return [
         'ar' => ['label' => 'العربية', 'html' => 'ar', 'dir' => 'rtl'],
         'zh' => ['label' => '中文', 'html' => 'zh-Hans', 'dir' => 'ltr'],
     ],
+
+    // First visit: the visitor's country picks the language. Other countries get English.
+    // The country comes from a header that the server or CDN adds, for example Cloudflare's CF-IPCountry.
+    'auto_language' => true,
+    'country_header' => env('COUNTRY_HEADER', 'CF-IPCountry'),
+    'country_language' => [
+        'BD' => 'bn',
+        ...array_fill_keys(['SA', 'AE', 'QA', 'KW', 'OM', 'BH', 'JO', 'LB', 'IQ', 'SY', 'YE', 'PS', 'EG', 'SD', 'LY', 'TN', 'DZ', 'MA', 'MR'], 'ar'),
+        ...array_fill_keys(['CN', 'TW', 'HK', 'MO'], 'zh'),
+    ],
+
+    // Copy protection: devices per licence, and how often the name moves on a video.
+    'protect' => ['devices' => 2, 'seconds' => 5],
 
     // PLACEHOLDERS: replace every value in this block before launch.
     'contact' => [

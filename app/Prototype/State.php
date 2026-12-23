@@ -11,7 +11,7 @@ class State
     public const OPTIONS = [
         'role' => ['guest', 'student', 'completed', 'affiliate', 'admin'],
         'campaign' => ['on', 'off'],
-        'notices' => ['bar', 'popup', 'off'],
+        'notices' => ['image', 'popup', 'bar', 'off'],
     ];
 
     public function get(string $key): string
@@ -36,11 +36,11 @@ class State
         return $this->get('campaign') === 'on';
     }
 
-    /** "popup" shows the bar and the popup together. */
+    /** "image" and "popup" show the bar together with that kind of popup. */
     public function showsNotice(string $type): bool
     {
         $state = $this->get('notices');
 
-        return $state === 'popup' || $state === $type;
+        return $state !== 'off' && ($type === 'bar' || $state !== 'bar');
     }
 }

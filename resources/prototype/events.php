@@ -3,7 +3,7 @@
 /* PLACEHOLDERS. 'in' is days from today; a negative number is a past event. */
 
 return [
-    'first-job-in-ticketing' => ['type' => 'online', 'in' => 6, 'time' => '20:00', 'minutes' => 75, 'seats' => 48, 'price' => 0, 'team' => 'instructor-1',
+    'first-job-in-ticketing' => ['meeting_url' => 'https://meet.google.com/xxx-xxxx-xxx', 'type' => 'online', 'in' => 6, 'time' => '20:00', 'minutes' => 75, 'seats' => 48, 'price' => 0, 'team' => 'instructor-1',
         'title' => t4('Your first job in ticketing: what to prepare', 'টিকেটিংয়ে প্রথম চাকরি: যেভাবে প্রস্তুতি নেবেন', 'أول وظيفة في التذاكر: كيف تستعد', '第一份票务工作：如何准备'),
         'summary' => t4('What the desk does, which skills to learn first and what an interview looks like.', 'ডেস্কে কী কাজ, কোন দক্ষতা আগে শিখবেন, ইন্টারভিউ কেমন হয়।', 'ماذا يفعل المكتب وأي المهارات تتعلم أولاً وكيف تكون المقابلة.', '柜台做什么、先学哪些技能、面试是什么样的。'),
         'points' => [t4('A normal day on a ticketing desk', 'টিকেটিং ডেস্কের একটি সাধারণ দিন', 'يوم عادي في مكتب التذاكر', '票务柜台的一天'), t4('Skills to learn in your first three months', 'প্রথম তিন মাসে যা শিখবেন', 'مهارات أول ثلاثة أشهر', '前三个月要学的技能'), t4('Questions and answers', 'প্রশ্ন ও উত্তর', 'أسئلة وأجوبة', '问答')]],

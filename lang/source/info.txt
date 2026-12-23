@@ -1,4 +1,4 @@
-services.lead | Air Intern Academy also works for travel agencies. Choose a service, tell us what you need, and we send a quote. | Air Intern Academy ট্রাভেল এজেন্সির জন্যও কাজ করে। একটি সার্ভিস বেছে নিন, কী দরকার জানান, আমরা খরচের হিসাব পাঠাব। | تعمل Air Intern Academy مع وكالات السفر أيضًا. اختر خدمة وأخبرنا بما تحتاجه وسنرسل لك عرض سعر. | Air Intern Academy 也为旅行社提供服务。选择服务并告诉我们需求，我们会发送报价。
+services.lead | Tiketo Academy also works for travel agencies. Choose a service, tell us what you need, and we send a quote. | Tiketo Academy ট্রাভেল এজেন্সির জন্যও কাজ করে। একটি সার্ভিস বেছে নিন, কী দরকার জানান, আমরা খরচের হিসাব পাঠাব। | تعمل Tiketo Academy مع وكالات السفر أيضًا. اختر خدمة وأخبرنا بما تحتاجه وسنرسل لك عرض سعر. | Tiketo Academy 也为旅行社提供服务。选择服务并告诉我们需求，我们会发送报价。
 services.get | What you get | যা যা পাবেন | ما ستحصل عليه | 您将获得
 services.how | How we work | যেভাবে কাজ করি | كيف نعمل | 合作流程
 services.step.0 | You send the form | আপনি ফর্ম পাঠান | ترسل النموذج | 您提交表单
@@ -41,7 +41,7 @@ consult.done | Your consultation is booked | আপনার পরামর্�
 consult.done_body | An advisor will call the number you gave. If you cannot make it, message us on WhatsApp. | আপনার দেওয়া নম্বরে একজন পরামর্শক ফোন করবেন। সময় না হলে WhatsApp-এ জানান। | سيتصل بك مستشار على الرقم الذي أدخلته. إن تعذّر عليك الموعد فراسلنا عبر WhatsApp. | 顾问会拨打您提供的号码。如时间有变，请通过 WhatsApp 告知我们。
 verify.title | Verify a certificate | সার্টিফিকেট যাচাই করুন | تحقق من شهادة | 验证证书
 verify.valid | This certificate is real | সার্টিফিকেটটি আসল | هذه الشهادة حقيقية | 该证书真实有效
-verify.valid_body | Air Intern Academy issued it to the person named below. | নিচের নামের ব্যক্তিকে Air Intern Academy এটি দিয়েছে। | أصدرتها Air Intern Academy للشخص المذكور أدناه. | 由 Air Intern Academy 颁发给以下人员。
+verify.valid_body | Tiketo Academy issued it to the person named below. | নিচের নামের ব্যক্তিকে Tiketo Academy এটি দিয়েছে। | أصدرتها Tiketo Academy للشخص المذكور أدناه. | 由 Tiketo Academy 颁发给以下人员。
 verify.missing | We have no certificate with this code | এই কোডে কোনো সার্টিফিকেট নেই | لا توجد لدينا شهادة بهذا الرمز | 没有找到此编号的证书
 verify.missing_body | Check each letter and number again. The letter O and the number 0 are easy to mix up. If the code is correct, this certificate is not from us. | প্রতিটি অক্ষর ও সংখ্যা আবার মিলিয়ে দেখুন। O অক্ষর আর 0 সংখ্যা গুলিয়ে যেতে পারে। কোড ঠিক থাকলে সার্টিফিকেটটি আমাদের দেওয়া নয়। | راجع كل حرف ورقم. من السهل الخلط بين الحرف O والرقم 0. إن كان الرمز صحيحًا فهذه الشهادة ليست صادرة عنا. | 请逐一核对字母和数字，字母 O 和数字 0 容易混淆。如果编号无误，则该证书并非由我们颁发。
 verify.revoked | This certificate was cancelled | সার্টিফিকেটটি বাতিল করা হয়েছে | أُلغيت هذه الشهادة | 该证书已被撤销
