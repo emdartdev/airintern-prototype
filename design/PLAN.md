@@ -64,6 +64,7 @@ Definition of done for a page: four languages, looked at in a browser at 360 and
 - A course or team member that other content uses cannot be deleted in the admin; it can be set to Draft.
 - New courses made in the admin stay drafts, because a public course page needs full content.
 - Admin lists are tables from 1280px and blocks below that, so nothing scrolls sideways.
+- Watching the recording of a live class counts toward the 95% (owner, 23 December 2026).
 - Certificate rules in the course editor show the form only. The rule used is `Learner::PASS`.
 - `/prototype` and `/design-system` are in English because visitors never see them.
 

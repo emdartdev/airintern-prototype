@@ -61,7 +61,7 @@ Text shown in four languages: a JSON column (`{"en": "", "bn": "", "ar": "", "zh
 
 `*` = one text per language. Save times in UTC and show them in Asia/Dhaka.
 
-Certificate rule: at least 95% of videos watched, every assignment submitted, every assignment approved. In the prototype it is `Learner::PASS`.
+Certificate rule: at least 95% of videos watched, every assignment submitted, every assignment approved. Every live class is recorded, and watching the recording counts as watching the lesson (owner's decision, 23 December 2026). In the prototype it is `Learner::PASS`.
 
 ## 3. Components
 
