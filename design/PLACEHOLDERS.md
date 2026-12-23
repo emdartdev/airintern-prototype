@@ -21,7 +21,6 @@ Nothing here is a real fact. Text in `[brackets]` is also visible on the pages.
 | Student, order and affiliate samples | `student.php`, `admin.php` |
 
 ## Confirm with the owner
-- All-Access includes new courses.
 - One-day master classes are a separate product from the GDS courses named "Master Class".
 - Teaching language of each course.
 

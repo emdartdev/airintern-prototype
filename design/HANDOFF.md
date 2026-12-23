@@ -63,6 +63,8 @@ Text shown in four languages: a JSON column (`{"en": "", "bn": "", "ar": "", "zh
 
 Certificate rule: at least 95% of videos watched, every assignment submitted, every assignment approved. Every live class is recorded, and watching the recording counts as watching the lesson (owner's decision, 23 December 2026). In the prototype it is `Learner::PASS`.
 
+All-Access rule: an active plan opens every published course, including courses added after the purchase, until the plan ends (owner's decision, 23 December 2026). So check the plan when a student opens a course; do not copy a fixed list of courses at purchase.
+
 ## 3. Components
 
 All in `resources/views/components`. Each file starts with a comment that explains it.
