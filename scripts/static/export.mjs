@@ -31,7 +31,7 @@ function read(url, role) {
     query.delete('as');
     if (query.get('notices') === 'image') query.delete('notices');
     const country = { BD: '/bn', SA: '/ar' }[query.get('country')] ?? '';
-    if (country) path = country + (path === '/' ? '' : path);
+    if (country && !/^\/(bn|ar|zh)(\/|$)/.test(path)) path = country + (path === '/' ? '' : path);
     query.delete('country'); // the server would redirect to this language
     if (query.get('campaign') === 'on') query.delete('campaign');
     [...query].forEach(([k, v]) => v === '' && query.delete(k));
