@@ -7,6 +7,7 @@ const digits = new Intl.NumberFormat(document.documentElement.lang === 'bn' ? 'b
 Alpine.data('countdown', (endsAt) => ({
     left: Math.max(0, endsAt - Date.now()),
     init() {
+        if (!this.left) return; // already over: a reload would only repeat
         const timer = setInterval(() => {
             this.left = Math.max(0, endsAt - Date.now());
             if (!this.left) { clearInterval(timer); location.reload(); }

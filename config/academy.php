@@ -8,6 +8,9 @@
 return [
     'name' => 'Air Intern Academy',
 
+    // Only set by scripts/static/export.mjs: the address of the static demo.
+    'static_url' => env('STATIC_URL'),
+
     // English has no URL prefix. The others use /bn, /ar and /zh.
     'locales' => [
         'en' => ['label' => 'English', 'html' => 'en', 'dir' => 'ltr'],
