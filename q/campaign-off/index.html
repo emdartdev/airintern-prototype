@@ -1,0 +1,751 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tiketo Academy</title>
+<meta name="description" content="Online courses for travel agency and aviation jobs: Sabre, Amadeus, Galileo, air ticketing, visa processing and IT skills.">    <meta name="theme-color" content="#0E1B2C">
+<link rel="icon" href="/airintern-prototype/favicon.svg" type="image/svg+xml">
+
+
+
+
+<link rel="preload" as="font" type="font/woff2" crossorigin href="https://emdartdev.github.io/airintern-prototype/build/assets/overpass-latin-wght-normal-qAR8M_co.woff2">
+<link rel="preload" as="style" href="https://emdartdev.github.io/airintern-prototype/build/assets/app-CPyN7Us7.css" /><link rel="modulepreload" as="script" href="https://emdartdev.github.io/airintern-prototype/build/assets/app-0lrdRxPT.js" /><link rel="stylesheet" href="https://emdartdev.github.io/airintern-prototype/build/assets/app-CPyN7Us7.css" /><script type="module" src="https://emdartdev.github.io/airintern-prototype/build/assets/app-0lrdRxPT.js"></script><meta name="robots" content="noindex"><script>window.demo={"base":"/airintern-prototype","role":"guest","lang":"","path":"/","add":null}</script><script src="/airintern-prototype/static.js" defer></script></head>
+<body class="">
+<a href="#main" class="btn btn-primary fixed start-4 top-2 z-50 -translate-y-24 focus:translate-y-0">Skip to content</a>
+<aside aria-label="Notice" class="notice-offer no-print" x-data="notice('1')" x-show="open">
+<div class="wrap flex items-center gap-3 py-1">
+<svg aria-hidden="true" class="shrink-0 size-5 max-sm:hidden"  xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z" /> <circle cx="7.5" cy="7.5" r=".5" fill="currentColor" /> </svg>
+<p class="grow py-1.5 text-sm leading-snug">
+Year-end offer: one payment opens every course until 31 January.
+<a class="whitespace-nowrap font-bold underline underline-offset-4 sm:ms-2" href="/airintern-prototype/all-access/">See the offer</a>                </p>
+<button type="button" @click="close" class="-me-3 grid size-11 shrink-0 place-items-center" aria-label="Close notice"><svg aria-hidden="true" class="shrink-0 size-5"  xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M18 6 6 18" /> <path d="m6 6 12 12" /> </svg>
+</button>            </div>
+</aside>
+<header class="on-ink no-print sticky top-0 z-30">
+<div class="wrap flex h-16 items-center gap-1 xl:h-18">
+<a href="/airintern-prototype/" class="me-auto flex h-11 items-center xl:me-4"><svg class="h-10 w-auto h-11 xl:h-12" viewBox="0 0 2000 871" width="92" height="40" role="img" aria-label="Tiketo Academy" fill-rule="evenodd">
+<path fill="#FFFFFF" d="M22 0H378Q390 0 390 12V20A78 78 0 0 0 390 122V130Q390 142 378 142H257V509Q257 527 239 527H151Q133 527 133 509V142H22Q0 142 0 120V104A33 33 0 0 0 0 38V22Q0 0 22 0ZM412 166H486Q504 166 504 184V509Q504 527 486 527H412Q394 527 394 509V184Q394 166 412 166ZM571 0H645Q663 0 663 18V302L775 179Q787 166 803 166H909Q925 166 915 178L801 303L934 516Q940 527 926 527H823Q806 527 797 513L721 392L663 457V509Q663 527 645 527H571Q553 527 553 509V18Q553 0 571 0ZM1316 387H1068A79 79 0 0 0 1201 406L1273 470A185.5 185.5 0 1 1 1316 387ZM1063 316H1208A79 79 0 0 0 1063 316ZM1412 66H1486Q1504 66 1504 84V166H1585Q1603 166 1603 184V243Q1603 261 1585 261H1504V385A42 42 0 0 0 1546 427H1585Q1603 427 1603 445V509Q1603 527 1585 527H1536A142 142 0 0 1 1394 385V261H1360Q1342 261 1342 243V184Q1342 166 1360 166H1394V84Q1394 66 1412 66ZM1629.5 347A185.25 185.25 0 0 1 2000 347A185.25 185.25 0 0 1 1629.5 347ZM1736.5 347A78.5 78.5 0 0 0 1893.5 347A78.5 78.5 0 0 0 1736.5 347Z"/>
+<path fill="#A9C8F5" d="M5 869L87 642H151L233 869H174L161 829H76L63 869ZM91 786H147L119 703ZM539 719H478C469 700 452 690 430 690C396 690 373 716 373 755C373 795 396 821 430 821C452 821 469 810 478 791H539C527 839 485 871 432 871C365 871 317 822 317 755C317 688 365 639 432 639C485 639 527 671 539 719ZM623 869L705 642H769L851 869H792L779 829H694L681 869ZM709 786H765L737 703ZM935 642H1020C1093 642 1139 687 1139 755S1093 869 1020 869H935ZM990 689V822H1017C1059 822 1083 798 1083 755S1059 689 1017 689ZM1223 642H1362V686H1278V732H1353V775H1278V825H1362V869H1223ZM1446 869V642H1512L1575 799L1638 642H1704V869H1648V733L1597 869H1553L1501 733V869ZM1788 642H1850L1894 737L1938 642H2000L1921 794V869H1866V794Z"/>
+<path fill="#FFE08A" d="M389 71A60 60 0 0 1 509 71A60 60 0 0 1 389 71ZM42 138H63Q67 138 67 142V243Q67 247 63 247H42Q38 247 38 243V142Q38 138 42 138ZM37 261H68Q79 261 80 273L91 358Q93 371 81 371H23Q12 371 13 358L25 273Q27 261 37 261Z"/>
+</svg>
+</a>
+
+<nav aria-label="Main" class="me-auto hidden items-center xl:flex">
+<div class="relative" x-data="{ open: false }" @keydown.escape="if (open) { open = false; $refs.button.focus() }" @click.outside="open = false" @focusout="if (!$el.contains($event.relatedTarget)) open = false">
+<button type="button" x-ref="button" @click="open = !open" :aria-expanded="open" aria-expanded="false"  class="flex h-11 items-center gap-1 rounded-sm px-2.5 font-semibold whitespace-nowrap hover:bg-ink-soft">
+Courses<svg aria-hidden="true" class="shrink-0 size-4 opacity-70"  xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m6 9 6 6 6-6" /> </svg>
+</button>
+<div x-show="open" x-cloak class="absolute top-full z-40 mt-2 grid min-w-56 rounded-md bg-white p-2 text-ink shadow-float [--focus:var(--color-runway)] start-0">
+<a href="/airintern-prototype/courses/" class="flex min-h-11 items-center rounded-sm px-3 hover:bg-runway-tint aria-[current]:font-bold aria-[current]:text-runway" >All courses</a><a href="/airintern-prototype/tracks/air-ticketing-visa-specialization/" class="flex min-h-11 items-center rounded-sm px-3 hover:bg-runway-tint aria-[current]:font-bold aria-[current]:text-runway" >Career track</a><a href="/airintern-prototype/master-classes/" class="flex min-h-11 items-center rounded-sm px-3 hover:bg-runway-tint aria-[current]:font-bold aria-[current]:text-runway" >Master Classes</a><a href="/airintern-prototype/webinars-seminars/" class="flex min-h-11 items-center rounded-sm px-3 hover:bg-runway-tint aria-[current]:font-bold aria-[current]:text-runway" >Webinars &amp; Seminars</a>
+</div>
+</div>
+<a href="/airintern-prototype/simulators/"  class="flex h-11 items-center rounded-sm px-2.5 font-semibold whitespace-nowrap hover:bg-ink-soft aria-[current]:underline aria-[current]:decoration-sign aria-[current]:decoration-2 aria-[current]:underline-offset-8">Simulators</a>
+<div class="relative" x-data="{ open: false }" @keydown.escape="if (open) { open = false; $refs.button.focus() }" @click.outside="open = false" @focusout="if (!$el.contains($event.relatedTarget)) open = false">
+<button type="button" x-ref="button" @click="open = !open" :aria-expanded="open" aria-expanded="false"  class="flex h-11 items-center gap-1 rounded-sm px-2.5 font-semibold whitespace-nowrap hover:bg-ink-soft">
+Ebooks &amp; Resources<svg aria-hidden="true" class="shrink-0 size-4 opacity-70"  xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m6 9 6 6 6-6" /> </svg>
+</button>
+<div x-show="open" x-cloak class="absolute top-full z-40 mt-2 grid min-w-56 rounded-md bg-white p-2 text-ink shadow-float [--focus:var(--color-runway)] start-0">
+<a href="/airintern-prototype/ebooks/" class="flex min-h-11 items-center rounded-sm px-3 hover:bg-runway-tint aria-[current]:font-bold aria-[current]:text-runway" >Ebooks</a><a href="/airintern-prototype/resources/" class="flex min-h-11 items-center rounded-sm px-3 hover:bg-runway-tint aria-[current]:font-bold aria-[current]:text-runway" >Templates and downloads</a>
+</div>
+</div>
+<a href="/airintern-prototype/services/"  class="flex h-11 items-center rounded-sm px-2.5 font-semibold whitespace-nowrap hover:bg-ink-soft aria-[current]:underline aria-[current]:decoration-sign aria-[current]:decoration-2 aria-[current]:underline-offset-8">Services</a>
+<div class="relative" x-data="{ open: false }" @keydown.escape="if (open) { open = false; $refs.button.focus() }" @click.outside="open = false" @focusout="if (!$el.contains($event.relatedTarget)) open = false">
+<button type="button" x-ref="button" @click="open = !open" :aria-expanded="open" aria-expanded="false"  class="flex h-11 items-center gap-1 rounded-sm px-2.5 font-semibold whitespace-nowrap hover:bg-ink-soft">
+More<svg aria-hidden="true" class="shrink-0 size-4 opacity-70"  xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m6 9 6 6 6-6" /> </svg>
+</button>
+<div x-show="open" x-cloak class="absolute top-full z-40 mt-2 grid min-w-56 rounded-md bg-white p-2 text-ink shadow-float [--focus:var(--color-runway)] start-0">
+<a href="/airintern-prototype/team/" class="flex min-h-11 items-center rounded-sm px-3 hover:bg-runway-tint aria-[current]:font-bold aria-[current]:text-runway" >Team</a><a href="/airintern-prototype/success-stories/" class="flex min-h-11 items-center rounded-sm px-3 hover:bg-runway-tint aria-[current]:font-bold aria-[current]:text-runway" >Success Stories</a><a href="/airintern-prototype/blog/" class="flex min-h-11 items-center rounded-sm px-3 hover:bg-runway-tint aria-[current]:font-bold aria-[current]:text-runway" >Blog</a><a href="/airintern-prototype/study-abroad/" class="flex min-h-11 items-center rounded-sm px-3 hover:bg-runway-tint aria-[current]:font-bold aria-[current]:text-runway" >Study Abroad</a><a href="/airintern-prototype/contact/" class="flex min-h-11 items-center rounded-sm px-3 hover:bg-runway-tint aria-[current]:font-bold aria-[current]:text-runway" >Contact</a>
+</div>
+</div>
+</nav>
+
+<a href="/airintern-prototype/verify/" class="hidden h-11 items-center gap-2 rounded-sm px-2.5 font-semibold whitespace-nowrap hover:bg-ink-soft md:flex"><svg aria-hidden="true" class="shrink-0 size-5 text-sign"  xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" /> <path d="m9 12 2 2 4-4" /> </svg>
+Verify Certificate</a>
+<div class="hidden xl:block">
+<div class="relative" x-data="{ open: false }" @keydown.escape="if (open) { open = false; $refs.button.focus() }" @click.outside="open = false" @focusout="if (!$el.contains($event.relatedTarget)) open = false">
+<button type="button" x-ref="button" @click="open = !open" :aria-expanded="open" aria-expanded="false"  aria-label="Language: English"  class="flex h-11 items-center gap-1 rounded-sm px-2.5 font-semibold whitespace-nowrap hover:bg-ink-soft">
+English<svg aria-hidden="true" class="shrink-0 size-4 opacity-70"  xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m6 9 6 6 6-6" /> </svg>
+</button>
+<div x-show="open" x-cloak class="absolute top-full z-40 mt-2 grid min-w-56 rounded-md bg-white p-2 text-ink shadow-float [--focus:var(--color-runway)] end-0">
+<a href="/airintern-prototype/" lang="en" dir="ltr" hreflang="en"  aria-current="true"  class="flex min-h-11 items-center rounded-sm px-3 hover:bg-runway-tint aria-[current]:font-bold aria-[current]:text-runway">English</a>
+<a href="/airintern-prototype/bn/" lang="bn" dir="ltr" hreflang="bn"  class="flex min-h-11 items-center rounded-sm px-3 hover:bg-runway-tint aria-[current]:font-bold aria-[current]:text-runway">বাংলা</a>
+<a href="/airintern-prototype/ar/" lang="ar" dir="rtl" hreflang="ar"  class="flex min-h-11 items-center rounded-sm px-3 hover:bg-runway-tint aria-[current]:font-bold aria-[current]:text-runway">العربية</a>
+<a href="/airintern-prototype/zh/" lang="zh-Hans" dir="ltr" hreflang="zh-Hans"  class="flex min-h-11 items-center rounded-sm px-3 hover:bg-runway-tint aria-[current]:font-bold aria-[current]:text-runway">中文</a>
+</div>
+</div>
+</div>
+<a href="/airintern-prototype/cart/" class="relative grid size-11 place-items-center rounded-sm hover:bg-ink-soft" aria-label="Cart"><svg aria-hidden="true" class="shrink-0 size-5"  xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m2.05 2.05 1.099-.028a1 1 0 0 1 1.008.815l2.69 14.347A1 1 0 0 0 7.83 18H18" /> <path d="M4.563 5h16.435a1 1 0 0 1 .981 1.204l-1.026 6.226A2 2 0 0 1 18.962 14H6.25" /> <circle cx="18" cy="20" r="2" /> <circle cx="8" cy="20" r="2" /> </svg>
+</a>
+<a href="/airintern-prototype/login/" class="hidden h-11 items-center rounded-md border-2 border-ink-line px-4 font-bold whitespace-nowrap hover:border-white xl:flex">Log in</a>
+<button type="button" data-dialog="mobile-menu" class="-me-2 flex h-11 items-center gap-2 px-2 font-bold xl:hidden"><svg aria-hidden="true" class="shrink-0 size-6"  xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M4 5h16" /> <path d="M4 12h16" /> <path d="M4 19h16" /> </svg>
+<span class="max-sm:sr-only">Menu</span></button>
+</div>
+</header>
+
+
+<dialog id="mobile-menu" aria-label="Menu" class="on-ink ms-auto me-0 h-dvh max-h-none w-full max-w-md overflow-y-auto p-0">
+<div class="flex h-16 items-center justify-between px-gutter">
+<svg class="h-10 w-auto h-11" viewBox="0 0 2000 871" width="92" height="40" role="img" aria-label="Tiketo Academy" fill-rule="evenodd">
+<path fill="#FFFFFF" d="M22 0H378Q390 0 390 12V20A78 78 0 0 0 390 122V130Q390 142 378 142H257V509Q257 527 239 527H151Q133 527 133 509V142H22Q0 142 0 120V104A33 33 0 0 0 0 38V22Q0 0 22 0ZM412 166H486Q504 166 504 184V509Q504 527 486 527H412Q394 527 394 509V184Q394 166 412 166ZM571 0H645Q663 0 663 18V302L775 179Q787 166 803 166H909Q925 166 915 178L801 303L934 516Q940 527 926 527H823Q806 527 797 513L721 392L663 457V509Q663 527 645 527H571Q553 527 553 509V18Q553 0 571 0ZM1316 387H1068A79 79 0 0 0 1201 406L1273 470A185.5 185.5 0 1 1 1316 387ZM1063 316H1208A79 79 0 0 0 1063 316ZM1412 66H1486Q1504 66 1504 84V166H1585Q1603 166 1603 184V243Q1603 261 1585 261H1504V385A42 42 0 0 0 1546 427H1585Q1603 427 1603 445V509Q1603 527 1585 527H1536A142 142 0 0 1 1394 385V261H1360Q1342 261 1342 243V184Q1342 166 1360 166H1394V84Q1394 66 1412 66ZM1629.5 347A185.25 185.25 0 0 1 2000 347A185.25 185.25 0 0 1 1629.5 347ZM1736.5 347A78.5 78.5 0 0 0 1893.5 347A78.5 78.5 0 0 0 1736.5 347Z"/>
+<path fill="#A9C8F5" d="M5 869L87 642H151L233 869H174L161 829H76L63 869ZM91 786H147L119 703ZM539 719H478C469 700 452 690 430 690C396 690 373 716 373 755C373 795 396 821 430 821C452 821 469 810 478 791H539C527 839 485 871 432 871C365 871 317 822 317 755C317 688 365 639 432 639C485 639 527 671 539 719ZM623 869L705 642H769L851 869H792L779 829H694L681 869ZM709 786H765L737 703ZM935 642H1020C1093 642 1139 687 1139 755S1093 869 1020 869H935ZM990 689V822H1017C1059 822 1083 798 1083 755S1059 689 1017 689ZM1223 642H1362V686H1278V732H1353V775H1278V825H1362V869H1223ZM1446 869V642H1512L1575 799L1638 642H1704V869H1648V733L1597 869H1553L1501 733V869ZM1788 642H1850L1894 737L1938 642H2000L1921 794V869H1866V794Z"/>
+<path fill="#FFE08A" d="M389 71A60 60 0 0 1 509 71A60 60 0 0 1 389 71ZM42 138H63Q67 138 67 142V243Q67 247 63 247H42Q38 247 38 243V142Q38 138 42 138ZM37 261H68Q79 261 80 273L91 358Q93 371 81 371H23Q12 371 13 358L25 273Q27 261 37 261Z"/>
+</svg>
+<button type="button" data-close class="-me-3 grid size-11 place-items-center" aria-label="Close menu"><svg aria-hidden="true" class="shrink-0 size-6"  xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M18 6 6 18" /> <path d="m6 6 12 12" /> </svg>
+</button>
+</div>
+<div class="grid gap-6 px-gutter pb-12 pt-2">
+<div class="grid gap-3">
+<a  href="/airintern-prototype/login/"  class="btn btn-primary">
+Log in
+</a>
+<a href="/airintern-prototype/verify/" class="btn btn-outline"><svg aria-hidden="true" class="shrink-0 size-5"  xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" /> <path d="m9 12 2 2 4-4" /> </svg>
+Verify Certificate</a>
+</div>
+<nav aria-label="Main">
+<details class="border-t border-ink-line"  open >
+<summary class="flex min-h-13 items-center justify-between text-lg font-bold">Courses<svg aria-hidden="true" class="shrink-0 size-5 turn"  xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m6 9 6 6 6-6" /> </svg>
+</summary>
+<div class="grid pb-3 ps-4"><a href="/airintern-prototype/courses/" class="flex min-h-11 items-center text-ink-muted hover:text-white">All courses</a><a href="/airintern-prototype/tracks/air-ticketing-visa-specialization/" class="flex min-h-11 items-center text-ink-muted hover:text-white">Career track</a><a href="/airintern-prototype/master-classes/" class="flex min-h-11 items-center text-ink-muted hover:text-white">Master Classes</a><a href="/airintern-prototype/webinars-seminars/" class="flex min-h-11 items-center text-ink-muted hover:text-white">Webinars &amp; Seminars</a></div>
+</details>
+<a href="/airintern-prototype/simulators/" class="flex min-h-13 items-center border-t border-ink-line text-lg font-bold">Simulators</a>
+<details class="border-t border-ink-line" >
+<summary class="flex min-h-13 items-center justify-between text-lg font-bold">Ebooks &amp; Resources<svg aria-hidden="true" class="shrink-0 size-5 turn"  xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m6 9 6 6 6-6" /> </svg>
+</summary>
+<div class="grid pb-3 ps-4"><a href="/airintern-prototype/ebooks/" class="flex min-h-11 items-center text-ink-muted hover:text-white">Ebooks</a><a href="/airintern-prototype/resources/" class="flex min-h-11 items-center text-ink-muted hover:text-white">Templates and downloads</a></div>
+</details>
+<a href="/airintern-prototype/services/" class="flex min-h-13 items-center border-t border-ink-line text-lg font-bold">Services</a>
+<details class="border-t border-ink-line" >
+<summary class="flex min-h-13 items-center justify-between text-lg font-bold">More<svg aria-hidden="true" class="shrink-0 size-5 turn"  xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m6 9 6 6 6-6" /> </svg>
+</summary>
+<div class="grid pb-3 ps-4"><a href="/airintern-prototype/team/" class="flex min-h-11 items-center text-ink-muted hover:text-white">Team</a><a href="/airintern-prototype/success-stories/" class="flex min-h-11 items-center text-ink-muted hover:text-white">Success Stories</a><a href="/airintern-prototype/blog/" class="flex min-h-11 items-center text-ink-muted hover:text-white">Blog</a><a href="/airintern-prototype/study-abroad/" class="flex min-h-11 items-center text-ink-muted hover:text-white">Study Abroad</a><a href="/airintern-prototype/contact/" class="flex min-h-11 items-center text-ink-muted hover:text-white">Contact</a></div>
+</details>
+</nav>
+<div class="border-t border-ink-line pt-4">
+<p class="flex items-center gap-2 font-bold"><svg aria-hidden="true" class="shrink-0 size-5"  xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m5 8 6 6" /> <path d="m4 14 6-6 2-3" /> <path d="M2 5h12" /> <path d="M7 2h1" /> <path d="m22 22-5-10-5 10" /> <path d="M14 18h6" /> </svg>
+Language</p>
+<div class="mt-2 grid grid-cols-2 gap-2"><a href="/airintern-prototype/" lang="en" dir="ltr" hreflang="en"  aria-current="true"  class="flex min-h-11 items-center justify-center rounded-md border border-ink-line aria-[current]:border-sign aria-[current]:font-bold aria-[current]:text-sign">English</a>
+<a href="/airintern-prototype/bn/" lang="bn" dir="ltr" hreflang="bn"  class="flex min-h-11 items-center justify-center rounded-md border border-ink-line aria-[current]:border-sign aria-[current]:font-bold aria-[current]:text-sign">বাংলা</a>
+<a href="/airintern-prototype/ar/" lang="ar" dir="rtl" hreflang="ar"  class="flex min-h-11 items-center justify-center rounded-md border border-ink-line aria-[current]:border-sign aria-[current]:font-bold aria-[current]:text-sign">العربية</a>
+<a href="/airintern-prototype/zh/" lang="zh-Hans" dir="ltr" hreflang="zh-Hans"  class="flex min-h-11 items-center justify-center rounded-md border border-ink-line aria-[current]:border-sign aria-[current]:font-bold aria-[current]:text-sign">中文</a>
+</div>
+</div>
+</div>
+</dialog>
+<main id="main" tabindex="-1" class="outline-none"><section class="on-ink pb-14 pt-10 sm:pt-14 lg:pb-20">
+<div class="wrap">
+<div class="grid gap-5 lg:grid-cols-[1.7fr_1fr] lg:items-end lg:gap-12">
+<h1>Which travel job do you want?</h1>
+<p class="lead text-ink-muted">Pick a job on the board. Each row shows the course that teaches the work, how long it takes and how you study.</p>
+</div>
+<div class="mt-8 overflow-hidden rounded-lg border border-ink-line bg-ink-deep lg:mt-10">
+<h2 class="sr-only">Jobs and the courses that lead to them</h2>
+<div aria-hidden="true" class="hidden border-b border-ink-line px-6 py-3 text-sm text-ink-muted lg:grid lg:grid-cols-[7.5rem_minmax(0,1.4fr)_minmax(0,1.5fr)_7rem_11rem_1.5rem] lg:items-center lg:gap-x-6">
+<span>Code</span><span>Job</span><span>Course</span><span>Length</span><span>Format</span>
+</div>
+<ul>
+<li class="border-b border-ink-line last:border-b-0">
+<a href="/airintern-prototype/courses/air-ticketing-specialization/" class="group grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-x-4 px-4 py-3 -outline-offset-4! hover:bg-ink-soft sm:px-6 lg:grid lg:grid-cols-[7.5rem_minmax(0,1.4fr)_minmax(0,1.5fr)_7rem_11rem_1.5rem] lg:items-center lg:gap-x-6">
+<span lang="en" dir="ltr" class="flex gap-0.5 max-lg:row-span-2 rtl:justify-end">
+<span class="sr-only">TKT</span>
+<span class="flap" aria-hidden="true"><span>T</span></span><span class="flap" aria-hidden="true"><span>K</span></span><span class="flap" aria-hidden="true"><span>T</span></span>                                </span>
+<span class="text-lg font-bold leading-snug lg:text-xl">Ticketing Officer</span>
+<span class="flex flex-wrap gap-x-2 text-sm leading-snug text-ink-muted max-lg:col-start-2 lg:text-base">Air Ticketing Specialization <span class=" text-white lg:hidden">10 weeks</span></span>
+<span class="hidden text-ink-muted lg:block">10 weeks</span>
+<span class="hidden text-ink-muted lg:block">Live + recorded</span>
+<svg aria-hidden="true" class="shrink-0 rtl:-scale-x-100 size-5 text-sign max-lg:col-start-3 max-lg:row-span-2 max-lg:row-start-1"  xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /> </svg>
+</a>
+</li>
+<li class="border-b border-ink-line last:border-b-0">
+<a href="/airintern-prototype/courses/sabre-master-class/" class="group grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-x-4 px-4 py-3 -outline-offset-4! hover:bg-ink-soft sm:px-6 lg:grid lg:grid-cols-[7.5rem_minmax(0,1.4fr)_minmax(0,1.5fr)_7rem_11rem_1.5rem] lg:items-center lg:gap-x-6">
+<span lang="en" dir="ltr" class="flex gap-0.5 max-lg:row-span-2 rtl:justify-end">
+<span class="sr-only">SBR</span>
+<span class="flap" aria-hidden="true"><span>S</span></span><span class="flap" aria-hidden="true"><span>B</span></span><span class="flap" aria-hidden="true"><span>R</span></span>                                </span>
+<span class="text-lg font-bold leading-snug lg:text-xl">Reservation Agent</span>
+<span class="flex flex-wrap gap-x-2 text-sm leading-snug text-ink-muted max-lg:col-start-2 lg:text-base">Sabre Master Class <span class=" text-white lg:hidden">8 weeks</span></span>
+<span class="hidden text-ink-muted lg:block">8 weeks</span>
+<span class="hidden text-ink-muted lg:block">Live online</span>
+<svg aria-hidden="true" class="shrink-0 rtl:-scale-x-100 size-5 text-sign max-lg:col-start-3 max-lg:row-span-2 max-lg:row-start-1"  xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /> </svg>
+</a>
+</li>
+<li class="border-b border-ink-line last:border-b-0">
+<a href="/airintern-prototype/courses/visa-processing/" class="group grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-x-4 px-4 py-3 -outline-offset-4! hover:bg-ink-soft sm:px-6 lg:grid lg:grid-cols-[7.5rem_minmax(0,1.4fr)_minmax(0,1.5fr)_7rem_11rem_1.5rem] lg:items-center lg:gap-x-6">
+<span lang="en" dir="ltr" class="flex gap-0.5 max-lg:row-span-2 rtl:justify-end">
+<span class="sr-only">VSA</span>
+<span class="flap" aria-hidden="true"><span>V</span></span><span class="flap" aria-hidden="true"><span>S</span></span><span class="flap" aria-hidden="true"><span>A</span></span>                                </span>
+<span class="text-lg font-bold leading-snug lg:text-xl">Visa Processing Officer</span>
+<span class="flex flex-wrap gap-x-2 text-sm leading-snug text-ink-muted max-lg:col-start-2 lg:text-base">Visa Processing <span class=" text-white lg:hidden">6 weeks</span></span>
+<span class="hidden text-ink-muted lg:block">6 weeks</span>
+<span class="hidden text-ink-muted lg:block">Recorded</span>
+<svg aria-hidden="true" class="shrink-0 rtl:-scale-x-100 size-5 text-sign max-lg:col-start-3 max-lg:row-span-2 max-lg:row-start-1"  xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /> </svg>
+</a>
+</li>
+<li class="border-b border-ink-line last:border-b-0">
+<a href="/airintern-prototype/tracks/air-ticketing-visa-specialization/" class="group grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-x-4 px-4 py-3 -outline-offset-4! hover:bg-ink-soft sm:px-6 lg:grid lg:grid-cols-[7.5rem_minmax(0,1.4fr)_minmax(0,1.5fr)_7rem_11rem_1.5rem] lg:items-center lg:gap-x-6">
+<span lang="en" dir="ltr" class="flex gap-0.5 max-lg:row-span-2 rtl:justify-end">
+<span class="sr-only">ATV</span>
+<span class="flap" aria-hidden="true"><span>A</span></span><span class="flap" aria-hidden="true"><span>T</span></span><span class="flap" aria-hidden="true"><span>V</span></span>                                </span>
+<span class="text-lg font-bold leading-snug lg:text-xl">Travel Consultant</span>
+<span class="flex flex-wrap gap-x-2 text-sm leading-snug text-ink-muted max-lg:col-start-2 lg:text-base">Air Ticketing &amp; Visa Processing Specialization <span class=" text-white lg:hidden">24 weeks</span></span>
+<span class="hidden text-ink-muted lg:block">24 weeks</span>
+<span class="hidden text-ink-muted lg:block">Live + recorded</span>
+<svg aria-hidden="true" class="shrink-0 rtl:-scale-x-100 size-5 text-sign max-lg:col-start-3 max-lg:row-span-2 max-lg:row-start-1"  xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /> </svg>
+</a>
+</li>
+<li class="border-b border-ink-line last:border-b-0">
+<a href="/airintern-prototype/courses/gds-mastery-pro/" class="group grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-x-4 px-4 py-3 -outline-offset-4! hover:bg-ink-soft sm:px-6 lg:grid lg:grid-cols-[7.5rem_minmax(0,1.4fr)_minmax(0,1.5fr)_7rem_11rem_1.5rem] lg:items-center lg:gap-x-6">
+<span lang="en" dir="ltr" class="flex gap-0.5 max-lg:row-span-2 rtl:justify-end">
+<span class="sr-only">GDS</span>
+<span class="flap" aria-hidden="true"><span>G</span></span><span class="flap" aria-hidden="true"><span>D</span></span><span class="flap" aria-hidden="true"><span>S</span></span>                                </span>
+<span class="text-lg font-bold leading-snug lg:text-xl">Senior GDS Operator</span>
+<span class="flex flex-wrap gap-x-2 text-sm leading-snug text-ink-muted max-lg:col-start-2 lg:text-base">GDS Mastery Pro <span class=" text-white lg:hidden">10 weeks</span></span>
+<span class="hidden text-ink-muted lg:block">10 weeks</span>
+<span class="hidden text-ink-muted lg:block">Live + recorded</span>
+<svg aria-hidden="true" class="shrink-0 rtl:-scale-x-100 size-5 text-sign max-lg:col-start-3 max-lg:row-span-2 max-lg:row-start-1"  xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /> </svg>
+</a>
+</li>
+<li class="border-b border-ink-line last:border-b-0">
+<a href="/airintern-prototype/courses/travel-accounting/" class="group grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-x-4 px-4 py-3 -outline-offset-4! hover:bg-ink-soft sm:px-6 lg:grid lg:grid-cols-[7.5rem_minmax(0,1.4fr)_minmax(0,1.5fr)_7rem_11rem_1.5rem] lg:items-center lg:gap-x-6">
+<span lang="en" dir="ltr" class="flex gap-0.5 max-lg:row-span-2 rtl:justify-end">
+<span class="sr-only">ACC</span>
+<span class="flap" aria-hidden="true"><span>A</span></span><span class="flap" aria-hidden="true"><span>C</span></span><span class="flap" aria-hidden="true"><span>C</span></span>                                </span>
+<span class="text-lg font-bold leading-snug lg:text-xl">Travel Accounts Officer</span>
+<span class="flex flex-wrap gap-x-2 text-sm leading-snug text-ink-muted max-lg:col-start-2 lg:text-base">Travel Accounting <span class=" text-white lg:hidden">5 weeks</span></span>
+<span class="hidden text-ink-muted lg:block">5 weeks</span>
+<span class="hidden text-ink-muted lg:block">Recorded</span>
+<svg aria-hidden="true" class="shrink-0 rtl:-scale-x-100 size-5 text-sign max-lg:col-start-3 max-lg:row-span-2 max-lg:row-start-1"  xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /> </svg>
+</a>
+</li>
+<li class="border-b border-ink-line last:border-b-0">
+<a href="/airintern-prototype/courses/digital-marketing-ai/" class="group grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-x-4 px-4 py-3 -outline-offset-4! hover:bg-ink-soft sm:px-6 lg:grid lg:grid-cols-[7.5rem_minmax(0,1.4fr)_minmax(0,1.5fr)_7rem_11rem_1.5rem] lg:items-center lg:gap-x-6">
+<span lang="en" dir="ltr" class="flex gap-0.5 max-lg:row-span-2 rtl:justify-end">
+<span class="sr-only">MKT</span>
+<span class="flap" aria-hidden="true"><span>M</span></span><span class="flap" aria-hidden="true"><span>K</span></span><span class="flap" aria-hidden="true"><span>T</span></span>                                </span>
+<span class="text-lg font-bold leading-snug lg:text-xl">Digital Marketing Executive</span>
+<span class="flex flex-wrap gap-x-2 text-sm leading-snug text-ink-muted max-lg:col-start-2 lg:text-base">Digital Marketing with AI <span class=" text-white lg:hidden">8 weeks</span></span>
+<span class="hidden text-ink-muted lg:block">8 weeks</span>
+<span class="hidden text-ink-muted lg:block">Live + recorded</span>
+<svg aria-hidden="true" class="shrink-0 rtl:-scale-x-100 size-5 text-sign max-lg:col-start-3 max-lg:row-span-2 max-lg:row-start-1"  xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /> </svg>
+</a>
+</li>
+<li class="border-b border-ink-line last:border-b-0">
+<a href="/airintern-prototype/courses/website-management/" class="group grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-x-4 px-4 py-3 -outline-offset-4! hover:bg-ink-soft sm:px-6 lg:grid lg:grid-cols-[7.5rem_minmax(0,1.4fr)_minmax(0,1.5fr)_7rem_11rem_1.5rem] lg:items-center lg:gap-x-6">
+<span lang="en" dir="ltr" class="flex gap-0.5 max-lg:row-span-2 rtl:justify-end">
+<span class="sr-only">WEB</span>
+<span class="flap" aria-hidden="true"><span>W</span></span><span class="flap" aria-hidden="true"><span>E</span></span><span class="flap" aria-hidden="true"><span>B</span></span>                                </span>
+<span class="text-lg font-bold leading-snug lg:text-xl">Agency Website Coordinator</span>
+<span class="flex flex-wrap gap-x-2 text-sm leading-snug text-ink-muted max-lg:col-start-2 lg:text-base">Website Management for Travel Agencies <span class=" text-white lg:hidden">6 weeks</span></span>
+<span class="hidden text-ink-muted lg:block">6 weeks</span>
+<span class="hidden text-ink-muted lg:block">Recorded</span>
+<svg aria-hidden="true" class="shrink-0 rtl:-scale-x-100 size-5 text-sign max-lg:col-start-3 max-lg:row-span-2 max-lg:row-start-1"  xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /> </svg>
+</a>
+</li>
+</ul>
+</div>
+<a class="go mt-5" href="/airintern-prototype/courses/">See all courses<svg aria-hidden="true" class="shrink-0 size-5 rtl:-scale-x-100"  xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /> </svg>
+</a>
+</div>
+</section>
+
+
+<section class="bg-sign" aria-labelledby="paths">
+<div class="wrap">
+<h2 id="paths" class="sr-only">Find your way by goal</h2>
+<ul class="grid md:grid-cols-2 lg:grid-cols-4">
+<li class="border-ink/25 max-lg:border-b max-lg:last:border-b-0 lg:border-s lg:last:border-e">
+<a href="/airintern-prototype/tracks/air-ticketing-visa-specialization/" class="group flex h-full gap-4 py-5 -outline-offset-4! [--focus:var(--color-ink)] lg:flex-col lg:gap-6 lg:p-6">
+<svg aria-hidden="true" class="shrink-0 size-10 lg:size-14"  xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m5 12 7-7 7 7" /> <path d="M12 19V5" /> </svg>
+<span class="grid gap-1 lg:mt-auto">
+<span class="text-xl font-extrabold leading-snug">I am starting from zero</span>
+<span class="underline decoration-2 underline-offset-4 group-hover:decoration-4">Follow the career track</span>
+</span>
+</a>
+</li>
+<li class="border-ink/25 max-lg:border-b max-lg:last:border-b-0 lg:border-s lg:last:border-e">
+<a href="/airintern-prototype/courses/" class="group flex h-full gap-4 py-5 -outline-offset-4! [--focus:var(--color-ink)] lg:flex-col lg:gap-6 lg:p-6">
+<svg aria-hidden="true" class="shrink-0 rtl:-scale-x-100 size-10 lg:size-14"  xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M7 7h10v10" /> <path d="M7 17 17 7" /> </svg>
+<span class="grid gap-1 lg:mt-auto">
+<span class="text-xl font-extrabold leading-snug">I work in an agency and need a skill</span>
+<span class="underline decoration-2 underline-offset-4 group-hover:decoration-4">Go to courses</span>
+</span>
+</a>
+</li>
+<li class="border-ink/25 max-lg:border-b max-lg:last:border-b-0 lg:border-s lg:last:border-e">
+<a href="/airintern-prototype/services/" class="group flex h-full gap-4 py-5 -outline-offset-4! [--focus:var(--color-ink)] lg:flex-col lg:gap-6 lg:p-6">
+<svg aria-hidden="true" class="shrink-0 rtl:-scale-x-100 size-10 lg:size-14"  xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /> </svg>
+<span class="grid gap-1 lg:mt-auto">
+<span class="text-xl font-extrabold leading-snug">I own a travel agency</span>
+<span class="underline decoration-2 underline-offset-4 group-hover:decoration-4">See services for agencies</span>
+</span>
+</a>
+</li>
+<li class="border-ink/25 max-lg:border-b max-lg:last:border-b-0 lg:border-s lg:last:border-e">
+<a href="#verify" class="group flex h-full gap-4 py-5 -outline-offset-4! [--focus:var(--color-ink)] lg:flex-col lg:gap-6 lg:p-6">
+<svg aria-hidden="true" class="shrink-0 size-10 lg:size-14"  xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M12 5v14" /> <path d="m19 12-7 7-7-7" /> </svg>
+<span class="grid gap-1 lg:mt-auto">
+<span class="text-xl font-extrabold leading-snug">I want to check a certificate</span>
+<span class="underline decoration-2 underline-offset-4 group-hover:decoration-4">Verify with the code</span>
+</span>
+</a>
+</li>
+</ul>
+</div>
+</section>
+
+
+
+
+<section class="section" aria-labelledby="featured">
+<div class="wrap">
+<h2 id="featured" class="max-w-3xl">Start with the full route, or one course</h2>
+<div class="mt-10 grid gap-12 lg:grid-cols-[5fr_7fr] lg:gap-16">
+<div class="self-start rounded-lg border-2 border-runway bg-white p-6 sm:p-8">
+<span lang="en" class="code-tile h-11 w-16 text-lg">ATV</span>
+<h3 class="mt-4 text-2xl!">Air Ticketing &amp; Visa Processing Specialization</h3>
+<p class="mt-2 text-slate">New to the industry? This track puts four courses in the right order.</p>
+<ol class="route mt-7">
+<li><span class="block text-sm text-slate">Stop 1</span><a href="/airintern-prototype/courses/air-ticketing-specialization/" class="inline-flex min-h-11 items-center font-bold leading-snug hover:text-runway hover:underline">Air Ticketing Specialization</a></li>
+<li><span class="block text-sm text-slate">Stop 2</span><a href="/airintern-prototype/courses/sabre-master-class/" class="inline-flex min-h-11 items-center font-bold leading-snug hover:text-runway hover:underline">Sabre Master Class</a></li>
+<li><span class="block text-sm text-slate">Stop 3</span><a href="/airintern-prototype/courses/visa-processing/" class="inline-flex min-h-11 items-center font-bold leading-snug hover:text-runway hover:underline">Visa Processing</a></li>
+<li><span class="block text-sm text-slate">Stop 4</span><a href="/airintern-prototype/courses/travel-accounting/" class="inline-flex min-h-11 items-center font-bold leading-snug hover:text-runway hover:underline">Travel Accounting</a></li>
+</ol>
+<div class="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-line pt-5">
+<p><bdi dir="ltr" class="font-extrabold tabular-nums whitespace-nowrap text-2xl">৳24,500</bdi>
+<span class="flex gap-4 text-sm text-slate"><span>4 courses</span><span>24 weeks</span></span></p>
+<a  href="/airintern-prototype/tracks/air-ticketing-visa-specialization/"  class="btn btn-primary">
+View career track
+</a>
+</div>
+</div>
+<div>
+<h3>Single courses</h3>
+<ul class="mt-4"><li class="border-t border-line last:border-b">
+<a href="/airintern-prototype/courses/sabre-master-class/" class="group grid grid-cols-[auto_1fr] gap-x-4 gap-y-1 py-5 sm:grid-cols-[auto_1fr_auto] sm:items-center">
+<span class="thumb tone-ink w-24 self-start sm:w-40">
+<svg viewBox="0 0 640 360" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><rect x="120" y="58" width="520" height="330" rx="18" fill="var(--t-a)" /><path d="M120 104H640" fill="none" stroke="var(--t-d)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" /><circle cx="148" cy="81" r="7" fill="var(--t-c)" /><circle cx="172" cy="81" r="7" fill="var(--t-b)" /><circle cx="196" cy="81" r="7" fill="var(--t-d)" /><text x="226" y="89" fill="var(--t-d)" font-size="20" font-weight="700" style="font-family:var(--font-code)" xml:space="preserve" >SABRE PRACTICE</text><text x="148" y="152" fill="var(--t-c)" font-size="27" font-weight="700" style="font-family:var(--font-code)" xml:space="preserve" >&gt; 115JANDACDXB</text><text x="148" y="196" fill="var(--t-d)" font-size="27" font-weight="700" style="font-family:var(--font-code)" xml:space="preserve" >1 XX 585 Y9 B9 M4</text><text x="148" y="240" fill="var(--t-d)" font-size="27" font-weight="700" style="font-family:var(--font-code)" xml:space="preserve" >2 XX 147 Y7 B4 K0</text><text x="148" y="284" fill="var(--t-c)" font-size="27" font-weight="700" style="font-family:var(--font-code)" xml:space="preserve" >&gt; 01Y1</text><rect x="148" y="310" width="16" height="26" rx="2" fill="var(--t-c)" /></svg>
+</span>
+<span class="min-w-0">
+<span class="block text-lg font-bold leading-snug group-hover:text-runway group-hover:underline">Sabre Master Class</span>
+<span class="mt-1 block text-sm text-slate">Search flights, build bookings, price fares and issue tickets with Sabre commands.</span>
+<span class="mt-2 flex flex-wrap gap-x-4 text-sm text-slate">
+<span>Live online</span><span>8 weeks</span><span>Beginner</span>
+</span>
+</span>
+<bdi dir="ltr" class="font-extrabold tabular-nums whitespace-nowrap col-start-2 justify-self-start text-lg sm:col-start-3 sm:ps-4 sm:text-xl">৳9,500</bdi>
+</a>
+</li>
+<li class="border-t border-line last:border-b">
+<a href="/airintern-prototype/courses/gds-mastery-pro/" class="group grid grid-cols-[auto_1fr] gap-x-4 gap-y-1 py-5 sm:grid-cols-[auto_1fr_auto] sm:items-center">
+<span class="thumb tone-blue w-24 self-start sm:w-40">
+<svg viewBox="0 0 640 360" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><rect x="58" y="92" width="250" height="176" rx="14" fill="var(--t-b)" /><rect x="196" y="54" width="280" height="196" rx="14" fill="var(--t-d)" /><rect x="330" y="112" width="330" height="230" rx="16" fill="var(--t-a)" /><text x="80" y="128" fill="var(--t-a)" font-size="22" font-weight="700" style="font-family:var(--font-code)" xml:space="preserve" >&gt; 1</text><text x="222" y="92" fill="var(--t-a)" font-size="22" font-weight="700" style="font-family:var(--font-code)" xml:space="preserve" >&gt; AN</text><text x="358" y="164" fill="var(--t-c)" font-size="28" font-weight="700" style="font-family:var(--font-code)" xml:space="preserve" >&gt; A15JAN</text><rect x="358" y="192" width="210" height="14" rx="7" fill="var(--t-d)" /><rect x="358" y="226" width="160" height="14" rx="7" fill="var(--t-d)" /><rect x="358" y="260" width="190" height="14" rx="7" fill="var(--t-d)" /></svg>
+</span>
+<span class="min-w-0">
+<span class="block text-lg font-bold leading-snug group-hover:text-runway group-hover:underline">GDS Mastery Pro</span>
+<span class="mt-1 block text-sm text-slate">Work in Sabre, Amadeus and Galileo, and handle reissues, refunds and group bookings.</span>
+<span class="mt-2 flex flex-wrap gap-x-4 text-sm text-slate">
+<span>Live + recorded</span><span>10 weeks</span><span>Intermediate</span>
+</span>
+</span>
+<bdi dir="ltr" class="font-extrabold tabular-nums whitespace-nowrap col-start-2 justify-self-start text-lg sm:col-start-3 sm:ps-4 sm:text-xl">৳16,500</bdi>
+</a>
+</li>
+<li class="border-t border-line last:border-b">
+<a href="/airintern-prototype/courses/visa-processing/" class="group grid grid-cols-[auto_1fr] gap-x-4 gap-y-1 py-5 sm:grid-cols-[auto_1fr_auto] sm:items-center">
+<span class="thumb tone-pale w-24 self-start sm:w-40">
+<svg viewBox="0 0 640 360" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><g transform="rotate(6 230 190)"><rect x="130" y="46" width="214" height="290" rx="16" fill="var(--t-a)" /><circle cx="237" cy="164" r="54" fill="none" stroke="var(--t-d)" stroke-width="6"/><path d="M183 164H291M237 110C209 140 209 188 237 218M237 110C265 140 265 188 237 218" fill="none" stroke="var(--t-d)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" /><rect x="181" y="252" width="112" height="14" rx="7" fill="var(--t-d)" /><rect x="203" y="280" width="68" height="12" rx="6" fill="var(--t-d)" /></g><g transform="rotate(-12 440 190)"><rect x="356" y="104" width="214" height="158" rx="14" fill="none" stroke="var(--t-c)" stroke-width="9"/><rect x="372" y="120" width="182" height="126" rx="7" fill="none" stroke="var(--t-c)" stroke-width="3"/><text x="390" y="178" fill="var(--t-c)" font-size="48" font-weight="700" style="font-family:var(--font-code)" xml:space="preserve" >VISA</text><text x="393" y="220" fill="var(--t-c)" font-size="25" font-weight="700" style="font-family:var(--font-code)" xml:space="preserve" >APPROVED</text></g></svg>
+</span>
+<span class="min-w-0">
+<span class="block text-lg font-bold leading-snug group-hover:text-runway group-hover:underline">Visa Processing</span>
+<span class="mt-1 block text-sm text-slate">Prepare tourist, work and student visa files correctly, and explain each step to the client.</span>
+<span class="mt-2 flex flex-wrap gap-x-4 text-sm text-slate">
+<span>Recorded</span><span>6 weeks</span><span>Beginner</span>
+</span>
+</span>
+<bdi dir="ltr" class="font-extrabold tabular-nums whitespace-nowrap col-start-2 justify-self-start text-lg sm:col-start-3 sm:ps-4 sm:text-xl">৳6,500</bdi>
+</a>
+</li>
+<li class="border-t border-line last:border-b">
+<a href="/airintern-prototype/courses/travel-accounting/" class="group grid grid-cols-[auto_1fr] gap-x-4 gap-y-1 py-5 sm:grid-cols-[auto_1fr_auto] sm:items-center">
+<span class="thumb tone-blue w-24 self-start sm:w-40">
+<svg viewBox="0 0 640 360" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><rect x="92" y="60" width="310" height="330" rx="16" fill="var(--t-a)" /><rect x="122" y="98" width="120" height="14" rx="7" fill="var(--t-d)" /><rect x="300" y="98" width="72" height="14" rx="7" fill="var(--t-d)" /><rect x="122" y="138" width="120" height="14" rx="7" fill="var(--t-d)" /><rect x="300" y="138" width="72" height="14" rx="7" fill="var(--t-d)" /><rect x="122" y="178" width="120" height="14" rx="7" fill="var(--t-d)" /><rect x="300" y="178" width="72" height="14" rx="7" fill="var(--t-d)" /><rect x="122" y="218" width="120" height="14" rx="7" fill="var(--t-d)" /><rect x="300" y="218" width="72" height="14" rx="7" fill="var(--t-d)" /><rect x="122" y="258" width="120" height="14" rx="7" fill="var(--t-d)" /><rect x="300" y="258" width="72" height="14" rx="7" fill="var(--t-c)" /><path d="M122 278H372" fill="none" stroke="var(--t-d)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" /><text x="262" y="326" fill="var(--t-d)" font-size="33" font-weight="700" style="font-family:var(--font-code)" xml:space="preserve" >9,500</text><rect x="438" y="206" width="38" height="154" rx="5" fill="var(--t-b)" /><rect x="490" y="146" width="38" height="214" rx="5" fill="var(--t-b)" /><rect x="542" y="82" width="38" height="278" rx="5" fill="var(--t-c)" /></svg>
+</span>
+<span class="min-w-0">
+<span class="block text-lg font-bold leading-snug group-hover:text-runway group-hover:underline">Travel Accounting</span>
+<span class="mt-1 block text-sm text-slate">Record sales, supplier payments, commission and refunds the way a travel agency needs.</span>
+<span class="mt-2 flex flex-wrap gap-x-4 text-sm text-slate">
+<span>Recorded</span><span>5 weeks</span><span>Beginner</span>
+</span>
+</span>
+<bdi dir="ltr" class="font-extrabold tabular-nums whitespace-nowrap col-start-2 justify-self-start text-lg sm:col-start-3 sm:ps-4 sm:text-xl">৳5,500</bdi>
+</a>
+</li>
+<li class="border-t border-line last:border-b">
+<a href="/airintern-prototype/courses/ai-literacy/" class="group grid grid-cols-[auto_1fr] gap-x-4 gap-y-1 py-5 sm:grid-cols-[auto_1fr_auto] sm:items-center">
+<span class="thumb tone-navy w-24 self-start sm:w-40">
+<svg viewBox="0 0 640 360" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><rect x="70" y="64" width="330" height="108" rx="20" fill="var(--t-a)" /><path d="M112 168v40l44-40z" fill="var(--t-a)" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round" /><rect x="100" y="96" width="220" height="14" rx="7" fill="var(--t-d)" /><rect x="100" y="126" width="160" height="14" rx="7" fill="var(--t-d)" /><rect x="220" y="212" width="350" height="108" rx="20" fill="var(--t-b)" /><path d="M528 316v36l-44-36z" fill="var(--t-b)" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round" /><rect x="250" y="244" width="250" height="14" rx="7" fill="var(--t-a)" /><rect x="250" y="274" width="180" height="14" rx="7" fill="var(--t-a)" /><g transform="translate(486 112) scale(1.35)"><path d="M0-50C5-14 14-5 50 0 14 5 5 14 0 50-5 14-14 5-50 0-14-5-5-14 0-50z" fill="var(--t-c)" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round" /></g><g transform="translate(562 176) scale(.5)"><path d="M0-50C5-14 14-5 50 0 14 5 5 14 0 50-5 14-14 5-50 0-14-5-5-14 0-50z" fill="var(--t-c)" stroke="none" stroke-width="0" stroke-linecap="round" stroke-linejoin="round" /></g></svg>
+</span>
+<span class="min-w-0">
+<span class="block text-lg font-bold leading-snug group-hover:text-runway group-hover:underline">AI Literacy for Travel Agents</span>
+<span class="mt-1 block text-sm text-slate">Use AI tools for emails, itineraries and research, and know when not to trust the answer.</span>
+<span class="mt-2 flex flex-wrap gap-x-4 text-sm text-slate">
+<span>Recorded</span><span>4 weeks</span><span>Beginner</span>
+</span>
+</span>
+<bdi dir="ltr" class="font-extrabold tabular-nums whitespace-nowrap col-start-2 justify-self-start text-lg sm:col-start-3 sm:ps-4 sm:text-xl">৳3,500</bdi>
+</a>
+</li>
+</ul>
+<a href="/airintern-prototype/courses/" class="go mt-4">See all courses<svg aria-hidden="true" class="shrink-0 size-5 rtl:-scale-x-100"  xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /> </svg>
+</a>
+</div>
+</div>
+</div>
+</section>
+
+
+<section class="section bg-white" aria-labelledby="how">
+<div class="wrap">
+<h2 id="how" class="max-w-4xl">From enrolling to a certificate employers can check</h2>
+<ol class="route route-across mt-10 lg:mt-14">
+<li><h3>Enroll</h3><p class="mt-1 text-slate">Pay with bKash, Nagad or card. The course opens in your account.</p></li>
+<li><h3>Watch and practise</h3><p class="mt-1 text-slate">Study on your phone or computer. Your place is saved.</p></li>
+<li><h3>Submit assignments</h3><p class="mt-1 text-slate">An instructor reviews each one and tells you what to fix.</p></li>
+<li><h3>Get certified</h3><p class="mt-1 text-slate">Watch at least 95% of the videos and have every assignment approved.</p></li>
+</ol>
+<div class="mt-14 grid items-center gap-8 lg:grid-cols-[1.5fr_1fr] lg:gap-16">
+<figure>
+<article class="relative grid rounded-lg border border-line bg-white shadow-float sm:grid-cols-[1fr_13.5rem]">
+<div class="flex flex-col p-6 sm:p-8">
+<div class="flex flex-wrap items-center justify-between gap-4">
+<svg class="h-10 w-auto" viewBox="0 0 2000 871" width="92" height="40" role="img" aria-label="Tiketo Academy" fill-rule="evenodd">
+<path fill="#12296F" d="M22 0H378Q390 0 390 12V20A78 78 0 0 0 390 122V130Q390 142 378 142H257V509Q257 527 239 527H151Q133 527 133 509V142H22Q0 142 0 120V104A33 33 0 0 0 0 38V22Q0 0 22 0ZM412 166H486Q504 166 504 184V509Q504 527 486 527H412Q394 527 394 509V184Q394 166 412 166ZM571 0H645Q663 0 663 18V302L775 179Q787 166 803 166H909Q925 166 915 178L801 303L934 516Q940 527 926 527H823Q806 527 797 513L721 392L663 457V509Q663 527 645 527H571Q553 527 553 509V18Q553 0 571 0ZM1316 387H1068A79 79 0 0 0 1201 406L1273 470A185.5 185.5 0 1 1 1316 387ZM1063 316H1208A79 79 0 0 0 1063 316ZM1412 66H1486Q1504 66 1504 84V166H1585Q1603 166 1603 184V243Q1603 261 1585 261H1504V385A42 42 0 0 0 1546 427H1585Q1603 427 1603 445V509Q1603 527 1585 527H1536A142 142 0 0 1 1394 385V261H1360Q1342 261 1342 243V184Q1342 166 1360 166H1394V84Q1394 66 1412 66ZM1629.5 347A185.25 185.25 0 0 1 2000 347A185.25 185.25 0 0 1 1629.5 347ZM1736.5 347A78.5 78.5 0 0 0 1893.5 347A78.5 78.5 0 0 0 1736.5 347Z"/>
+<path fill="#5E8EE0" d="M5 869L87 642H151L233 869H174L161 829H76L63 869ZM91 786H147L119 703ZM539 719H478C469 700 452 690 430 690C396 690 373 716 373 755C373 795 396 821 430 821C452 821 469 810 478 791H539C527 839 485 871 432 871C365 871 317 822 317 755C317 688 365 639 432 639C485 639 527 671 539 719ZM623 869L705 642H769L851 869H792L779 829H694L681 869ZM709 786H765L737 703ZM935 642H1020C1093 642 1139 687 1139 755S1093 869 1020 869H935ZM990 689V822H1017C1059 822 1083 798 1083 755S1059 689 1017 689ZM1223 642H1362V686H1278V732H1353V775H1278V825H1362V869H1223ZM1446 869V642H1512L1575 799L1638 642H1704V869H1648V733L1597 869H1553L1501 733V869ZM1788 642H1850L1894 737L1938 642H2000L1921 794V869H1866V794Z"/>
+<path fill="#F6D85E" d="M389 71A60 60 0 0 1 509 71A60 60 0 0 1 389 71ZM42 138H63Q67 138 67 142V243Q67 247 63 247H42Q38 247 38 243V142Q38 138 42 138ZM37 261H68Q79 261 80 273L91 358Q93 371 81 371H23Q12 371 13 358L25 273Q27 261 37 261Z"/>
+</svg>
+<p class="text-sm text-slate">Certificate of Completion</p>
+</div>
+<dl class="mt-8 flex flex-wrap gap-x-10 gap-y-5">
+<div class="w-full"><dt class="text-sm text-slate">Name</dt><dd class="text-3xl font-extrabold leading-tight">Sample student</dd></div>
+<div class="w-full"><dt class="text-sm text-slate">Course</dt><dd class="flex flex-wrap items-center gap-3 text-xl font-bold leading-tight">Sabre Master Class <span lang="en" class="code-tile h-7 px-2 text-xs">SBR</span>
+</dd></div>
+<div><dt class="text-sm text-slate">Completed</dt><dd class="font-bold">30 November 2026</dd></div>
+<div><dt class="text-sm text-slate">Issued</dt><dd class="font-bold">3 December 2026</dd></div>
+</dl>
+<p class="mt-8 w-44 border-t border-ink pt-2 text-sm text-slate">Signature</p>
+</div>
+<div class="flex items-center gap-5 border-t-2 border-dashed border-field p-6 sm:flex-col sm:justify-center sm:border-t-0 sm:border-s-2 sm:text-center">
+<svg viewBox="-2 -2 41 41" shape-rendering="crispEdges" role="img" aria-label="QR" class="bg-white size-24 shrink-0 sm:size-28"><path fill="#0E1B2C" d="M0 0h1v1h-1zM1 0h1v1h-1zM2 0h1v1h-1zM3 0h1v1h-1zM4 0h1v1h-1zM5 0h1v1h-1zM6 0h1v1h-1zM8 0h1v1h-1zM12 0h1v1h-1zM14 0h1v1h-1zM16 0h1v1h-1zM19 0h1v1h-1zM20 0h1v1h-1zM21 0h1v1h-1zM22 0h1v1h-1zM25 0h1v1h-1zM26 0h1v1h-1zM27 0h1v1h-1zM30 0h1v1h-1zM31 0h1v1h-1zM32 0h1v1h-1zM33 0h1v1h-1zM34 0h1v1h-1zM35 0h1v1h-1zM36 0h1v1h-1zM0 1h1v1h-1zM6 1h1v1h-1zM10 1h1v1h-1zM12 1h1v1h-1zM14 1h1v1h-1zM15 1h1v1h-1zM19 1h1v1h-1zM21 1h1v1h-1zM22 1h1v1h-1zM25 1h1v1h-1zM28 1h1v1h-1zM30 1h1v1h-1zM36 1h1v1h-1zM0 2h1v1h-1zM2 2h1v1h-1zM3 2h1v1h-1zM4 2h1v1h-1zM6 2h1v1h-1zM9 2h1v1h-1zM11 2h1v1h-1zM13 2h1v1h-1zM16 2h1v1h-1zM17 2h1v1h-1zM21 2h1v1h-1zM22 2h1v1h-1zM23 2h1v1h-1zM26 2h1v1h-1zM27 2h1v1h-1zM28 2h1v1h-1zM30 2h1v1h-1zM32 2h1v1h-1zM33 2h1v1h-1zM34 2h1v1h-1zM36 2h1v1h-1zM0 3h1v1h-1zM2 3h1v1h-1zM3 3h1v1h-1zM4 3h1v1h-1zM6 3h1v1h-1zM8 3h1v1h-1zM12 3h1v1h-1zM18 3h1v1h-1zM20 3h1v1h-1zM23 3h1v1h-1zM25 3h1v1h-1zM26 3h1v1h-1zM27 3h1v1h-1zM28 3h1v1h-1zM30 3h1v1h-1zM32 3h1v1h-1zM33 3h1v1h-1zM34 3h1v1h-1zM36 3h1v1h-1zM0 4h1v1h-1zM2 4h1v1h-1zM3 4h1v1h-1zM4 4h1v1h-1zM6 4h1v1h-1zM8 4h1v1h-1zM9 4h1v1h-1zM10 4h1v1h-1zM11 4h1v1h-1zM13 4h1v1h-1zM14 4h1v1h-1zM17 4h1v1h-1zM18 4h1v1h-1zM21 4h1v1h-1zM23 4h1v1h-1zM24 4h1v1h-1zM27 4h1v1h-1zM28 4h1v1h-1zM30 4h1v1h-1zM32 4h1v1h-1zM33 4h1v1h-1zM34 4h1v1h-1zM36 4h1v1h-1zM0 5h1v1h-1zM6 5h1v1h-1zM8 5h1v1h-1zM11 5h1v1h-1zM12 5h1v1h-1zM14 5h1v1h-1zM16 5h1v1h-1zM17 5h1v1h-1zM19 5h1v1h-1zM20 5h1v1h-1zM24 5h1v1h-1zM25 5h1v1h-1zM30 5h1v1h-1zM36 5h1v1h-1zM0 6h1v1h-1zM1 6h1v1h-1zM2 6h1v1h-1zM3 6h1v1h-1zM4 6h1v1h-1zM5 6h1v1h-1zM6 6h1v1h-1zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM14 6h1v1h-1zM16 6h1v1h-1zM18 6h1v1h-1zM20 6h1v1h-1zM22 6h1v1h-1zM24 6h1v1h-1zM26 6h1v1h-1zM28 6h1v1h-1zM30 6h1v1h-1zM31 6h1v1h-1zM32 6h1v1h-1zM33 6h1v1h-1zM34 6h1v1h-1zM35 6h1v1h-1zM36 6h1v1h-1zM8 7h1v1h-1zM10 7h1v1h-1zM12 7h1v1h-1zM13 7h1v1h-1zM15 7h1v1h-1zM16 7h1v1h-1zM19 7h1v1h-1zM20 7h1v1h-1zM21 7h1v1h-1zM22 7h1v1h-1zM26 7h1v1h-1zM27 7h1v1h-1zM0 8h1v1h-1zM4 8h1v1h-1zM6 8h1v1h-1zM7 8h1v1h-1zM8 8h1v1h-1zM9 8h1v1h-1zM12 8h1v1h-1zM15 8h1v1h-1zM16 8h1v1h-1zM20 8h1v1h-1zM26 8h1v1h-1zM29 8h1v1h-1zM30 8h1v1h-1zM31 8h1v1h-1zM32 8h1v1h-1zM33 8h1v1h-1zM36 8h1v1h-1zM0 9h1v1h-1zM2 9h1v1h-1zM4 9h1v1h-1zM7 9h1v1h-1zM10 9h1v1h-1zM12 9h1v1h-1zM13 9h1v1h-1zM18 9h1v1h-1zM19 9h1v1h-1zM21 9h1v1h-1zM25 9h1v1h-1zM28 9h1v1h-1zM32 9h1v1h-1zM34 9h1v1h-1zM35 9h1v1h-1zM5 10h1v1h-1zM6 10h1v1h-1zM7 10h1v1h-1zM8 10h1v1h-1zM9 10h1v1h-1zM10 10h1v1h-1zM13 10h1v1h-1zM14 10h1v1h-1zM15 10h1v1h-1zM17 10h1v1h-1zM18 10h1v1h-1zM19 10h1v1h-1zM21 10h1v1h-1zM22 10h1v1h-1zM23 10h1v1h-1zM25 10h1v1h-1zM26 10h1v1h-1zM27 10h1v1h-1zM32 10h1v1h-1zM34 10h1v1h-1zM1 11h1v1h-1zM2 11h1v1h-1zM3 11h1v1h-1zM8 11h1v1h-1zM9 11h1v1h-1zM11 11h1v1h-1zM13 11h1v1h-1zM15 11h1v1h-1zM16 11h1v1h-1zM17 11h1v1h-1zM18 11h1v1h-1zM19 11h1v1h-1zM20 11h1v1h-1zM21 11h1v1h-1zM23 11h1v1h-1zM24 11h1v1h-1zM28 11h1v1h-1zM34 11h1v1h-1zM35 11h1v1h-1zM0 12h1v1h-1zM1 12h1v1h-1zM3 12h1v1h-1zM4 12h1v1h-1zM5 12h1v1h-1zM6 12h1v1h-1zM11 12h1v1h-1zM12 12h1v1h-1zM16 12h1v1h-1zM17 12h1v1h-1zM20 12h1v1h-1zM21 12h1v1h-1zM22 12h1v1h-1zM24 12h1v1h-1zM26 12h1v1h-1zM27 12h1v1h-1zM29 12h1v1h-1zM30 12h1v1h-1zM31 12h1v1h-1zM33 12h1v1h-1zM34 12h1v1h-1zM35 12h1v1h-1zM36 12h1v1h-1zM0 13h1v1h-1zM4 13h1v1h-1zM8 13h1v1h-1zM12 13h1v1h-1zM15 13h1v1h-1zM16 13h1v1h-1zM21 13h1v1h-1zM23 13h1v1h-1zM25 13h1v1h-1zM26 13h1v1h-1zM27 13h1v1h-1zM28 13h1v1h-1zM32 13h1v1h-1zM33 13h1v1h-1zM35 13h1v1h-1zM3 14h1v1h-1zM4 14h1v1h-1zM5 14h1v1h-1zM6 14h1v1h-1zM9 14h1v1h-1zM10 14h1v1h-1zM15 14h1v1h-1zM17 14h1v1h-1zM20 14h1v1h-1zM23 14h1v1h-1zM24 14h1v1h-1zM25 14h1v1h-1zM26 14h1v1h-1zM27 14h1v1h-1zM28 14h1v1h-1zM29 14h1v1h-1zM30 14h1v1h-1zM31 14h1v1h-1zM32 14h1v1h-1zM33 14h1v1h-1zM34 14h1v1h-1zM0 15h1v1h-1zM4 15h1v1h-1zM7 15h1v1h-1zM11 15h1v1h-1zM12 15h1v1h-1zM13 15h1v1h-1zM14 15h1v1h-1zM17 15h1v1h-1zM18 15h1v1h-1zM22 15h1v1h-1zM23 15h1v1h-1zM24 15h1v1h-1zM26 15h1v1h-1zM27 15h1v1h-1zM31 15h1v1h-1zM32 15h1v1h-1zM34 15h1v1h-1zM35 15h1v1h-1zM3 16h1v1h-1zM5 16h1v1h-1zM6 16h1v1h-1zM10 16h1v1h-1zM11 16h1v1h-1zM12 16h1v1h-1zM13 16h1v1h-1zM14 16h1v1h-1zM15 16h1v1h-1zM18 16h1v1h-1zM22 16h1v1h-1zM25 16h1v1h-1zM29 16h1v1h-1zM30 16h1v1h-1zM33 16h1v1h-1zM34 16h1v1h-1zM35 16h1v1h-1zM36 16h1v1h-1zM1 17h1v1h-1zM2 17h1v1h-1zM3 17h1v1h-1zM4 17h1v1h-1zM7 17h1v1h-1zM10 17h1v1h-1zM11 17h1v1h-1zM12 17h1v1h-1zM14 17h1v1h-1zM16 17h1v1h-1zM19 17h1v1h-1zM20 17h1v1h-1zM21 17h1v1h-1zM23 17h1v1h-1zM24 17h1v1h-1zM26 17h1v1h-1zM28 17h1v1h-1zM32 17h1v1h-1zM35 17h1v1h-1zM0 18h1v1h-1zM3 18h1v1h-1zM4 18h1v1h-1zM5 18h1v1h-1zM6 18h1v1h-1zM7 18h1v1h-1zM9 18h1v1h-1zM10 18h1v1h-1zM11 18h1v1h-1zM12 18h1v1h-1zM13 18h1v1h-1zM16 18h1v1h-1zM20 18h1v1h-1zM23 18h1v1h-1zM24 18h1v1h-1zM25 18h1v1h-1zM26 18h1v1h-1zM27 18h1v1h-1zM28 18h1v1h-1zM30 18h1v1h-1zM31 18h1v1h-1zM33 18h1v1h-1zM34 18h1v1h-1zM2 19h1v1h-1zM3 19h1v1h-1zM5 19h1v1h-1zM7 19h1v1h-1zM14 19h1v1h-1zM17 19h1v1h-1zM21 19h1v1h-1zM23 19h1v1h-1zM27 19h1v1h-1zM31 19h1v1h-1zM34 19h1v1h-1zM35 19h1v1h-1zM4 20h1v1h-1zM6 20h1v1h-1zM9 20h1v1h-1zM10 20h1v1h-1zM15 20h1v1h-1zM17 20h1v1h-1zM19 20h1v1h-1zM20 20h1v1h-1zM21 20h1v1h-1zM23 20h1v1h-1zM28 20h1v1h-1zM29 20h1v1h-1zM30 20h1v1h-1zM31 20h1v1h-1zM34 20h1v1h-1zM2 21h1v1h-1zM3 21h1v1h-1zM5 21h1v1h-1zM12 21h1v1h-1zM13 21h1v1h-1zM15 21h1v1h-1zM16 21h1v1h-1zM17 21h1v1h-1zM18 21h1v1h-1zM23 21h1v1h-1zM26 21h1v1h-1zM27 21h1v1h-1zM28 21h1v1h-1zM31 21h1v1h-1zM32 21h1v1h-1zM35 21h1v1h-1zM0 22h1v1h-1zM1 22h1v1h-1zM2 22h1v1h-1zM3 22h1v1h-1zM4 22h1v1h-1zM5 22h1v1h-1zM6 22h1v1h-1zM7 22h1v1h-1zM9 22h1v1h-1zM10 22h1v1h-1zM12 22h1v1h-1zM13 22h1v1h-1zM15 22h1v1h-1zM16 22h1v1h-1zM18 22h1v1h-1zM21 22h1v1h-1zM22 22h1v1h-1zM23 22h1v1h-1zM25 22h1v1h-1zM27 22h1v1h-1zM28 22h1v1h-1zM31 22h1v1h-1zM32 22h1v1h-1zM33 22h1v1h-1zM34 22h1v1h-1zM0 23h1v1h-1zM3 23h1v1h-1zM4 23h1v1h-1zM7 23h1v1h-1zM8 23h1v1h-1zM10 23h1v1h-1zM12 23h1v1h-1zM13 23h1v1h-1zM14 23h1v1h-1zM16 23h1v1h-1zM19 23h1v1h-1zM21 23h1v1h-1zM23 23h1v1h-1zM26 23h1v1h-1zM28 23h1v1h-1zM29 23h1v1h-1zM30 23h1v1h-1zM31 23h1v1h-1zM32 23h1v1h-1zM34 23h1v1h-1zM36 23h1v1h-1zM1 24h1v1h-1zM2 24h1v1h-1zM4 24h1v1h-1zM5 24h1v1h-1zM6 24h1v1h-1zM8 24h1v1h-1zM11 24h1v1h-1zM16 24h1v1h-1zM19 24h1v1h-1zM20 24h1v1h-1zM23 24h1v1h-1zM26 24h1v1h-1zM28 24h1v1h-1zM29 24h1v1h-1zM30 24h1v1h-1zM31 24h1v1h-1zM33 24h1v1h-1zM34 24h1v1h-1zM35 24h1v1h-1zM0 25h1v1h-1zM1 25h1v1h-1zM2 25h1v1h-1zM4 25h1v1h-1zM8 25h1v1h-1zM10 25h1v1h-1zM11 25h1v1h-1zM12 25h1v1h-1zM17 25h1v1h-1zM18 25h1v1h-1zM19 25h1v1h-1zM21 25h1v1h-1zM22 25h1v1h-1zM23 25h1v1h-1zM24 25h1v1h-1zM25 25h1v1h-1zM28 25h1v1h-1zM29 25h1v1h-1zM32 25h1v1h-1zM33 25h1v1h-1zM2 26h1v1h-1zM5 26h1v1h-1zM6 26h1v1h-1zM7 26h1v1h-1zM8 26h1v1h-1zM11 26h1v1h-1zM12 26h1v1h-1zM13 26h1v1h-1zM14 26h1v1h-1zM15 26h1v1h-1zM18 26h1v1h-1zM19 26h1v1h-1zM23 26h1v1h-1zM24 26h1v1h-1zM25 26h1v1h-1zM26 26h1v1h-1zM27 26h1v1h-1zM32 26h1v1h-1zM34 26h1v1h-1zM2 27h1v1h-1zM3 27h1v1h-1zM4 27h1v1h-1zM5 27h1v1h-1zM7 27h1v1h-1zM8 27h1v1h-1zM9 27h1v1h-1zM10 27h1v1h-1zM12 27h1v1h-1zM15 27h1v1h-1zM16 27h1v1h-1zM17 27h1v1h-1zM19 27h1v1h-1zM20 27h1v1h-1zM21 27h1v1h-1zM23 27h1v1h-1zM24 27h1v1h-1zM26 27h1v1h-1zM29 27h1v1h-1zM31 27h1v1h-1zM33 27h1v1h-1zM34 27h1v1h-1zM35 27h1v1h-1zM0 28h1v1h-1zM1 28h1v1h-1zM6 28h1v1h-1zM7 28h1v1h-1zM9 28h1v1h-1zM14 28h1v1h-1zM16 28h1v1h-1zM17 28h1v1h-1zM18 28h1v1h-1zM21 28h1v1h-1zM22 28h1v1h-1zM23 28h1v1h-1zM24 28h1v1h-1zM27 28h1v1h-1zM28 28h1v1h-1zM29 28h1v1h-1zM30 28h1v1h-1zM31 28h1v1h-1zM32 28h1v1h-1zM34 28h1v1h-1zM35 28h1v1h-1zM36 28h1v1h-1zM8 29h1v1h-1zM9 29h1v1h-1zM10 29h1v1h-1zM11 29h1v1h-1zM12 29h1v1h-1zM13 29h1v1h-1zM15 29h1v1h-1zM16 29h1v1h-1zM18 29h1v1h-1zM21 29h1v1h-1zM23 29h1v1h-1zM25 29h1v1h-1zM26 29h1v1h-1zM27 29h1v1h-1zM28 29h1v1h-1zM32 29h1v1h-1zM0 30h1v1h-1zM1 30h1v1h-1zM2 30h1v1h-1zM3 30h1v1h-1zM4 30h1v1h-1zM5 30h1v1h-1zM6 30h1v1h-1zM8 30h1v1h-1zM10 30h1v1h-1zM12 30h1v1h-1zM13 30h1v1h-1zM15 30h1v1h-1zM16 30h1v1h-1zM17 30h1v1h-1zM20 30h1v1h-1zM23 30h1v1h-1zM25 30h1v1h-1zM28 30h1v1h-1zM30 30h1v1h-1zM32 30h1v1h-1zM0 31h1v1h-1zM6 31h1v1h-1zM9 31h1v1h-1zM15 31h1v1h-1zM16 31h1v1h-1zM17 31h1v1h-1zM18 31h1v1h-1zM22 31h1v1h-1zM23 31h1v1h-1zM24 31h1v1h-1zM28 31h1v1h-1zM32 31h1v1h-1zM33 31h1v1h-1zM34 31h1v1h-1zM35 31h1v1h-1zM0 32h1v1h-1zM2 32h1v1h-1zM3 32h1v1h-1zM4 32h1v1h-1zM6 32h1v1h-1zM8 32h1v1h-1zM9 32h1v1h-1zM11 32h1v1h-1zM13 32h1v1h-1zM14 32h1v1h-1zM18 32h1v1h-1zM22 32h1v1h-1zM24 32h1v1h-1zM25 32h1v1h-1zM28 32h1v1h-1zM29 32h1v1h-1zM30 32h1v1h-1zM31 32h1v1h-1zM32 32h1v1h-1zM33 32h1v1h-1zM34 32h1v1h-1zM35 32h1v1h-1zM36 32h1v1h-1zM0 33h1v1h-1zM2 33h1v1h-1zM3 33h1v1h-1zM4 33h1v1h-1zM6 33h1v1h-1zM10 33h1v1h-1zM11 33h1v1h-1zM12 33h1v1h-1zM13 33h1v1h-1zM14 33h1v1h-1zM16 33h1v1h-1zM17 33h1v1h-1zM19 33h1v1h-1zM20 33h1v1h-1zM23 33h1v1h-1zM24 33h1v1h-1zM26 33h1v1h-1zM27 33h1v1h-1zM29 33h1v1h-1zM30 33h1v1h-1zM31 33h1v1h-1zM33 33h1v1h-1zM34 33h1v1h-1zM36 33h1v1h-1zM0 34h1v1h-1zM2 34h1v1h-1zM3 34h1v1h-1zM4 34h1v1h-1zM6 34h1v1h-1zM10 34h1v1h-1zM11 34h1v1h-1zM12 34h1v1h-1zM14 34h1v1h-1zM16 34h1v1h-1zM17 34h1v1h-1zM18 34h1v1h-1zM20 34h1v1h-1zM21 34h1v1h-1zM22 34h1v1h-1zM23 34h1v1h-1zM24 34h1v1h-1zM27 34h1v1h-1zM28 34h1v1h-1zM29 34h1v1h-1zM30 34h1v1h-1zM0 35h1v1h-1zM6 35h1v1h-1zM12 35h1v1h-1zM14 35h1v1h-1zM17 35h1v1h-1zM18 35h1v1h-1zM21 35h1v1h-1zM23 35h1v1h-1zM24 35h1v1h-1zM26 35h1v1h-1zM27 35h1v1h-1zM29 35h1v1h-1zM30 35h1v1h-1zM32 35h1v1h-1zM34 35h1v1h-1zM35 35h1v1h-1zM0 36h1v1h-1zM1 36h1v1h-1zM2 36h1v1h-1zM3 36h1v1h-1zM4 36h1v1h-1zM5 36h1v1h-1zM6 36h1v1h-1zM8 36h1v1h-1zM9 36h1v1h-1zM12 36h1v1h-1zM15 36h1v1h-1zM16 36h1v1h-1zM17 36h1v1h-1zM19 36h1v1h-1zM20 36h1v1h-1zM21 36h1v1h-1zM22 36h1v1h-1zM23 36h1v1h-1zM29 36h1v1h-1zM30 36h1v1h-1zM31 36h1v1h-1zM33 36h1v1h-1zM34 36h1v1h-1zM35 36h1v1h-1zM36 36h1v1h-1z"/></svg>
+<div>
+<p class="text-sm text-slate">Certificate code</p>
+<p lang="en" class="code mt-1 whitespace-nowrap font-bold">TKA-7K2M-94QX</p>
+<p class="mt-2 text-sm text-slate">Scan to verify</p>
+</div>
+</div>
+</article>
+<figcaption class="mt-3 text-sm text-slate">Sample certificate</figcaption>
+</figure>
+<div>
+<p class="text-lg">Every certificate has its own code. An employer can enter it on this website and see your name, course and completion date.</p>
+<a href="#verify" class="go mt-3">Verify a certificate<svg aria-hidden="true" class="shrink-0 size-5 rtl:-scale-x-100"  xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /> </svg>
+</a>
+</div>
+</div>
+</div>
+</section>
+
+
+<section class="on-ink section" aria-labelledby="simulators" x-data="{ sim: 'sabre' }">
+<div class="wrap">
+<div class="grid gap-5 lg:grid-cols-2 lg:gap-16">
+<h2 id="simulators">What does a ticketing agent actually type?</h2>
+<p class="lead text-ink-muted">A GDS is the system travel agents use to see flights and book seats across many airlines. It works with short commands. Our simulators let you practise them safely, without touching a real booking.</p>
+</div>
+<div class="mt-10 rounded-lg border border-ink-line bg-ink-deep">
+<div class="flex flex-wrap items-center justify-between gap-4 border-b border-ink-line p-4 sm:px-8">
+<p class="font-bold">Task: find flights from Dhaka to Dubai on 15 January</p>
+<div role="group" aria-label="Choose a system" lang="en" class="flex gap-1.5">
+<button type="button" @click="sim = 'sabre'" :aria-pressed="sim === 'sabre'" aria-pressed="true" class="min-h-11 rounded-sm border border-ink-line px-3 font-bold sm:px-4 aria-pressed:border-white aria-pressed:bg-white aria-pressed:text-ink">Sabre</button>
+<button type="button" @click="sim = 'amadeus'" :aria-pressed="sim === 'amadeus'" aria-pressed="false" class="min-h-11 rounded-sm border border-ink-line px-3 font-bold sm:px-4 aria-pressed:border-white aria-pressed:bg-white aria-pressed:text-ink">Amadeus</button>
+<button type="button" @click="sim = 'galileo'" :aria-pressed="sim === 'galileo'" aria-pressed="false" class="min-h-11 rounded-sm border border-ink-line px-3 font-bold sm:px-4 aria-pressed:border-white aria-pressed:bg-white aria-pressed:text-ink">Galileo</button>
+</div>
+</div>
+<div aria-live="polite" class="p-4 py-8 sm:p-8 lg:py-12">
+<div x-show="sim === 'sabre'" >
+<dl dir="ltr" class="grid gap-px sm:flex sm:justify-center">
+<div class="flex items-center gap-4 py-2 sm:block sm:py-0">
+<dt lang="en" class="code min-w-24 border-b-4 border-runway-light pb-1 text-2xl font-bold max-sm:w-28 sm:border-b-0 sm:px-1 sm:pb-3 sm:text-center sm:text-5xl lg:text-7xl">1</dt>
+<dd dir="auto" class="text-ink-muted sm:mx-1 sm:border-t-4 sm:border-runway-light sm:pt-3 sm:text-center">Show available flights</dd>
+</div>
+<div class="flex items-center gap-4 py-2 sm:block sm:py-0">
+<dt lang="en" class="code min-w-24 border-b-4 border-runway-light pb-1 text-2xl font-bold max-sm:w-28 sm:border-b-0 sm:px-1 sm:pb-3 sm:text-center sm:text-5xl lg:text-7xl">15JAN</dt>
+<dd dir="auto" class="text-ink-muted sm:mx-1 sm:border-t-4 sm:border-runway-light sm:pt-3 sm:text-center">Travel date</dd>
+</div>
+<div class="flex items-center gap-4 py-2 sm:block sm:py-0">
+<dt lang="en" class="code min-w-24 border-b-4 border-runway-light pb-1 text-2xl font-bold max-sm:w-28 sm:border-b-0 sm:px-1 sm:pb-3 sm:text-center sm:text-5xl lg:text-7xl">DAC</dt>
+<dd dir="auto" class="text-ink-muted sm:mx-1 sm:border-t-4 sm:border-runway-light sm:pt-3 sm:text-center">From Dhaka</dd>
+</div>
+<div class="flex items-center gap-4 py-2 sm:block sm:py-0">
+<dt lang="en" class="code min-w-24 border-b-4 border-runway-light pb-1 text-2xl font-bold max-sm:w-28 sm:border-b-0 sm:px-1 sm:pb-3 sm:text-center sm:text-5xl lg:text-7xl">DXB</dt>
+<dd dir="auto" class="text-ink-muted sm:mx-1 sm:border-t-4 sm:border-runway-light sm:pt-3 sm:text-center">To Dubai</dd>
+</div>
+</dl>
+</div>
+<div x-show="sim === 'amadeus'"  x-cloak >
+<dl dir="ltr" class="grid gap-px sm:flex sm:justify-center">
+<div class="flex items-center gap-4 py-2 sm:block sm:py-0">
+<dt lang="en" class="code min-w-24 border-b-4 border-runway-light pb-1 text-2xl font-bold max-sm:w-28 sm:border-b-0 sm:px-1 sm:pb-3 sm:text-center sm:text-5xl lg:text-7xl">AN</dt>
+<dd dir="auto" class="text-ink-muted sm:mx-1 sm:border-t-4 sm:border-runway-light sm:pt-3 sm:text-center">Show available flights</dd>
+</div>
+<div class="flex items-center gap-4 py-2 sm:block sm:py-0">
+<dt lang="en" class="code min-w-24 border-b-4 border-runway-light pb-1 text-2xl font-bold max-sm:w-28 sm:border-b-0 sm:px-1 sm:pb-3 sm:text-center sm:text-5xl lg:text-7xl">15JAN</dt>
+<dd dir="auto" class="text-ink-muted sm:mx-1 sm:border-t-4 sm:border-runway-light sm:pt-3 sm:text-center">Travel date</dd>
+</div>
+<div class="flex items-center gap-4 py-2 sm:block sm:py-0">
+<dt lang="en" class="code min-w-24 border-b-4 border-runway-light pb-1 text-2xl font-bold max-sm:w-28 sm:border-b-0 sm:px-1 sm:pb-3 sm:text-center sm:text-5xl lg:text-7xl">DAC</dt>
+<dd dir="auto" class="text-ink-muted sm:mx-1 sm:border-t-4 sm:border-runway-light sm:pt-3 sm:text-center">From Dhaka</dd>
+</div>
+<div class="flex items-center gap-4 py-2 sm:block sm:py-0">
+<dt lang="en" class="code min-w-24 border-b-4 border-runway-light pb-1 text-2xl font-bold max-sm:w-28 sm:border-b-0 sm:px-1 sm:pb-3 sm:text-center sm:text-5xl lg:text-7xl">DXB</dt>
+<dd dir="auto" class="text-ink-muted sm:mx-1 sm:border-t-4 sm:border-runway-light sm:pt-3 sm:text-center">To Dubai</dd>
+</div>
+</dl>
+</div>
+<div x-show="sim === 'galileo'"  x-cloak >
+<dl dir="ltr" class="grid gap-px sm:flex sm:justify-center">
+<div class="flex items-center gap-4 py-2 sm:block sm:py-0">
+<dt lang="en" class="code min-w-24 border-b-4 border-runway-light pb-1 text-2xl font-bold max-sm:w-28 sm:border-b-0 sm:px-1 sm:pb-3 sm:text-center sm:text-5xl lg:text-7xl">A</dt>
+<dd dir="auto" class="text-ink-muted sm:mx-1 sm:border-t-4 sm:border-runway-light sm:pt-3 sm:text-center">Show available flights</dd>
+</div>
+<div class="flex items-center gap-4 py-2 sm:block sm:py-0">
+<dt lang="en" class="code min-w-24 border-b-4 border-runway-light pb-1 text-2xl font-bold max-sm:w-28 sm:border-b-0 sm:px-1 sm:pb-3 sm:text-center sm:text-5xl lg:text-7xl">15JAN</dt>
+<dd dir="auto" class="text-ink-muted sm:mx-1 sm:border-t-4 sm:border-runway-light sm:pt-3 sm:text-center">Travel date</dd>
+</div>
+<div class="flex items-center gap-4 py-2 sm:block sm:py-0">
+<dt lang="en" class="code min-w-24 border-b-4 border-runway-light pb-1 text-2xl font-bold max-sm:w-28 sm:border-b-0 sm:px-1 sm:pb-3 sm:text-center sm:text-5xl lg:text-7xl">DAC</dt>
+<dd dir="auto" class="text-ink-muted sm:mx-1 sm:border-t-4 sm:border-runway-light sm:pt-3 sm:text-center">From Dhaka</dd>
+</div>
+<div class="flex items-center gap-4 py-2 sm:block sm:py-0">
+<dt lang="en" class="code min-w-24 border-b-4 border-runway-light pb-1 text-2xl font-bold max-sm:w-28 sm:border-b-0 sm:px-1 sm:pb-3 sm:text-center sm:text-5xl lg:text-7xl">DXB</dt>
+<dd dir="auto" class="text-ink-muted sm:mx-1 sm:border-t-4 sm:border-runway-light sm:pt-3 sm:text-center">To Dubai</dd>
+</div>
+</dl>
+</div>
+</div>
+</div>
+<div class="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3">
+<a  href="/airintern-prototype/simulators/"  class="btn btn-primary">
+Compare simulator plans
+</a>
+<p class="flex items-center gap-2 text-ink-muted"><svg aria-hidden="true" class="shrink-0 size-5"  xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <circle cx="12" cy="12" r="10" /> <path d="M12 6v6l4 2" /> </svg>
+Launching soon</p>
+</div>
+</div>
+</section>
+
+
+<section class="section" aria-labelledby="stories">
+<div class="wrap">
+<div class="flex flex-wrap items-center justify-between gap-4"><h2 id="stories">What learners say</h2><p class="inline-flex items-center gap-2 rounded-sm bg-warning-tint px-3 py-1.5 text-sm text-warning"><svg aria-hidden="true" class="shrink-0 size-4"  xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <circle cx="12" cy="12" r="10" /> <path d="M12 16v-4" /> <path d="M12 8h.01" /> </svg>
+These are samples. Real stories will replace them before launch.</p>
+</div>
+<div class="mt-10 grid gap-10 lg:grid-cols-[1.6fr_1fr] lg:gap-16">
+<figure class="grid content-start gap-6 sm:grid-cols-[11rem_1fr] sm:gap-8">
+<div class="ph max-sm:w-36" style="aspect-ratio: 4/5">
+<div class="grid justify-items-center gap-2">
+<svg aria-hidden="true" class="shrink-0 size-7"  xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <rect width="18" height="18" x="3" y="3" rx="2" ry="2" /> <circle cx="9" cy="9" r="2" /> <path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21" /> </svg>
+<p>Photo needed: Sample student 1</p>
+<p>Size: ⁦440 × 550 px⁩</p>
+</div>
+</div>
+<div>
+<blockquote class="text-h3 font-bold leading-snug">[Sample story] I knew nothing about airline codes. After the course I could build a booking on my own and explain each step in my interview.</blockquote>
+<figcaption class="mt-5"><span class="block font-bold">Sample student 1</span><span class="text-slate">Completed: Sabre Master Class</span></figcaption>
+</div>
+</figure>
+<div class="grid content-start gap-8 border-line max-lg:border-t max-lg:pt-8 lg:border-s lg:ps-10">
+<figure><blockquote class="text-lg">[Sample story] I was already selling tickets. The accounting course fixed how we track supplier payments.</blockquote><figcaption class="mt-2 text-sm"><span class="font-bold">Sample student 2</span><span class="block text-slate">Completed: Travel Accounting</span></figcaption></figure>
+<figure><blockquote class="text-lg">[Sample story] The assignment feedback helped most. I could see exactly what was wrong in my visa file.</blockquote><figcaption class="mt-2 text-sm"><span class="font-bold">Sample student 3</span><span class="block text-slate">Completed: Visa Processing</span></figcaption></figure>
+<a href="/airintern-prototype/success-stories/" class="go">Read success stories<svg aria-hidden="true" class="shrink-0 size-5 rtl:-scale-x-100"  xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /> </svg>
+</a>
+</div>
+</div>
+</div>
+</section>
+
+
+<section class="section bg-white" aria-labelledby="services">
+<div class="wrap grid gap-10 lg:grid-cols-[1fr_1.5fr] lg:gap-16">
+<div class="self-start lg:sticky lg:top-28">
+<h2 id="services">Own an agency? We can do the work with you</h2>
+<p class="lead mt-4 text-slate">Tell us what you need and we send you a quote.</p>
+<a  href="/airintern-prototype/services/"  class="btn btn-outline mt-6">
+See all services
+</a>
+</div>
+<ul>
+<li class="border-t border-line last:border-b">
+<a href="/airintern-prototype/services/management-system/" class="group flex items-center gap-6 py-5">
+<span class="grow"><span class="block font-bold leading-snug group-hover:text-runway group-hover:underline text-2xl">Travel Agency Management System Package</span><span class="mt-1 block text-slate">A website, accounts management software and Excel sheets to track your business.</span></span>
+<svg aria-hidden="true" class="shrink-0 rtl:-scale-x-100 size-6 text-runway"  xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /> </svg>
+</a>
+</li>
+<li class="border-t border-line last:border-b">
+<a href="/airintern-prototype/services/web-development/" class="group flex items-center gap-6 py-5">
+<span class="grow"><span class="block font-bold leading-snug group-hover:text-runway group-hover:underline text-xl">Web Development</span><span class="mt-1 block text-slate">Websites for tours, tickets and visa services.</span></span>
+<svg aria-hidden="true" class="shrink-0 rtl:-scale-x-100 size-6 text-runway"  xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /> </svg>
+</a>
+</li>
+<li class="border-t border-line last:border-b">
+<a href="/airintern-prototype/services/digital-marketing/" class="group flex items-center gap-6 py-5">
+<span class="grow"><span class="block font-bold leading-snug group-hover:text-runway group-hover:underline text-xl">Digital Marketing</span><span class="mt-1 block text-slate">Facebook and Google campaigns, planned and reported.</span></span>
+<svg aria-hidden="true" class="shrink-0 rtl:-scale-x-100 size-6 text-runway"  xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /> </svg>
+</a>
+</li>
+<li class="border-t border-line last:border-b">
+<a href="/airintern-prototype/services/graphic-design/" class="group flex items-center gap-6 py-5">
+<span class="grow"><span class="block font-bold leading-snug group-hover:text-runway group-hover:underline text-xl">Graphic Design</span><span class="mt-1 block text-slate">Offers, posters and social posts.</span></span>
+<svg aria-hidden="true" class="shrink-0 rtl:-scale-x-100 size-6 text-runway"  xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /> </svg>
+</a>
+</li>
+<li class="border-t border-line last:border-b">
+<a href="/airintern-prototype/services/video-editing/" class="group flex items-center gap-6 py-5">
+<span class="grow"><span class="block font-bold leading-snug group-hover:text-runway group-hover:underline text-xl">Video Editing</span><span class="mt-1 block text-slate">Tour videos, reels and class recordings.</span></span>
+<svg aria-hidden="true" class="shrink-0 rtl:-scale-x-100 size-6 text-runway"  xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /> </svg>
+</a>
+</li>
+<li class="border-t border-line last:border-b">
+<a href="/airintern-prototype/services/ai-automation/" class="group flex items-center gap-6 py-5">
+<span class="grow"><span class="block font-bold leading-snug group-hover:text-runway group-hover:underline text-xl">AI Automation</span><span class="mt-1 block text-slate">Replies, reports and follow-ups that run by themselves.</span></span>
+<svg aria-hidden="true" class="shrink-0 rtl:-scale-x-100 size-6 text-runway"  xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /> </svg>
+</a>
+</li>
+</ul>
+</div>
+</section>
+
+
+<section class="section">
+<div class="wrap grid gap-12 lg:grid-cols-2 lg:gap-0">
+<div class="lg:pe-16">
+<h2 class="text-h3! sm:text-4xl!">Not sure which course fits you?</h2>
+<p class="lead mt-4 text-slate">Book a free career consultation. We ask about your education, experience and goal, then suggest a route. You do not have to buy anything.</p>
+<a  href="/airintern-prototype/career-consultation/"  class="btn btn-primary mt-6">
+Book a free consultation
+</a>
+</div>
+<div id="verify" class="border-line max-lg:border-t max-lg:pt-12 lg:border-s lg:ps-16">
+<h2 class="text-h3! sm:text-4xl!">Checking someone’s certificate?</h2>
+<p class="lead mt-4 text-slate">Enter the code from the certificate to see if it is real.</p>
+<form novalidate x-data="verifyForm('https:\/\/emdartdev.github.io\/airintern-prototype\/verify', JSON.parse('{\u0022label\u0022:\u0022Certificate code\u0022,\u0022button\u0022:\u0022Check certificate\u0022,\u0022hint\u0022:\u0022The code is printed under the QR code. Example: TKA-7K2M-94QX\u0022,\u0022empty\u0022:\u0022Enter the certificate code first.\u0022,\u0022invalid\u0022:\u0022This code is not complete. It should look like TKA-XXXX-XXXX.\u0022,\u0022loading\u0022:\u0022Checking…\u0022}'))" @submit.prevent="submit" class="mt-6">
+<label for="verify-code" class="mb-2 block font-bold">Certificate code</label>
+<div class="flex flex-col gap-3 sm:flex-row">
+<input id="verify-code" x-ref="input" x-model="code" @input="error = ''" class="field code uppercase rtl:text-right" type="text" autocomplete="off" spellcheck="false" autocapitalize="characters" placeholder="TKA-XXXX-XXXX" maxlength="20" aria-describedby="verify-code-hint verify-code-error" :aria-invalid="!!error">
+<button class="btn btn-outline shrink-0" :aria-disabled="busy"><span x-text="busy ? 'Checking…' : 'Check certificate'">Check certificate</span></button>
+</div>
+<p id="verify-code-error" role="alert" class="mt-2 flex items-start gap-2 font-bold text-error" x-show="error" x-cloak><svg aria-hidden="true" class="shrink-0 size-5 mt-0.5"  xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3" /> <path d="M12 9v4" /> <path d="M12 17h.01" /> </svg>
+<span x-text="error"></span></p>
+<p id="verify-code-hint" class="mt-2 text-sm text-slate" x-show="!error">The code is printed under the QR code. Example: <bdi dir="ltr" class="whitespace-nowrap">TKA-7K2M-94QX</bdi></p>
+</form>
+</div>
+</div>
+</section></main>
+<footer class="border-t border-ink-line on-ink no-print">
+<div class="wrap grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-[1.6fr_1fr_1fr_1fr] lg:gap-8">
+<div>
+<svg class="h-10 w-auto h-20" viewBox="0 0 2000 871" width="92" height="40" role="img" aria-label="Tiketo Academy" fill-rule="evenodd">
+<path fill="#FFFFFF" d="M22 0H378Q390 0 390 12V20A78 78 0 0 0 390 122V130Q390 142 378 142H257V509Q257 527 239 527H151Q133 527 133 509V142H22Q0 142 0 120V104A33 33 0 0 0 0 38V22Q0 0 22 0ZM412 166H486Q504 166 504 184V509Q504 527 486 527H412Q394 527 394 509V184Q394 166 412 166ZM571 0H645Q663 0 663 18V302L775 179Q787 166 803 166H909Q925 166 915 178L801 303L934 516Q940 527 926 527H823Q806 527 797 513L721 392L663 457V509Q663 527 645 527H571Q553 527 553 509V18Q553 0 571 0ZM1316 387H1068A79 79 0 0 0 1201 406L1273 470A185.5 185.5 0 1 1 1316 387ZM1063 316H1208A79 79 0 0 0 1063 316ZM1412 66H1486Q1504 66 1504 84V166H1585Q1603 166 1603 184V243Q1603 261 1585 261H1504V385A42 42 0 0 0 1546 427H1585Q1603 427 1603 445V509Q1603 527 1585 527H1536A142 142 0 0 1 1394 385V261H1360Q1342 261 1342 243V184Q1342 166 1360 166H1394V84Q1394 66 1412 66ZM1629.5 347A185.25 185.25 0 0 1 2000 347A185.25 185.25 0 0 1 1629.5 347ZM1736.5 347A78.5 78.5 0 0 0 1893.5 347A78.5 78.5 0 0 0 1736.5 347Z"/>
+<path fill="#A9C8F5" d="M5 869L87 642H151L233 869H174L161 829H76L63 869ZM91 786H147L119 703ZM539 719H478C469 700 452 690 430 690C396 690 373 716 373 755C373 795 396 821 430 821C452 821 469 810 478 791H539C527 839 485 871 432 871C365 871 317 822 317 755C317 688 365 639 432 639C485 639 527 671 539 719ZM623 869L705 642H769L851 869H792L779 829H694L681 869ZM709 786H765L737 703ZM935 642H1020C1093 642 1139 687 1139 755S1093 869 1020 869H935ZM990 689V822H1017C1059 822 1083 798 1083 755S1059 689 1017 689ZM1223 642H1362V686H1278V732H1353V775H1278V825H1362V869H1223ZM1446 869V642H1512L1575 799L1638 642H1704V869H1648V733L1597 869H1553L1501 733V869ZM1788 642H1850L1894 737L1938 642H2000L1921 794V869H1866V794Z"/>
+<path fill="#FFE08A" d="M389 71A60 60 0 0 1 509 71A60 60 0 0 1 389 71ZM42 138H63Q67 138 67 142V243Q67 247 63 247H42Q38 247 38 243V142Q38 138 42 138ZM37 261H68Q79 261 80 273L91 358Q93 371 81 371H23Q12 371 13 358L25 273Q27 261 37 261Z"/>
+</svg>
+<p class="mt-5 max-w-sm text-ink-muted">Online training in travel agency, aviation and IT skills, taught from Bangladesh.</p>
+<h2 class="mt-7 text-lg!">Contact</h2>
+<ul class="mt-2 grid gap-2 text-ink-muted">
+<li class="flex items-center gap-3"><svg aria-hidden="true" class="shrink-0 size-5"  xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384" /> </svg>
+<bdi>[Phone number]</bdi></li><li class="flex items-center gap-3"><svg aria-hidden="true" class="shrink-0 size-5"  xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7" /> <rect x="2" y="4" width="20" height="16" rx="2" /> </svg>
+<bdi>[Email address]</bdi></li><li class="flex items-center gap-3"><svg aria-hidden="true" class="shrink-0 size-5"  xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" /> <circle cx="12" cy="10" r="3" /> </svg>
+<bdi>[Office address]</bdi></li>            </ul>
+<ul class="-ms-3 mt-4 flex" aria-label="Follow us">
+<li><a href="https://www.facebook.com/" target="_blank" rel="noopener" class="grid size-11 place-items-center hover:text-sign" aria-label="Facebook (opens in a new tab)"><svg aria-hidden="true" class="shrink-0 size-5"  fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z"/></svg>
+</a></li><li><a href="https://www.youtube.com/" target="_blank" rel="noopener" class="grid size-11 place-items-center hover:text-sign" aria-label="YouTube (opens in a new tab)"><svg aria-hidden="true" class="shrink-0 size-5"  fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+</a></li><li><a href="https://www.instagram.com/" target="_blank" rel="noopener" class="grid size-11 place-items-center hover:text-sign" aria-label="Instagram (opens in a new tab)"><svg aria-hidden="true" class="shrink-0 size-5"  fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></svg>
+</a></li>            </ul>
+</div>
+<nav aria-label="Learn">
+<h2 class="text-lg!">Learn</h2>
+<ul class="mt-2"><li><a href="/airintern-prototype/courses/" class="inline-flex min-h-11 items-center text-ink-muted hover:text-white hover:underline">All courses</a></li><li><a href="/airintern-prototype/tracks/air-ticketing-visa-specialization/" class="inline-flex min-h-11 items-center text-ink-muted hover:text-white hover:underline">Career track</a></li><li><a href="/airintern-prototype/master-classes/" class="inline-flex min-h-11 items-center text-ink-muted hover:text-white hover:underline">Master Classes</a></li><li><a href="/airintern-prototype/webinars-seminars/" class="inline-flex min-h-11 items-center text-ink-muted hover:text-white hover:underline">Webinars &amp; Seminars</a></li><li><a href="/airintern-prototype/simulators/" class="inline-flex min-h-11 items-center text-ink-muted hover:text-white hover:underline">Simulators</a></li><li><a href="/airintern-prototype/ebooks/" class="inline-flex min-h-11 items-center text-ink-muted hover:text-white hover:underline">Ebooks</a></li><li><a href="/airintern-prototype/resources/" class="inline-flex min-h-11 items-center text-ink-muted hover:text-white hover:underline">Resources</a></li></ul>
+</nav>
+<nav aria-label="Academy">
+<h2 class="text-lg!">Academy</h2>
+<ul class="mt-2"><li><a href="/airintern-prototype/team/" class="inline-flex min-h-11 items-center text-ink-muted hover:text-white hover:underline">Team</a></li><li><a href="/airintern-prototype/success-stories/" class="inline-flex min-h-11 items-center text-ink-muted hover:text-white hover:underline">Success Stories</a></li><li><a href="/airintern-prototype/blog/" class="inline-flex min-h-11 items-center text-ink-muted hover:text-white hover:underline">Blog</a></li><li><a href="/airintern-prototype/services/" class="inline-flex min-h-11 items-center text-ink-muted hover:text-white hover:underline">Services</a></li><li><a href="/airintern-prototype/affiliate-program/" class="inline-flex min-h-11 items-center text-ink-muted hover:text-white hover:underline">Affiliate Program</a></li><li><a href="/airintern-prototype/study-abroad/" class="inline-flex min-h-11 items-center text-ink-muted hover:text-white hover:underline">Study Abroad</a></li></ul>
+</nav>
+<nav aria-label="Help">
+<h2 class="text-lg!">Help</h2>
+<ul class="mt-2"><li><a href="/airintern-prototype/career-consultation/" class="inline-flex min-h-11 items-center text-ink-muted hover:text-white hover:underline">Career Consultation</a></li><li><a href="/airintern-prototype/verify/" class="inline-flex min-h-11 items-center text-ink-muted hover:text-white hover:underline">Verify Certificate</a></li><li><a href="/airintern-prototype/faq/" class="inline-flex min-h-11 items-center text-ink-muted hover:text-white hover:underline">FAQ</a></li><li><a href="/airintern-prototype/contact/" class="inline-flex min-h-11 items-center text-ink-muted hover:text-white hover:underline">Contact</a></li></ul>
+</nav>
+</div>
+<div class="border-t border-ink-line">
+<div class="wrap grid gap-4 pt-6 pb-24 text-sm text-ink-muted">
+<div class="flex flex-wrap justify-between gap-x-10">
+<div class="flex flex-wrap gap-x-6"><a href="/airintern-prototype/privacy/" class="inline-flex min-h-11 items-center underline underline-offset-4 hover:text-white">Privacy</a><a href="/airintern-prototype/terms/" class="inline-flex min-h-11 items-center underline underline-offset-4 hover:text-white">Terms</a><a href="/airintern-prototype/refund-policy/" class="inline-flex min-h-11 items-center underline underline-offset-4 hover:text-white">Refund Policy</a></div>
+<div class="flex flex-wrap gap-x-6"><a href="/airintern-prototype/" lang="en" dir="ltr" hreflang="en"  aria-current="true"  class="inline-flex min-h-11 items-center hover:text-white aria-[current]:font-bold aria-[current]:text-white">English</a>
+<a href="/airintern-prototype/bn/" lang="bn" dir="ltr" hreflang="bn"  class="inline-flex min-h-11 items-center hover:text-white aria-[current]:font-bold aria-[current]:text-white">বাংলা</a>
+<a href="/airintern-prototype/ar/" lang="ar" dir="rtl" hreflang="ar"  class="inline-flex min-h-11 items-center hover:text-white aria-[current]:font-bold aria-[current]:text-white">العربية</a>
+<a href="/airintern-prototype/zh/" lang="zh-Hans" dir="ltr" hreflang="zh-Hans"  class="inline-flex min-h-11 items-center hover:text-white aria-[current]:font-bold aria-[current]:text-white">中文</a>
+</div>
+</div>
+<p class="max-w-3xl">Sabre, Amadeus and Galileo are trademarks of their respective owners. Tiketo Academy is an independent training provider.</p>
+<p>© 2026 Tiketo Academy</p>
+</div>
+</div>
+</footer>
+<ul aria-label="Chat with us" x-data="contactButtons" :class="clear || 'pointer-events-none opacity-0 focus-within:pointer-events-auto focus-within:opacity-100'" class="float no-print end-4 grid gap-3 transition-opacity">
+<li><a href="https://wa.me/" target="_blank" rel="noopener" class="grid size-12 place-items-center rounded-full border-2 border-white bg-ink text-white shadow-float hover:bg-runway" aria-label="Chat on WhatsApp (opens in a new tab)"><svg aria-hidden="true" class="shrink-0 size-6"  fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+</a></li>
+<li><a href="https://m.me/" target="_blank" rel="noopener" class="grid size-12 place-items-center rounded-full border-2 border-white bg-ink text-white shadow-float hover:bg-runway" aria-label="Chat on Messenger (opens in a new tab)"><svg aria-hidden="true" class="shrink-0 size-6"  fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 0C5.24 0 0 4.952 0 11.64c0 3.499 1.434 6.521 3.769 8.61a.96.96 0 0 1 .323.683l.065 2.135a.96.96 0 0 0 1.347.85l2.381-1.053a.96.96 0 0 1 .641-.046A13 13 0 0 0 12 23.28c6.76 0 12-4.952 12-11.64S18.76 0 12 0m6.806 7.44c.522-.03.971.567.63 1.094l-4.178 6.457a.707.707 0 0 1-.977.208l-3.87-2.504a.44.44 0 0 0-.49.007l-4.363 3.01c-.637.438-1.415-.317-.995-.966l4.179-6.457a.706.706 0 0 1 .977-.21l3.87 2.505c.15.097.344.094.491-.007l4.362-3.008a.7.7 0 0 1 .364-.13"/></svg>
+</a></li>
+</ul>
+<dialog data-autoopen="3"  aria-label="Year-end offer"  class="m-auto w-[min(30rem,calc(100vw-2rem))] max-h-[calc(100dvh-2rem)] rounded-lg bg-white p-0 text-ink shadow-float" x-data="notice('3')" @close="close">
+<img src="https://emdartdev.github.io/airintern-prototype/demo/offer-en.webp" alt="Every course with one payment. Offer ends on 31 January." class="max-h-[calc(100dvh-8rem)] w-full object-contain">
+<div class="flex flex-wrap gap-3 p-4">
+<a  href="/airintern-prototype/all-access/"  class="btn btn-primary grow">
+See the offer
+</a>
+<button type="button" class="btn btn-outline grow" data-close>Close</button>
+</div>
+</dialog>
+<details lang="en" dir="ltr" class="float no-print left-4 rtl:left-auto rtl:right-4 max-w-[calc(100vw-2rem)] rounded-md border-2 border-dashed border-ink bg-white text-ink shadow-float open:z-50">
+<summary class="flex min-h-11 items-center gap-2 px-3 text-sm font-bold"><svg aria-hidden="true" class="shrink-0 size-4"  xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" > <path d="M10 5H3" /> <path d="M12 19H3" /> <path d="M14 3v4" /> <path d="M16 17v4" /> <path d="M21 12h-9" /> <path d="M21 19h-5" /> <path d="M21 5h-7" /> <path d="M8 10v4" /> <path d="M8 12H3" /> </svg>
+Prototype</summary>
+<form method="post" action="/airintern-prototype/prototype/state" class="grid w-80 max-w-full gap-4 border-t border-line p-4">
+                    <fieldset>
+<legend class="mb-1.5 text-sm font-bold">Role</legend>
+<div class="flex flex-wrap gap-1.5">
+<button name="role" value="guest"  aria-pressed="true"  class="min-h-11 rounded-sm border border-field px-3 text-sm aria-pressed:border-runway aria-pressed:bg-runway aria-pressed:font-bold aria-pressed:text-white">Guest</button>
+<button name="role" value="student"  aria-pressed="false"  class="min-h-11 rounded-sm border border-field px-3 text-sm aria-pressed:border-runway aria-pressed:bg-runway aria-pressed:font-bold aria-pressed:text-white">Student in progress</button>
+<button name="role" value="completed"  aria-pressed="false"  class="min-h-11 rounded-sm border border-field px-3 text-sm aria-pressed:border-runway aria-pressed:bg-runway aria-pressed:font-bold aria-pressed:text-white">Completed a course</button>
+<button name="role" value="affiliate"  aria-pressed="false"  class="min-h-11 rounded-sm border border-field px-3 text-sm aria-pressed:border-runway aria-pressed:bg-runway aria-pressed:font-bold aria-pressed:text-white">Active affiliate</button>
+<button name="role" value="admin"  aria-pressed="false"  class="min-h-11 rounded-sm border border-field px-3 text-sm aria-pressed:border-runway aria-pressed:bg-runway aria-pressed:font-bold aria-pressed:text-white">Admin</button>
+</div>
+</fieldset>
+<fieldset>
+<legend class="mb-1.5 text-sm font-bold">Campaign</legend>
+<div class="flex flex-wrap gap-1.5">
+<button name="campaign" value="on"  aria-pressed="false"  class="min-h-11 rounded-sm border border-field px-3 text-sm aria-pressed:border-runway aria-pressed:bg-runway aria-pressed:font-bold aria-pressed:text-white">On</button>
+<button name="campaign" value="off"  aria-pressed="true"  class="min-h-11 rounded-sm border border-field px-3 text-sm aria-pressed:border-runway aria-pressed:bg-runway aria-pressed:font-bold aria-pressed:text-white">Off</button>
+</div>
+</fieldset>
+<fieldset>
+<legend class="mb-1.5 text-sm font-bold">Notices</legend>
+<div class="flex flex-wrap gap-1.5">
+<button name="notices" value="image"  aria-pressed="true"  class="min-h-11 rounded-sm border border-field px-3 text-sm aria-pressed:border-runway aria-pressed:bg-runway aria-pressed:font-bold aria-pressed:text-white">On, image popup</button>
+<button name="notices" value="popup"  aria-pressed="false"  class="min-h-11 rounded-sm border border-field px-3 text-sm aria-pressed:border-runway aria-pressed:bg-runway aria-pressed:font-bold aria-pressed:text-white">On, text popup</button>
+<button name="notices" value="bar"  aria-pressed="false"  class="min-h-11 rounded-sm border border-field px-3 text-sm aria-pressed:border-runway aria-pressed:bg-runway aria-pressed:font-bold aria-pressed:text-white">Bar only</button>
+<button name="notices" value="off"  aria-pressed="false"  class="min-h-11 rounded-sm border border-field px-3 text-sm aria-pressed:border-runway aria-pressed:bg-runway aria-pressed:font-bold aria-pressed:text-white">Off</button>
+</div>
+</fieldset>
+<a href="/airintern-prototype/prototype/" class="go text-sm">Every screen and state</a>
+</form>
+</details>
+</body>
+</html>
